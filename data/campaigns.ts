@@ -1,0 +1,124 @@
+export type Campaign = {
+  slug: string;
+  title: string;
+  year: string;
+  shortDesc: string;
+  description: string;
+  image: string;
+  externalLink?: string;
+};
+
+export const campaigns: Campaign[] = [
+  {
+    slug: "viksit-bharat-mission",
+    title: "Viksit Bharat Mission",
+    year: "",
+    shortDesc: "A national mission for a developed and prosperous Bharat.",
+    description:
+      "Viksit Bharat Mission is a nationwide initiative aimed at transforming India into a developed nation by 2047, focusing on inclusive growth, digital infrastructure, social justice, and sustainable development.",
+    image: "/images/campaigns/campaign-viksit-bharat.png",
+    externalLink: "https://missionbharat.org/",
+  },
+  {
+    slug: "breast-cancer-mission-2026",
+    title: "Breast Cancer Mission",
+    year: "2026",
+    shortDesc: "Awareness, early detection, and support for breast cancer patients.",
+    description:
+      "The Breast Cancer Mission focuses on spreading awareness, promoting early detection, and providing support to patients and their families. We organise screening camps, awareness drives, and counselling sessions across communities.",
+    image: "/images/campaigns/campaign-breast-cancer.jpeg",
+    externalLink: "https://breast-cancer-mission-frontend.vercel.app/",
+  },
+  {
+    slug: "panchgavya-se-panchparivartan",
+    title: "Panchgavya Se Panchparivartan",
+    year: "",
+    shortDesc: "Honouring tradition. Inspiring innovation. Transforming tomorrow.",
+    description:
+      "Panchgavya Se Panchparivartan is a social-impact and sustainability movement inspired by India's timeless bio-knowledge system. It connects ancient ecological understanding with modern scientific thinking, green technology, and community-led innovation.",
+    image: "/images/campaigns/campaign-panchgavy.png",
+    externalLink: "https://panchgavyasepanchparivartan.vercel.app/",
+  },
+  {
+    slug: "bharat-against-corruption-2013",
+    title: "Bharat Against Corruption",
+    year: "2013",
+    shortDesc: "A movement against corruption and for transparent governance.",
+    description:
+      "Bharat Against Corruption is a civil society movement demanding a strong Lokpal and Lokayukta, and an end to corruption in public life. We mobilise citizens, conduct awareness campaigns, and advocate for systemic reforms.",
+    image: "/images/campaigns/campaign-anti-corruption.jpg",
+  },
+  {
+    slug: "sampoorn-bharat-yatra-2018",
+    title: "Sampoorn Bharat Yatra",
+    year: "2018",
+    shortDesc: "For peace, prosperity, and resilience across Bharat.",
+    description:
+      "Sampoorn Bharat Yatra was a nationwide journey for peace, prosperity, and resilience. The yatra connected communities, spread awareness about social issues, and promoted unity in diversity.",
+    image: "/images/campaigns/campaign-sampoorn-bharat.jpg",
+  },
+  {
+    slug: "green-ribbon-campaign-2011",
+    title: "Green Ribbon Campaign",
+    year: "2011",
+    shortDesc: "For mental health awareness and orientation.",
+    description:
+      "The Green Ribbon Campaign is dedicated to mental health awareness and orientation. We work to reduce stigma, promote mental well-being, and provide support to those affected by mental health challenges.",
+    image: "/images/campaigns/campaign-green-ribbon.avif",
+  },
+  {
+    slug: "kushak-bakula-rinpoche-yatra-2017",
+    title: "Kushak Bakula Rinpoche Yatra",
+    year: "2017",
+    shortDesc: "Nagpur to Leh — a journey of compassion and service.",
+    description:
+      "The Kushak Bakula Rinpoche Yatra from Nagpur to Leh was a spiritual and humanitarian journey, spreading the message of compassion, service, and communal harmony across the Himalayas.",
+    image: "/images/campaigns/campaign-kushak-yatra.jpg",
+  },
+  {
+    slug: "swach-bharat-mission-2014",
+    title: "Swach Bharat Mission",
+    year: "2014",
+    shortDesc: "Cleanliness, sanitation, and hygiene for all.",
+    description:
+      "Swach Bharat Mission is a nationwide cleanliness and sanitation campaign. We organise cleanliness drives, build awareness about hygiene, and promote sustainable waste management practices.",
+    image: "/images/campaigns/campaign-swach-bharat.jpg",
+  },
+  {
+    slug: "buy-back-environment-2012",
+    title: "Buy Back Environment",
+    year: "2012",
+    shortDesc:
+      "For environmental health hazards and restoration of degraded ecosystems.",
+    description:
+      "Buy Back Environment focuses on environmental health hazards and the protection and restoration of degraded ecosystems. We work on afforestation, waste management, and community-led environmental action.",
+    image: "/images/campaigns/campaign-buy-back-environment.png",
+  },
+  {
+    slug: "smiling-borders-2010",
+    title: "Smiling Borders",
+    year: "2010",
+    shortDesc: "To know your international borders and mitigate community challenges.",
+    description:
+      "Smiling Borders is an initiative to know India's international borders and mitigate the challenges faced by border communities. We work on education, healthcare, and livelihood support in border areas.",
+    image: "/images/campaigns/campaign-smiling-borders.png",
+  },
+  {
+    slug: "swasth-bachpan-swasth-bhavishya-2008",
+    title: "Swasth Bachpan Swasth Bhavishya Abhiyan",
+    year: "2008",
+    shortDesc: "Healthy children for a resilient and prosperous nation.",
+    description:
+      "Swasth Bachpan Swasth Bhavishya Abhiyan is a nationwide campaign ensuring that every child enjoys a healthy childhood and a brighter future. It focuses on preventive healthcare, nutrition awareness, hygiene education, and community participation.",
+    image: "/images/campaigns/campaign-swasth-bachpan.png",
+  },
+  {
+    slug: "feed-india-campaign-2009",
+    title: "Feed India Campaign",
+    year: "2009",
+    shortDesc: "Food for a healthy Bharat.",
+    description:
+      "Feed India Campaign is a food security initiative that works to end hunger and malnutrition. We distribute food supplies, organise community kitchens, and promote sustainable food systems.",
+    image: "/images/campaigns/campaign-feed-india.png",
+  },
+];

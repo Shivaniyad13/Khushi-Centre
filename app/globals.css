@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1F4E00;
+  --color-brand-dark: #163A00;
+  --color-brand-light: #F0F7E8;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif; }
