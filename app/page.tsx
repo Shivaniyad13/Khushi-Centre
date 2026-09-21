@@ -7,7 +7,7 @@ export default function HomePage() {
   return (
     <>
       {/* TOP BANNER — sits directly below the navbar */}
-        <HeroSlider />
+      <HeroSlider />
 
       {/* FROM CHALLENGE TO CHANGE — two-column layout with image on the right */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
@@ -16,9 +16,12 @@ export default function HomePage() {
             <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-brand">
               Welcome to Khushi Centre for Rehabilitation &amp; Research
             </p>
-            <h1 className="text-4xl font-bold leading-tight text-gray-900 sm:text-5xl lg:text-6xl">
+
+            {/* Title size now matches SectionTitle title */}
+            <h1 className="text-2xl font-bold leading-snug text-gray-900 sm:text-3xl">
               From Challenge to Change — Creating a Sustainable, Self-Reliant Future
             </h1>
+
             <p className="mt-5 max-w-2xl text-gray-700">
               Khushi Centre for Rehabilitation &amp; Research is a Delhi‑based trust founded in 2006 and registered in 2008. The organization led by eminent young scientist, leaders and administrators who committed to mitigate the challenges of socio-economically backwardness, environmental health hazard, and enhancing the capacity for making the local community self-reliant.
             </p>
@@ -44,26 +47,24 @@ export default function HomePage() {
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-fill"
+              className="object-contain"
             />
           </div>
         </div>
       </section>
 
-      {/* APPROACH — image after info on mobile, image left on desktop */}
+      {/* APPROACH */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          {/* Image: order 2 on mobile, order 1 on desktop */}
           <div className="relative aspect-[4/3] overflow-hidden rounded-2xl order-2 lg:order-1">
             <Image
               src="/images/approach-2.jpeg"
               alt="Our approach"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-fill"
+              className="object-contain"
             />
           </div>
-          {/* Text: order 1 on mobile, order 2 on desktop */}
           <div className="order-1 lg:order-2">
             <SectionTitle
               align="left"
@@ -101,7 +102,7 @@ export default function HomePage() {
                     alt={prog.t}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-fill"
+                    className="object-contain"
                   />
                 </div>
                 <div className="p-6">
@@ -119,7 +120,6 @@ export default function HomePage() {
 
       {/* TESTIMONIAL VIDEOS */}
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-gray-50 via-white to-brand-light/40 py-24 sm:py-28">
-        {/* Decorative blobs */}
         <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-brand/10 blur-3xl" />
 
@@ -132,37 +132,16 @@ export default function HomePage() {
 
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
             {[
-              {
-                id: "9IyJvtg-MCg",
-                name: "Abhinav sharma",
-                role: "Healthcare Beneficiary",
-              },
-              {
-                id: "DCaGkGo4N0s",
-                name: "Nandani Bhojraj",
-                role: "Education Programme",
-              },
-              {
-                id: "03uD076ZF0E",
-                name: "Saket mani Trivedi",
-                role: "Founder & Managing Trustee",
-              },
-              {
-                id: "wC5FzkCgBL8",
-                name: "Renu Kulshrestha",
-                role: "Executive Director ",
-              },
-              {
-                id: "1nJXjqTa8jk",
-                name: "Mukta Sharma",
-                role: "Livestock Programme",
-              },
+              { id: "9IyJvtg-MCg", name: "Abhinav sharma", role: "Healthcare Beneficiary" },
+              { id: "DCaGkGo4N0s", name: "Nandani Bhojraj", role: "Education Programme" },
+              { id: "03uD076ZF0E", name: "Saket mani Trivedi", role: "Founder & Managing Trustee" },
+              { id: "wC5FzkCgBL8", name: "Renu Kulshrestha", role: "Executive Director " },
+              { id: "1nJXjqTa8jk", name: "Mukta Sharma", role: "Livestock Programme" },
             ].map((t, i) => (
               <div
                 key={i}
                 className={`group relative overflow-hidden rounded-2xl bg-black shadow-lg transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl lg:col-span-2 ${i === 3 ? "lg:col-start-2" : ""}`}
               >
-                {/* YouTube iframe — direct embed */}
                 <div className="relative aspect-video w-full overflow-hidden">
                   <iframe
                     src={`https://www.youtube.com/embed/${t.id}?rel=0`}
@@ -173,8 +152,6 @@ export default function HomePage() {
                     className="h-full w-full"
                   />
                 </div>
-
-                {/* Info bar */}
                 <div className="border-t border-white/10 p-5 text-white">
                   <p className="text-xs font-medium uppercase tracking-wider text-brand-light">
                     {t.role}
