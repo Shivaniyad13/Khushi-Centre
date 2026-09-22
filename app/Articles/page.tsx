@@ -96,7 +96,7 @@ const initialArticles: Article[] = [
     ],
     date: "October 25, 2025",
     category: "Community",
-    image: "/images/campaigns/campaign-swasth-bachpan.png",
+    image: "",
     likes: 0,
     comments: [],
   },

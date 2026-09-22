@@ -1,14 +1,70 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+const campaigns = [
+  "Viksit Bharat Mission",
+  "Breast Cancer Mission",
+  "Panchgavya Se Panchparivartan",
+  "Bharat Against Corruption",
+  "Sampoorn Bharat Yatra",
+  "Green Ribbon Campaign",
+  "Kushak Bakula Rinpoche Yatra",
+  "Swach Bharat Mission",
+  "Buy Back Environment",
+  "Smiling Borders",
+  "Swasth Bachpan Swasth Bhavishya Abhiyan",
+  "Feed India Campaign",
+];
 
 export default function DonatePage() {
+  const router = useRouter();
+
+  const [fileName, setFileName] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+
+    const formData = new FormData(e.currentTarget);
+
+    try {
+      const res = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/api/donations`,
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.error || "Donation failed. Please try again.");
+        return;
+      }
+
+      // Success — redirect to thank you page
+      router.push(`/donate/thank-you?id=${data.donation.id}`);
+    } catch (err) {
+      console.error("Submit error:", err);
+      setError("Network error. Please check your connection and try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   return (
     <>
       {/* =========================
           HERO / DONATE BANNER
-          (No crop — natural aspect ratio)
       ========================== */}
       <section className="relative isolate w-full overflow-hidden bg-brand-dark">
-        {/* Banner Image — natural ratio, never cropped */}
         <Image
           src="/images/donate-banner.jpg"
           alt="Donate Banner"
@@ -19,16 +75,12 @@ export default function DonatePage() {
           className="block h-auto w-full"
         />
 
-        {/* Overlay */}
         <div className="absolute inset-0 bg-black/30" />
 
-        {/* Text Content */}
         <div className="absolute inset-0 flex items-center justify-center px-4 text-center text-white sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
-            <h1 className="text-4xl font-bold sm:text-5xl">Donate Now</h1>
-            <p className="mx-auto mt-4 max-w-2xl text-white/90">
-              Help Put A Smile On A Child&apos;s Face
-            </p>
+            <h1 className="text-4xl font-bold sm:text-5xl"></h1>
+            <p className="mx-auto mt-4 max-w-2xl text-white/90"></p>
           </div>
         </div>
       </section>
@@ -51,7 +103,6 @@ export default function DonatePage() {
               your donation helps:
             </p>
 
-            {/* Donation Impact */}
             <ul className="mt-6 space-y-4 text-gray-700">
               <li className="flex gap-3">
                 <span className="text-brand">💚</span>
@@ -101,24 +152,23 @@ export default function DonatePage() {
 
                 <div className="flex justify-between gap-4">
                   <dt>Account No.</dt>
-                  <dd className="font-medium">XXXXXXXXXXXX</dd>
+                  <dd className="font-medium">37124417001</dd>
                 </div>
 
                 <div className="flex justify-between gap-4">
                   <dt>IFSC Code</dt>
-                  <dd className="font-medium">XXXX0000000</dd>
+                  <dd className="font-medium">SBIN0001416</dd>
                 </div>
 
                 <div className="flex justify-between gap-4">
                   <dt>Bank</dt>
-                  <dd className="font-medium">Your Bank Name</dd>
+                  <dd className="font-medium">State Bank Of India</dd>
                 </div>
               </dl>
             </div>
 
             {/* =========================
                 UPI QR CODE
-                (No crop — object-contain)
             ========================== */}
             <div className="mt-8 rounded-2xl border border-gray-100 bg-white p-6 text-center shadow-sm">
               <h3 className="text-xl font-semibold text-gray-900">
@@ -129,7 +179,6 @@ export default function DonatePage() {
                 Scan the QR code using any UPI app to make your donation.
               </p>
 
-              {/* QR Code — contain, never cropped */}
               <div className="relative mx-auto mt-6 aspect-square w-full max-w-[240px]">
                 <Image
                   src="/images/donate-qr.jpeg"
@@ -161,20 +210,21 @@ export default function DonatePage() {
               more inclusive society.
             </p>
 
-            <form className="mt-6 space-y-5">
+            <form className="mt-6 space-y-5" onSubmit={handleSubmit}>
               {/* Full Name */}
               <div>
                 <label
                   htmlFor="name"
                   className="mb-1.5 block text-sm font-medium text-gray-700"
                 >
-                  Full Name
+                  Full Name <span className="text-red-500">*</span>
                 </label>
 
                 <input
                   id="name"
                   name="name"
                   type="text"
+                  required
                   className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                   placeholder="Your name"
                 />
@@ -216,10 +266,41 @@ export default function DonatePage() {
                 />
               </div>
 
+              {/* Campaign Select */}
+              <div>
+                <label
+                  htmlFor="campaign"
+                  className="mb-1.5 block text-sm font-medium text-gray-700"
+                >
+                  Select Campaign
+                </label>
+
+                <select
+                  id="campaign"
+                  name="campaign"
+                  defaultValue=""
+                  className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
+                >
+                  <option value="" disabled>
+                    Choose a campaign to support
+                  </option>
+                  {campaigns.map((campaign) => (
+                    <option key={campaign} value={campaign}>
+                      {campaign}
+                    </option>
+                  ))}
+                </select>
+
+                <p className="mt-1.5 text-xs text-gray-500">
+                  Your small contribution can become someone&apos;s biggest
+                  hope.
+                </p>
+              </div>
+
               {/* Amount */}
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-gray-700">
-                  Amount (₹)
+                  Amount (₹) <span className="text-red-500">*</span>
                 </label>
 
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -227,6 +308,12 @@ export default function DonatePage() {
                     <button
                       key={amount}
                       type="button"
+                      onClick={() => {
+                        const input = document.getElementById(
+                          "amount"
+                        ) as HTMLInputElement | null;
+                        if (input) input.value = amount;
+                      }}
                       className="rounded-lg border border-gray-300 py-2 text-sm font-medium text-gray-700 transition hover:border-brand hover:text-brand"
                     >
                       ₹{amount}
@@ -239,6 +326,7 @@ export default function DonatePage() {
                   name="amount"
                   type="number"
                   min="1"
+                  required
                   className="mt-3 w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20"
                   placeholder="Or enter custom amount"
                 />
@@ -262,12 +350,56 @@ export default function DonatePage() {
                 />
               </div>
 
+              {/* Payment Screenshot Upload */}
+              <div>
+                <label
+                  htmlFor="screenshot"
+                  className="mb-1.5 block text-sm font-medium text-gray-700"
+                >
+                  Payment Screenshot
+                </label>
+
+                <label
+                  htmlFor="screenshot"
+                  className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border-2 border-dashed border-gray-300 px-4 py-6 text-center transition hover:border-brand hover:bg-brand-light/40"
+                >
+                  <span className="text-2xl">📤</span>
+
+                  <span className="text-sm font-medium text-gray-700">
+                    {fileName ? fileName : "Click to upload screenshot"}
+                  </span>
+
+                  <span className="text-xs text-gray-500">
+                    PNG, JPG or JPEG (max 5MB)
+                  </span>
+                </label>
+
+                <input
+                  id="screenshot"
+                  name="screenshot"
+                  type="file"
+                  accept="image/png, image/jpeg, image/jpg"
+                  className="hidden"
+                  onChange={(e) =>
+                    setFileName(e.target.files?.[0]?.name ?? "")
+                  }
+                />
+              </div>
+
+              {/* Error Message */}
+              {error && (
+                <p className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
+                  {error}
+                </p>
+              )}
+
               {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-brand-dark"
+                disabled={loading}
+                className="w-full rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Proceed to Donate
+                {loading ? "Submitting..." : "Proceed to Donate"}
               </button>
 
               <p className="text-center text-xs text-gray-500">

@@ -10,14 +10,18 @@ export const metadata = {
 };
 
 const teamMembers = [
+
+
+
+   {
+    name: "Saket Mani Trivedi",
+    image: "/images/team/1.png",
+  },
   {
     name: "Kernel Vinod Kumar",
     image: "/images/team/head-disaster.jpg",
   },
-  {
-    name: "Saket Mani Trivedi",
-    image: "/images/team/member-1.jpg",
-  },
+ 
   {
     name: "Anuj Tiwari",
     image: "/images/team/member-2.jpg",

@@ -100,7 +100,7 @@ export default function CampaignPage() {
               href="/donate-now"
               className="rounded-full bg-brand px-8 py-4 text-sm font-semibold text-white shadow-md transition hover:bg-brand-dark"
             >
-              Donate Now
+              Support Us
             </Link>
             <Link
               href="/contact-us"

@@ -9,30 +9,43 @@ export const metadata = {
     "Preventive care, mental health support, and community wellness programmes.",
 };
 
+const images = {
+  hero: "/images/programme-health.jpg",
+  about: "/images/programme-health.jpg",
+  team: {
+    anurag: "/images/team/11.jpg",
+    rakhi: "/images/team/member-1.jpg",
+    swati: "/images/team/member-2.jpg",
+    nandni: "/images/team/member-3.jpg",
+    prakash: "/images/team/member-4.jpg",
+    jyoti: "/images/team/member-5.jpg",
+  },
+};
+
 const teamMembers = [
   {
     name: "Dr. Anurag Shrivastav",
-    image: "/images/team/head-healthcare.jpg",
+    image: images.team.anurag,
   },
   {
     name: "Dr. Rakhi",
-    image: "/images/team/member-1.jpg",
+    image: images.team.rakhi,
   },
   {
     name: "Dr. Swati",
-    image: "/images/team/member-2.jpg",
+    image: images.team.swati,
   },
   {
     name: "Dr. Nandni Bhojraj",
-    image: "/images/team/member-3.jpg",
+    image: images.team.nandni,
   },
   {
     name: "Dr. Prakash Jha",
-    image: "/images/team/member-4.jpg",
+    image: images.team.prakash,
   },
   {
     name: "Dr. Jyoti Singh",
-    image: "/images/team/member-5.jpg",
+    image: images.team.jyoti,
   },
 ];
 
@@ -96,7 +109,7 @@ export default function HealthcarePage() {
       <ProgrammeHero
         title="Healthcare"
         subtitle="Preventive care, mental health support, and community wellness for all."
-        image="/images/programme-health.jpg"
+        image={images.hero}
       />
 
       {/* Team Section */}
@@ -120,7 +133,7 @@ export default function HealthcarePage() {
                     "linear-gradient(135deg, rgba(0,128,0,0.10), rgba(0,128,0,0.20))",
                 }}
               >
-                {/* Emoji fallback (bottom layer, always visible) */}
+                {/* Emoji fallback */}
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 z-0 flex items-center justify-center"
@@ -133,7 +146,7 @@ export default function HealthcarePage() {
                   </span>
                 </div>
 
-                {/* Image layer (top layer) — CSS background, silent on 404 */}
+                {/* Image layer */}
                 {member.image ? (
                   <div
                     role="img"
@@ -234,7 +247,7 @@ export default function HealthcarePage() {
             <div className="lg:sticky lg:top-24 lg:self-start">
               <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">
                 <Image
-                  src="/images/programme-health.jpg"
+                  src={images.about}
                   alt="Healthcare programme"
                   fill
                   priority

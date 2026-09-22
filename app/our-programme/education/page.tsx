@@ -12,11 +12,11 @@ export const metadata = {
 const teamMembers = [
   {
     name: "Dr. Renu Kulshrestha",
-    image: "/images/team/head-education.jpg",
+    image: "/images/team/3.png",
   },
   {
     name: "Mandvi Kumari",
-    image: "/images/team/member-1.jpg",
+    image: "/images/team/4.png",
   },
   {
     name: "Alka Poddar",

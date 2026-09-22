@@ -64,7 +64,7 @@ export default async function CampaignDetailPage({
             href="/donate-now"
             className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-brand-dark"
           >
-            Donate Now
+            Support Us
           </Link>
           <Link
             href="/campaign"

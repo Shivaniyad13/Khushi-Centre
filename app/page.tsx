@@ -10,7 +10,7 @@ const faqs = [
   },
   {
     q: "How can I donate to Khushi Centre?",
-    a: "You can donate through our Donate Now page using UPI, bank transfer, or the online donation form. Every contribution is used transparently and is tax-deductible.",
+    a: "You can donate through our Support Us page using UPI, bank transfer, or the online donation form. Every contribution is used transparently and is tax-deductible.",
   },
   {
     q: "Is my donation eligible for tax exemption?",
@@ -31,7 +31,7 @@ const faqs = [
   },
   {
     q: "Can I choose which programme my donation supports?",
-    a: "Yes. On the Donate Now page you can select the campaign you'd like to contribute to, or leave it to us to allocate where it's needed most.",
+    a: "Yes. On the Support Us page you can select the campaign you'd like to contribute to, or leave it to us to allocate where it's needed most.",
   },
 ];
 
@@ -61,7 +61,7 @@ export default function HomePage() {
                 href="/donate-now"
                 className="rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-brand-dark"
               >
-                Donate Now
+                Support Us
               </Link>
               <Link
                 href="/about-us"
@@ -203,7 +203,7 @@ export default function HomePage() {
             Every rupee you donate goes directly towards empowering someone's life. Join hands with us.
           </p>
           <Link href="/donate-now" className="mt-8 inline-flex rounded-full bg-white px-8 py-4 text-sm font-bold text-brand shadow-lg transition hover:bg-brand-light">
-            Donate Now
+            Support Us
           </Link>
         </div>
       </section>

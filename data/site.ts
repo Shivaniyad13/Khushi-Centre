@@ -117,8 +117,8 @@ export const siteConfig = {
     }[];
   }[],
 
-  donate: {
-    label: "Donate Now",
-    href: "/donate-now",
-  },
+ donate: {
+  label: "Support Us",
+  href: "/donate-now",   // folder ke naam se match
+},
 };

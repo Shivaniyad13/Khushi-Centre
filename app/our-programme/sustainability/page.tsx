@@ -12,16 +12,18 @@ export const metadata = {
 const teamMembers = [
   {
     name: "Saket Mani Trivedi",
-    image: "/gallery/gallery-01",
+     image: "/images/team/1.png",
+  },
+
+  {
+    name: "Mukta Sharma",
+    image: "/images/team/10.png",
   },
   {
     name: "Sumit Kumar",
     image: "/images/team/member-1.jpg",
   },
-  {
-    name: "Mukta Sharma",
-    image: "/images/team/member-2.jpg",
-  },
+  
   {
     name: "Anand Acharya",
     image: "/images/team/member-3.jpg",
