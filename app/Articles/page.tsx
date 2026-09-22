@@ -96,7 +96,7 @@ const initialArticles: Article[] = [
     ],
     date: "October 25, 2025",
     category: "Community",
-    image: "",
+    image: "/images/campaigns/ChatGPT Image Sep 22, 2026, 10_58_53 PM.png",
     likes: 0,
     comments: [],
   },
