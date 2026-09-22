@@ -35,18 +35,19 @@ const teamMembers = [
 export default function EducationPage() {
   return (
     <>
+      {/* Hero Section */}
       <ProgrammeHero
         title="Education"
         subtitle="Building informed communities through non-formal education and awareness."
         image="/images/programme-education.jpg"
       />
 
-      {/* Team — no designations */}
+      {/* Team Section */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionTitle
           align="center"
-          eyebrow="Our Team"
-          title="Meet the Education Team"
+          // eyebrow="Our Team"
+          title="Education Team"
         />
 
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
@@ -55,14 +56,42 @@ export default function EducationPage() {
               key={member.name}
               className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition hover:shadow-md"
             >
-              <div className="relative h-40 w-full">
-                <Image
-                  src={member.image}
-                  alt={member.name}
-                  fill
-                  className="object-cover"
-                />
+              <div
+                className="relative h-40 w-full overflow-hidden"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(0,128,0,0.10), rgba(0,128,0,0.20))",
+                }}
+              >
+                {/* Emoji fallback (bottom layer, always visible) */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 z-0 flex items-center justify-center"
+                >
+                  <span
+                    className="text-6xl leading-none"
+                    style={{ fontSize: "4rem" }}
+                  >
+                    👤
+                  </span>
+                </div>
+
+                {/* Image layer (top layer) — CSS background, silent on 404 */}
+                {member.image ? (
+                  <div
+                    role="img"
+                    aria-label={member.name}
+                    className="absolute inset-0 z-10"
+                    style={{
+                      backgroundImage: `url("${member.image}")`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                      backgroundRepeat: "no-repeat",
+                    }}
+                  />
+                ) : null}
               </div>
+
               <div className="p-3 text-center">
                 <h3 className="text-xs font-semibold text-gray-900 sm:text-sm">
                   {member.name}
@@ -73,7 +102,7 @@ export default function EducationPage() {
         </div>
       </section>
 
-      {/* About the Programme — Content + Right Side Image */}
+      {/* About the Programme */}
       <section className="bg-gray-50/60 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
@@ -132,14 +161,17 @@ export default function EducationPage() {
               </p>
             </div>
 
-            {/* Right: Education Image */}
-            <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:sticky lg:top-24 lg:h-[32rem]">
-              <Image
-                src="/images/programme-education.jpg"
-                alt="Education programme"
-                fill
-                className="object-cover"
-              />
+            {/* Right: Sticky Education Image */}
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">
+                <Image
+                  src="/images/programme-education.jpg"
+                  alt="Education programme"
+                  fill
+                  priority
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>

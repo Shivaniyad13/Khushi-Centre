@@ -3,6 +3,38 @@ import Image from "next/image";
 import SectionTitle from "@/components/sections/SectionTitle";
 import HeroSlider from "@/components/sections/HeroSlider";
 
+const faqs = [
+  {
+    q: "What is Khushi Centre for Rehabilitation & Research?",
+    a: "Khushi Centre is a Delhi-based trust founded in 2006 and registered in 2008. We work on healthcare, education, agriculture, livestock, disaster relief, and sustainability to build a self-reliant and inclusive society.",
+  },
+  {
+    q: "How can I donate to Khushi Centre?",
+    a: "You can donate through our Donate Now page using UPI, bank transfer, or the online donation form. Every contribution is used transparently and is tax-deductible.",
+  },
+  {
+    q: "Is my donation eligible for tax exemption?",
+    a: "Yes. All donations made to Khushi Centre are eligible for tax deduction under Section 80G of the Income Tax Act. A receipt will be shared with you after your contribution.",
+  },
+  {
+    q: "Can I volunteer with Khushi Centre?",
+    a: "Absolutely. We welcome volunteers for our programmes in healthcare, education, agriculture, and community outreach. Reach out through our Contact page and our team will get in touch.",
+  },
+ 
+  {
+    q: "How do I get in touch with Khushi Centre?",
+    a: "You can reach us through the Contact page, call us at +91-9217396124, email admin@khushicentre.in, or message us on WhatsApp. We usually respond within 24 hours.",
+  },
+  {
+    q: "How can I stay updated about your work?",
+    a: "Follow us on our social media channels and visit the Our Programme and About Us pages regularly for the latest updates, stories, and impact reports.",
+  },
+  {
+    q: "Can I choose which programme my donation supports?",
+    a: "Yes. On the Donate Now page you can select the campaign you'd like to contribute to, or leave it to us to allocate where it's needed most.",
+  },
+];
+
 export default function HomePage() {
   return (
     <>
@@ -17,7 +49,6 @@ export default function HomePage() {
               Welcome to Khushi Centre for Rehabilitation &amp; Research
             </p>
 
-            {/* Title size now matches SectionTitle title */}
             <h1 className="text-2xl font-bold leading-snug text-gray-900 sm:text-3xl">
               From Challenge to Change — Creating a Sustainable, Self-Reliant Future
             </h1>
@@ -36,7 +67,7 @@ export default function HomePage() {
                 href="/about-us"
                 className="rounded-full border-2 border-brand px-7 py-3.5 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white"
               >
-                Know More About Us
+                Know More
               </Link>
             </div>
           </div>
@@ -174,6 +205,66 @@ export default function HomePage() {
           <Link href="/donate-now" className="mt-8 inline-flex rounded-full bg-white px-8 py-4 text-sm font-bold text-brand shadow-lg transition hover:bg-brand-light">
             Donate Now
           </Link>
+        </div>
+      </section>
+
+      {/* =========================
+          FAQ SECTION
+      ========================== */}
+      <section className="bg-gradient-to-b from-white via-gray-50 to-white py-20 sm:py-24">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <SectionTitle
+            eyebrow="FAQ"
+            title="Frequently Asked Questions"
+            subtitle="Quick answers about Khushi Centre, our programmes, donations, and how you can get involved."
+          />
+
+          <div className="mt-12 space-y-4">
+            {faqs.map((item, i) => (
+              <details
+                key={i}
+                className="group rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition hover:shadow-md open:shadow-md"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left">
+                  <span className="text-base font-semibold text-gray-900 sm:text-lg">
+                    {item.q}
+                  </span>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand transition group-open:rotate-45">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="h-4 w-4"
+                    >
+                      <line x1="12" y1="5" x2="12" y2="19" />
+                      <line x1="5" y1="12" x2="19" y2="12" />
+                    </svg>
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+
+          <div className="mt-10 rounded-2xl bg-brand-light p-6 text-center">
+            <p className="text-sm text-gray-700">
+              Still have a question? Visit our{" "}
+              <Link href="/contact-us" className="font-semibold text-brand hover:underline">
+                Contact page
+              </Link>{" "}
+              or write to us at{" "}
+              <a href="mailto:admin@khushicentre.in" className="font-semibold text-brand hover:underline">
+                admin@khushicentre.in
+              </a>
+              .
+            </p>
+          </div>
         </div>
       </section>
     </>

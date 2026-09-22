@@ -12,7 +12,7 @@ export const metadata = {
 const teamMembers = [
   {
     name: "Saket Mani Trivedi",
-    image: "/images/team/head-sustainability.jpg",
+    image: "/gallery/gallery-01",
   },
   {
     name: "Sumit Kumar",
@@ -74,18 +74,19 @@ const impactProjects = [
 export default function SustainabilityPage() {
   return (
     <>
+      {/* Hero Section */}
       <ProgrammeHero
         title="Sustainability"
         subtitle="We champion eco-friendly practices, renewable resources, and community-led actions for a greener, balanced planet."
         image="/images/programme-sustainability.jpg"
       />
 
-      {/* Team — no roles mentioned */}
+      {/* Team Section */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionTitle
           align="center"
-          eyebrow="Our Team"
-          title="Meet the Sustainability Team"
+          // eyebrow="Our Team"
+          title="Sustainability Team"
         />
 
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -94,14 +95,26 @@ export default function SustainabilityPage() {
               key={member.name}
               className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition hover:shadow-md"
             >
-              <div className="relative h-40 w-full">
-                <Image
-                  src={member.image}
-                  alt={member.name}
-                  fill
-                  className="object-cover"
-                />
+              <div className="relative h-40 w-full overflow-hidden bg-gradient-to-br from-brand/10 to-brand/20">
+                {/* Emoji fallback layer (always rendered underneath) */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 flex items-center justify-center"
+                >
+                  <span className="text-6xl leading-none">👤</span>
+                </div>
+
+                {/* Image layer (CSS background — fails silently if 404) */}
+                {member.image ? (
+                  <div
+                    role="img"
+                    aria-label={member.name}
+                    className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+                    style={{ backgroundImage: `url("${member.image}")` }}
+                  />
+                ) : null}
               </div>
+
               <div className="p-3 text-center">
                 <h3 className="text-xs font-semibold text-gray-900 sm:text-sm">
                   {member.name}
@@ -112,7 +125,7 @@ export default function SustainabilityPage() {
         </div>
       </section>
 
-      {/* About the Programme — Content + Right Side Image */}
+      {/* About the Programme */}
       <section className="bg-gray-50/60 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
@@ -202,14 +215,17 @@ export default function SustainabilityPage() {
               </p>
             </div>
 
-            {/* Right: Sustainability Image */}
-            <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:sticky lg:top-24 lg:h-[32rem]">
-              <Image
-                src="/images/programme-sustainability.jpg"
-                alt="Sustainability programme"
-                fill
-                className="object-cover"
-              />
+            {/* Right: Sticky Sustainability Image */}
+            <div className="lg:sticky lg:top-24 lg:self-start">
+              <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">
+                <Image
+                  src="/images/programme-sustainability.jpg"
+                  alt="Sustainability programme"
+                  fill
+                  priority
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -233,6 +249,7 @@ export default function SustainabilityPage() {
                 <span className="text-5xl font-bold text-brand/30">
                   {project.number}
                 </span>
+
                 <div>
                   <h3 className="text-xl font-semibold text-gray-900">
                     {project.title}
@@ -242,6 +259,7 @@ export default function SustainabilityPage() {
                     <span className="rounded-full bg-brand/10 px-3 py-1 text-brand">
                       Launched: {project.launchDate}
                     </span>
+
                     <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-700">
                       Duration: {project.endDate}
                     </span>
@@ -255,6 +273,7 @@ export default function SustainabilityPage() {
                     <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                       What Happened
                     </p>
+
                     <p className="mt-1 text-sm text-gray-800">
                       {project.outcome}
                     </p>
