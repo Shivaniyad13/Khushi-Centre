@@ -73,7 +73,7 @@ export const campaigns: Campaign[] = [
     shortDesc: "Nagpur to Leh — a journey of compassion and service.",
     description:
       "The Kushak Bakula Rinpoche Yatra from Nagpur to Leh was a spiritual and humanitarian journey, spreading the message of compassion, service, and communal harmony across the Himalayas.",
-    image: "/images/campaigns/campaign-kushak-yatra.jpg",
+    image: "/images/campaigns/Kushak Bakula.png",
   },
   {
     slug: "swach-bharat-mission-2014",
@@ -83,6 +83,8 @@ export const campaigns: Campaign[] = [
     description:
       "Swach Bharat Mission is a nationwide cleanliness and sanitation campaign. We organise cleanliness drives, build awareness about hygiene, and promote sustainable waste management practices.",
     image: "/images/campaigns/campaign-swach-bharat.jpg",
+
+    
   },
   {
     slug: "buy-back-environment-2012",

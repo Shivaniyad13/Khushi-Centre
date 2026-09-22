@@ -7,6 +7,7 @@ import SectionTitle from "@/components/sections/SectionTitle";
 /* ============================================================
    TYPES
 ============================================================ */
+
 type Comment = {
   id: string;
   name: string;
@@ -27,36 +28,47 @@ type Article = {
 };
 
 /* ============================================================
-   ARTICLES DATA (move to backend/CMS later)
+   ARTICLES DATA
 ============================================================ */
+
 const initialArticles: Article[] = [
   {
     id: "green-ribbon-campaign",
-    title: "Green Ribbon Campaign (For Mental Health Awareness and Orientation)",
+    title:
+      "Green Ribbon Campaign (For Mental Health Awareness and Orientation)",
     excerpt:
       "For mental health awareness and orientation across communities.",
     content: [
       "The Green Ribbon Campaign is a flagship initiative of Khushi Centre for Rehabilitation & Research dedicated to raising awareness about mental health and breaking the stigma surrounding it. Through community outreach, school programs, and public events, we encourage open conversations about mental well-being.",
+
       "Our campaign focuses on orientation sessions, counselling support, and creating safe spaces where individuals can seek help without fear or judgment. We believe that mental health is as important as physical health and must be treated with the same urgency and compassion.",
     ],
     date: "October 25, 2025",
     category: "Health",
-     image: "/images/campaigns/campaign-green-ribbon.avif",
+    image: "/images/campaigns/campaign-green-ribbon.avif",
     likes: 0,
     comments: [],
   },
+
   {
     id: "swasth-bachpan-swasth-bhavishya",
-    title: "Building Healthier Futures – Swasth Bachpan Swasth Bhavishya Abhiyan",
+    title:
+      "Building Healthier Futures – Swasth Bachpan Swasth Bhavishya Abhiyan",
     excerpt:
       "A nationwide campaign dedicated to ensuring that every child enjoys a healthy childhood and a brighter future.",
     content: [
       "At Khushi Centre for Rehabilitation & Research, we believe that a nation's true progress begins with the well-being of its children. Every child deserves a healthy start, proper nutrition, and the opportunity to grow in a safe, supportive environment.",
+
       "With this vision, we launched our flagship initiative — Swasth Bachpan Swasth Bhavishya Abhiyan, a nationwide campaign dedicated to ensuring that every child enjoys a healthy childhood and a brighter future.",
+
       "This initiative focuses on four key pillars — preventive healthcare, nutrition awareness, hygiene education, and community participation. We conduct regular health camps, school visits, and community workshops to raise awareness about essential health practices, balanced diets, and early disease prevention.",
+
       "Our team of experts, volunteers, and healthcare professionals works tirelessly to reach children in both urban and rural communities, providing vital guidance and health check-ups.",
+
       "We understand that child health is not just about physical well-being — it's also about emotional and mental wellness. Therefore, the campaign includes sessions that help parents and educators understand the importance of emotional support, stress-free learning, and a nurturing environment for children's growth.",
+
       "Over the years, the Swasth Bachpan Swasth Bhavishya Abhiyan has touched thousands of lives by spreading awareness, improving hygiene habits, and reducing preventable diseases. Our collaborative approach, involving schools, families, and community leaders, ensures that the message of good health reaches every home.",
+
       "At Khushi, we envision a future where every child has the opportunity to thrive — physically strong, mentally aware, and emotionally balanced. We believe that a swasth bachpan (healthy childhood) leads to a swasth bhavishya (healthy future), building a stronger, happier, and more resilient India — one child at a time.",
     ],
     date: "October 25, 2025",
@@ -65,6 +77,7 @@ const initialArticles: Article[] = [
     likes: 0,
     comments: [],
   },
+
   {
     id: "empowering-communities",
     title: "Empowering Communities for a Sustainable Tomorrow",
@@ -72,14 +85,18 @@ const initialArticles: Article[] = [
       "True transformation begins at the grassroots level — when people are equipped with the right knowledge, resources, and opportunities.",
     content: [
       "At Khushi Centre for Rehabilitation & Research, we believe that true transformation begins at the grassroots level — when people are equipped with the right knowledge, resources, and opportunities to shape their own futures. Empowering communities is not just about offering support; it's about enabling individuals to become self-reliant, resilient, and capable of driving change within their own environments.",
+
       "Our approach combines innovation, education, and collaboration to tackle the root causes of socio-economic challenges. Through evidence-based interventions, we address poverty, inequality, environmental degradation, and health disparities, ensuring that every initiative creates lasting impact.",
+
       "Programs like the Buy Back Environment, Sampoorn Bharat Yatra, and Meaningful Engagement for Youth encourage sustainable practices, strengthen environmental responsibility, and inspire young leaders to take active roles in community development.",
+
       "By blending scientific insight with compassion, we're creating models of sustainability that can be replicated across regions. At Khushi, we envision a future where communities thrive in harmony with nature — where every individual contributes to peace, prosperity, and progress.",
+
       "Empowerment, for us, means lighting the spark of change in every heart and helping it grow into a movement that transforms lives and the nation.",
     ],
     date: "October 25, 2025",
     category: "Community",
-   image: "/images/campaigns/campaign-swasth-bachpan.pn",
+    image: "/images/campaigns/campaign-swasth-bachpan.png",
     likes: 0,
     comments: [],
   },
@@ -88,12 +105,14 @@ const initialArticles: Article[] = [
 /* ============================================================
    COMPONENT
 ============================================================ */
+
 export default function ArticlesPage() {
   const [articles, setArticles] = useState<Article[]>(initialArticles);
   const [likedIds, setLikedIds] = useState<string[]>([]);
   const [openComments, setOpenComments] = useState<string | null>(null);
 
   /* ---------------- Like handler ---------------- */
+
   const handleLike = (id: string) => {
     const alreadyLiked = likedIds.includes(id);
 
@@ -103,17 +122,23 @@ export default function ArticlesPage() {
     setArticles((prev) =>
       prev.map((a) =>
         a.id === id
-          ? { ...a, likes: alreadyLiked ? a.likes - 1 : a.likes + 1 }
+          ? {
+              ...a,
+              likes: alreadyLiked ? a.likes - 1 : a.likes + 1,
+            }
           : a
       )
     );
 
     setLikedIds((prev) =>
-      alreadyLiked ? prev.filter((x) => x !== id) : [...prev, id]
+      alreadyLiked
+        ? prev.filter((x) => x !== id)
+        : [...prev, id]
     );
   };
 
   /* ---------------- Comment handler ---------------- */
+
   const handleAddComment = (
     articleId: string,
     name: string,
@@ -141,7 +166,10 @@ export default function ArticlesPage() {
     setArticles((prev) =>
       prev.map((a) =>
         a.id === articleId
-          ? { ...a, comments: [...a.comments, newComment] }
+          ? {
+              ...a,
+              comments: [...a.comments, newComment],
+            }
           : a
       )
     );
@@ -150,9 +178,13 @@ export default function ArticlesPage() {
   return (
     <>
       {/* ===== Banner ===== */}
+
       <section className="relative isolate w-full bg-brand-dark">
         <div className="mx-auto max-w-7xl px-4 py-20 text-center text-white sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-bold sm:text-5xl">Articles</h1>
+          <h1 className="text-4xl font-bold sm:text-5xl">
+            Articles
+          </h1>
+
           <p className="mx-auto mt-4 max-w-3xl text-white/90">
             Stories, insights, and updates from Khushi Centre for
             Rehabilitation &amp; Research.
@@ -161,6 +193,7 @@ export default function ArticlesPage() {
       </section>
 
       {/* ===== Articles List ===== */}
+
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionTitle
           eyebrow="Our Writing"
@@ -179,34 +212,46 @@ export default function ArticlesPage() {
                 className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm"
               >
                 <div className="grid gap-8 md:grid-cols-2">
-                  {/* Image */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
+
+                  {/* ================= IMAGE ================= */}
+
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
+
                     <Image
                       src={article.image}
                       alt={article.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover"
+                      className="object-contain"
                     />
+
                   </div>
 
-                  {/* Content */}
+                  {/* ================= CONTENT ================= */}
+
                   <div className="flex flex-col justify-center p-6 md:p-8">
                     <span className="text-xs font-semibold uppercase tracking-wide text-brand">
                       {article.category}
                     </span>
+
                     <h2 className="mt-2 text-2xl font-bold text-gray-900">
                       {article.title}
                     </h2>
+
                     <p className="mt-2 text-xs text-gray-400">
                       {article.date}
                     </p>
-                    <p className="mt-4 text-gray-600">{article.excerpt}</p>
+
+                    <p className="mt-4 text-gray-600">
+                      {article.excerpt}
+                    </p>
                   </div>
                 </div>
 
-                {/* Full content */}
+                {/* ================= FULL CONTENT ================= */}
+
                 <div className="border-t border-gray-100 px-6 py-8 md:px-8">
+
                   <div className="space-y-4 text-gray-700">
                     {article.content.map((para, i) => (
                       <p key={i}>{para}</p>
@@ -214,7 +259,11 @@ export default function ArticlesPage() {
                   </div>
 
                   {/* ===== Like + Comment buttons ===== */}
+
                   <div className="mt-8 flex items-center gap-6 border-t border-gray-100 pt-6">
+
+                    {/* Like */}
+
                     <button
                       onClick={() => handleLike(article.id)}
                       aria-pressed={isLiked}
@@ -224,20 +273,29 @@ export default function ArticlesPage() {
                           : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                       }`}
                     >
-                      <span aria-hidden>{isLiked ? "♥" : "♡"}</span>
+                      <span aria-hidden>
+                        {isLiked ? "♥" : "♡"}
+                      </span>
+
                       {isLiked ? "Liked" : "Like"}
+
                       <span className="ml-1 rounded-full bg-white/30 px-2 text-xs">
                         {article.likes}
                       </span>
                     </button>
 
+                    {/* Comments */}
+
                     <button
                       onClick={() =>
-                        setOpenComments(isCommentsOpen ? null : article.id)
+                        setOpenComments(
+                          isCommentsOpen ? null : article.id
+                        )
                       }
                       className="inline-flex items-center gap-2 rounded-full bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200"
                     >
                       💬 Comments
+
                       <span className="ml-1 rounded-full bg-white px-2 text-xs">
                         {article.comments.length}
                       </span>
@@ -245,6 +303,7 @@ export default function ArticlesPage() {
                   </div>
 
                   {/* ===== Comments Section ===== */}
+
                   {isCommentsOpen && (
                     <CommentSection
                       articleId={article.id}
@@ -252,6 +311,7 @@ export default function ArticlesPage() {
                       onSubmit={handleAddComment}
                     />
                   )}
+
                 </div>
               </article>
             );
@@ -265,6 +325,7 @@ export default function ArticlesPage() {
 /* ============================================================
    COMMENT SECTION
 ============================================================ */
+
 function CommentSection({
   articleId,
   comments,
@@ -272,7 +333,11 @@ function CommentSection({
 }: {
   articleId: string;
   comments: Comment[];
-  onSubmit: (articleId: string, name: string, text: string) => void;
+  onSubmit: (
+    articleId: string,
+    name: string,
+    text: string
+  ) => void;
 }) {
   const [name, setName] = useState("");
   const [text, setText] = useState("");
@@ -280,46 +345,73 @@ function CommentSection({
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+
     if (!text.trim()) {
-      setFeedback("Please write a comment before submitting.");
+      setFeedback(
+        "Please write a comment before submitting."
+      );
       return;
     }
+
     onSubmit(articleId, name, text);
+
     setName("");
     setText("");
+
     setFeedback("Thanks for your comment!");
+
     setTimeout(() => setFeedback(null), 3000);
   };
 
   return (
     <div className="mt-8 rounded-2xl bg-gray-50 p-6">
+
       <h3 className="text-lg font-semibold text-gray-900">
         Comments ({comments.length})
       </h3>
 
       {/* Existing comments */}
+
       <div className="mt-4 space-y-4">
+
         {comments.length === 0 && (
           <p className="text-sm text-gray-500">
             Be the first to comment.
           </p>
         )}
+
         {comments.map((c) => (
           <div
             key={c.id}
             className="rounded-xl border border-gray-200 bg-white p-4"
           >
             <div className="flex items-center justify-between">
-              <span className="font-medium text-gray-900">{c.name}</span>
-              <span className="text-xs text-gray-400">{c.date}</span>
+
+              <span className="font-medium text-gray-900">
+                {c.name}
+              </span>
+
+              <span className="text-xs text-gray-400">
+                {c.date}
+              </span>
+
             </div>
-            <p className="mt-2 text-sm text-gray-700">{c.text}</p>
+
+            <p className="mt-2 text-sm text-gray-700">
+              {c.text}
+            </p>
           </div>
         ))}
+
       </div>
 
       {/* Comment form */}
-      <form onSubmit={submit} className="mt-6 space-y-3">
+
+      <form
+        onSubmit={submit}
+        className="mt-6 space-y-3"
+      >
+
         <input
           type="text"
           value={name}
@@ -327,6 +419,7 @@ function CommentSection({
           placeholder="Your name (optional)"
           className="w-full rounded-lg border border-gray-200 px-4 py-2 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
         />
+
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
@@ -334,17 +427,24 @@ function CommentSection({
           placeholder="Write your comment…"
           className="w-full rounded-lg border border-gray-200 px-4 py-2 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
         />
+
         <div className="flex items-center justify-between">
+
           <button
             type="submit"
             className="rounded-full bg-brand px-5 py-2 text-sm font-medium text-white transition hover:opacity-90"
           >
             Post Comment
           </button>
+
           {feedback && (
-            <span className="text-sm text-gray-600">{feedback}</span>
+            <span className="text-sm text-gray-600">
+              {feedback}
+            </span>
           )}
+
         </div>
+
       </form>
     </div>
   );
