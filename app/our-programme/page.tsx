@@ -35,7 +35,7 @@ const programmes = [
     slug: "livestock",
     title: "Livestock",
     img: "/images/programme-livestock.jpg",
-    desc: "We recognize the immense ecological, economic, and cultural value of desi Gay in rural life. Our focus goes beyond animal care—we promote Gauvigyan Anusandhan to revive and integrate traditional knowledge systems that support health, agriculture, and sustainable living. Our central approach is the promotion of Panchgavya—a combination of five sacred products from the cow that are milk, curd, ghee, urine, and dung.",
+    desc: "We recognize the immense ecological, economic, and cultural value of desi Gau in rural life. Our focus goes beyond animal care—we promote Gauvigyan Anusandhan to revive and integrate traditional knowledge systems that support health, agriculture, and sustainable living. Our central approach is the promotion of Panchgavya—a combination of five sacred products from the cow that are milk, curd, ghee, urine, and dung.",
     points: [
       "Gauvigyan Anusandhan",
       "Panchgavya promotion",

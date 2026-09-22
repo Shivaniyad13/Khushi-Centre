@@ -6,7 +6,7 @@ const quickLinks = [
   { label: "Home", href: "/" },
   { label: "About us", href: "/about-us" },
   { label: "Image Gallery", href: "/gallery" },
-  { label: "Video Gallery", href: "/gallery" },
+  // { label: "Video Gallery", href: "/gallery" },
   { label: "Campaigns", href: "/campaign" },
   { label: "Contact us", href: "/contact-us" },
 ];
@@ -24,7 +24,10 @@ const contact = {
   phones: ["+91-9217396124"],
   whatsapp: "+91-9217396124",
   emails: ["admin@khushicentre.in", "khushicentre@gmail.com"],
-  address: " 65/4/2, Sant Kirandass Ashram, Jaunti, Kanjhawala–Qutubgarh Road, New Delhi – 110081, India",
+  "reg:address":
+    "65/4/2, Sant Kirandass Ashram, Jaunti, New Delhi – 110081, India",
+  "head office":
+    "GRS India Group, B-14, Sector 64, Noida, Uttar Pradesh 201309",
 };
 
 const tagline =
@@ -43,7 +46,13 @@ function SocialIcon({ icon }: { icon: string }) {
       );
     case "instagram":
       return (
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={cls}>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          className={cls}
+        >
           <rect x="3" y="3" width="18" height="18" rx="5" />
           <circle cx="12" cy="12" r="4" />
           <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
@@ -82,7 +91,10 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-12">
           {/* ---------- Brand column ---------- */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center rounded-lg bg-white p-2">
+            <Link
+              href="/"
+              className="inline-flex items-center rounded-lg bg-white p-2"
+            >
               <img
                 src="/images/logo.png"
                 alt={logo.alt}
@@ -164,7 +176,13 @@ export default function Footer() {
               {/* Phones */}
               <li className="flex gap-3">
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-lime-300 backdrop-blur-sm">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="h-3.5 w-3.5"
+                  >
                     <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z" />
                   </svg>
                 </span>
@@ -184,7 +202,11 @@ export default function Footer() {
               {/* WhatsApp */}
               <li className="flex gap-3">
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-lime-300 backdrop-blur-sm">
-                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    className="h-3.5 w-3.5"
+                  >
                     <path d="M20.5 3.5A11 11 0 0 0 3 17l-1 5 5-1a11 11 0 0 0 13.5-17.5Zm-8.6 17c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A9 9 0 1 1 12 20.5Zm5-6.7c-.3-.1-1.6-.8-1.8-.9-.3-.1-.5-.1-.7.1s-.8.9-1 1.1c-.2.2-.4.2-.7.1a7.3 7.3 0 0 1-3.6-3.2c-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.7-.9-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.4 1.8.8 2.5.8 3.4.7.6-.1 1.6-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3Z" />
                   </svg>
                 </span>
@@ -201,7 +223,13 @@ export default function Footer() {
               {/* Emails */}
               <li className="flex gap-3">
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-lime-300 backdrop-blur-sm">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="h-3.5 w-3.5"
+                  >
                     <rect x="2" y="4" width="20" height="16" rx="2" />
                     <path d="m2 7 10 6 10-6" />
                   </svg>
@@ -219,17 +247,49 @@ export default function Footer() {
                 </div>
               </li>
 
-              {/* Address */}
+              {/* Registered Address */}
               <li className="flex gap-3">
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-lime-300 backdrop-blur-sm">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="h-3.5 w-3.5"
+                  >
                     <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z" />
                     <circle cx="12" cy="10" r="3" />
                   </svg>
                 </span>
-                <span className="leading-relaxed text-white/90">
-                  {contact.address}
+                <div className="leading-relaxed">
+                  <p className="mb-0.5 text-[11px] font-semibold uppercase tracking-wider text-lime-300">
+                    Registered Address
+                  </p>
+                  <span className="text-white/90">
+                    {contact["reg:address"]}
+                  </span>
+                </div>
+              </li>
+
+              {/* Head Office */}
+              <li className="flex gap-3">
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/15 text-lime-300 backdrop-blur-sm">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="h-3.5 w-3.5"
+                  >
+                    <path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M9 13h.01M9 17h.01M15 9h.01M15 13h.01M15 17h.01" />
+                  </svg>
                 </span>
+                <div className="leading-relaxed">
+                  <p className="mb-0.5 text-[11px] font-semibold uppercase tracking-wider text-lime-300">
+                    Head Office
+                  </p>
+                  <span className="text-white/90">{contact["head office"]}</span>
+                </div>
               </li>
             </ul>
           </div>
@@ -239,7 +299,9 @@ export default function Footer() {
       {/* ---------- Bottom bar ---------- */}
       <div className="relative border-t border-white/15">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-white/80 sm:flex-row sm:px-6 lg:px-8">
-          <p>Khushi Centre for Rehabilitation & Research. All Rights Reserved.</p>
+          <p>
+            Khushi Centre for Rehabilitation & Research. All Rights Reserved.
+          </p>
           <Link
             href="/privacy-policy"
             className="transition-colors hover:text-lime-300"

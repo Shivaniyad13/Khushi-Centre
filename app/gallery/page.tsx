@@ -25,21 +25,21 @@ export default function GalleryPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionTitle
+        {/* <SectionTitle
           eyebrow="Photos"
           title="Through Our Initiatives"
           subtitle="We promote social inclusion, environmental awareness, and community empowerment."
-        />
+        /> */}
 
         {files.length === 0 ? (
           <p className="mt-12 text-center text-gray-500">
-            Koi image nahi mili. /public/gallery folder me gallery-01.jpg ... daalo.
+            No Images
           </p>
         ) : (
           <>
-            <p className="mt-6 text-center text-sm text-gray-500">
+            {/* <p className="mt-6 text-center text-sm text-gray-500">
               {files.length} photos
-            </p>
+            </p> */}
             <div className="mt-8 columns-2 gap-4 sm:columns-3 lg:columns-4 [&>*]:mb-4">
               {files.map((f) => (
                 <a
