@@ -12,11 +12,7 @@ export const siteConfig = {
     phone: "+91-9217396124",
     email: "admin@khushicentre.in",
 
-    regAddress:
-      "65/4/2, Sant Kirandass Ashram, New Delhi",
-
-    headOffice:
-      "GRS India Group, B-14, Sector 64, Noida",
+    office: "GRS India Group, B-14, Sector 64, Noida",
 
     socials: [
       {

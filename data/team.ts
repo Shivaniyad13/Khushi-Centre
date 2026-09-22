@@ -35,6 +35,11 @@ export const leadership: Leader[] = [
     role: "HR Head / Admin",
     image: "/images/team/5.png",
   },
+   {
+    name: "Shivani Yadav",
+    role: "Project Coordinator ",
+    image: "/images/team/9.jpg",
+  },
 ];
 
 export const teamMembers: TeamMember[] = [

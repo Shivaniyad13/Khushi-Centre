@@ -1,0 +1,220 @@
+import Image from "next/image";
+import Link from "next/link";
+import SectionTitle from "@/components/sections/SectionTitle";
+import ProgrammeHero from "@/components/sections/ProgrammeHero";
+
+export const metadata = {
+  title: "Livestock | Khushi Centre",
+  description:
+    "Sustainable livestock care, training, and veterinary support for resilient communities.",
+};
+
+const teamMembers = [
+  {
+    name: "Adv. Kadam Khaib",
+    image: "/images/team/head-livestock.jpg",
+  },
+  {
+    name: "Prof. R.S. Chauhan",
+    image: "/images/team/member-1.jpg",
+  },
+  {
+    name: "Abhinav Kulsesth",
+    image: "/images/team/member-2.jpg",
+  },
+  {
+    name: "Dr. Balram Sahu",
+    image: "/images/team/member-3.jpg",
+  },
+];
+
+const impactProjects = [
+  {
+    number: "01",
+    title: "Panchgavya se Panchparivartan",
+    launchDate: "Ongoing",
+    endDate: "Ongoing",
+    description:
+      "Promoting Panchgavya and its five-fold transformation for sustainable agriculture, health, and rural livelihoods.",
+    outcome:
+      "Revived traditional knowledge, supported organic farming, and improved rural self-reliance.",
+  },
+];
+
+export default function LivestockPage() {
+  return (
+    <>
+      <ProgrammeHero
+        title="Livestock"
+        subtitle="Sustainable livestock care, training, and veterinary support for resilient communities."
+        image="/images/programme-livestock.jpg"
+      />
+
+      {/* Team — no designations */}
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <SectionTitle
+          align="center"
+          eyebrow="Our Team"
+          title="Meet the Livestock Team"
+        />
+
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {teamMembers.map((member) => (
+            <div
+              key={member.name}
+              className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition hover:shadow-md"
+            >
+              <div className="relative h-40 w-full">
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  fill
+                  className="object-cover"
+                />
+              </div>
+              <div className="p-3 text-center">
+                <h3 className="text-xs font-semibold text-gray-900 sm:text-sm">
+                  {member.name}
+                </h3>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* About the Programme — Content + Right Side Image */}
+      <section className="bg-gray-50/60 py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <SectionTitle
+            align="center"
+            eyebrow="About the Programme"
+            title="Sustainable Livestock & Rural Livelihoods"
+          />
+
+          <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
+            {/* Left: Content */}
+            <div className="space-y-5 text-gray-700">
+              <p>
+                We strengthen rural livelihoods through sustainable livestock
+                care, training, and veterinary support for resilient
+                communities.
+              </p>
+
+              <p>
+                The organization is led by eminent young scientists, leaders,
+                and administrators who are committed to mitigating the
+                challenges of socio-economic backwardness, environmental
+                hazards, and enhancing the capacity of local communities to be
+                self-reliant.
+              </p>
+
+              <p>
+                Khushi interventions are evidence-based, focusing on building
+                Peace, Prosperity, and Resilience. Few of our popular programs
+                in livestock health care include preventive vaccination drives,
+                veterinary training workshops, animal nutrition and welfare
+                initiatives, disease awareness campaigns, and capacity building
+                for local farmers.
+              </p>
+
+              <p>
+                We have also contributed to the development and consultations
+                of national and state policies on livestock health, as well as
+                the preparation of manuals and guidelines globally for
+                veterinary care and livestock management.
+              </p>
+
+              <p>
+                We are committed to improving livestock health, disease
+                prevention, and enhancing the capacity of the local community
+                to manage and care for their animals. Our work aims to reduce
+                livestock mortality, improve animal nutrition, and enhance the
+                capacity of the local community to be self-reliant.
+              </p>
+
+              <p>
+                Through our evidence-based interventions, we focus on building
+                Peace, Prosperity, and Resilience. Our programs in livestock
+                health care include preventive vaccination drives, veterinary
+                training workshops, animal nutrition and welfare initiatives,
+                disease awareness campaigns, and capacity building for local
+                farmers.
+              </p>
+            </div>
+
+            {/* Right: Livestock Image */}
+            <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:sticky lg:top-24 lg:h-[32rem]">
+              <Image
+                src="/images/programme-livestock.jpg"
+                alt="Livestock programme"
+                fill
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* See Our Impact Projects */}
+      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
+        <SectionTitle
+          align="center"
+          eyebrow="Our Work"
+          title="See Our Impact Projects"
+        />
+
+        <div className="mt-12 space-y-8">
+          {impactProjects.map((project) => (
+            <div
+              key={project.number}
+              className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:shadow-md sm:p-8"
+            >
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[auto_1fr]">
+                <span className="text-5xl font-bold text-brand/30">
+                  {project.number}
+                </span>
+                <div>
+                  <h3 className="text-xl font-semibold text-gray-900">
+                    {project.title}
+                  </h3>
+
+                  <div className="mt-2 flex flex-wrap gap-3 text-xs font-medium">
+                    <span className="rounded-full bg-brand/10 px-3 py-1 text-brand">
+                      Launched: {project.launchDate}
+                    </span>
+                    <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-700">
+                      Duration: {project.endDate}
+                    </span>
+                  </div>
+
+                  <p className="mt-4 text-sm leading-relaxed text-gray-700">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-4 rounded-xl border border-gray-100 bg-gray-50/60 p-4">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                      What Happened
+                    </p>
+                    <p className="mt-1 text-sm text-gray-800">
+                      {project.outcome}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
+        <Link
+          href="/donate-now"
+          className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-brand-dark"
+        >
+          Support this Programme
+        </Link>
+      </section>
+    </>
+  );
+}

@@ -3,13 +3,7 @@ import { siteConfig } from "@/data/site";
 import SocialIcon from "./SocialIcons";
 
 export default function TopBar() {
-  const {
-    phone,
-    email,
-    regAddress,
-    headOffice,
-    socials,
-  } = siteConfig.topBar;
+  const { phone, email, office, socials } = siteConfig.topBar;
 
   const telHref = "tel:" + phone.replace(/\s/g, "");
 
@@ -56,17 +50,10 @@ export default function TopBar() {
             </a>
           )}
 
-          {/* Registration Address */}
-          {regAddress && (
+          {/* Office */}
+          {office && (
             <span className="hidden text-white/90 lg:inline">
-              <strong>Reg. Address:</strong> {regAddress}
-            </span>
-          )}
-
-          {/* Head Office */}
-          {headOffice && (
-            <span className="hidden text-white/90 xl:inline">
-              <strong>Head Office:</strong> {headOffice}
+              <strong>Office:</strong> {office}
             </span>
           )}
         </div>
