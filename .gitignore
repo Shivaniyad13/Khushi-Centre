@@ -47,3 +47,5 @@ coverage/
 
 # Misc
 *.pem
+
+echo "package-lock.json" >> .gitignore
