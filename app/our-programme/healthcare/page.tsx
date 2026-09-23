@@ -24,7 +24,7 @@ const images = {
 
 const teamMembers = [
   {
-    name: "Dr. Anurag Shrivastav",
+    name: "Dr. Anurag Srivastava",
     image: images.team.anurag,
   },
   {

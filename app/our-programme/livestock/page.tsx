@@ -19,7 +19,7 @@ const teamMembers = [
     image: "/images/team/member-1.jpg",
   },
   {
-    name: "Abhinav Kulsesth",
+    name: "Abhinav Kulshrestha",
     image: "/images/team/member-2.jpg",
   },
   {
