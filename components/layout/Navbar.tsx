@@ -7,10 +7,12 @@ import { siteConfig } from "@/data/site";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [mobileDropdown, setMobileDropdown] = useState<string | null>(null); // 👈 Naya state mobile dropdown ke liye
   const pathname = usePathname();
 
   useEffect(() => {
     setOpen(false);
+    setMobileDropdown(null); // 👈 Route change hone par dropdown band ho jaye
   }, [pathname]);
 
   useEffect(() => {
@@ -26,11 +28,8 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-sm">
       <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[84px] lg:px-8">
-        {/* 👇 logo container header ki full height leta hai */}
-        <Link
-          href="/"
-          className="flex h-full shrink-0 items-center py-2"
-        >
+        {/* Logo */}
+        <Link href="/" className="flex h-full shrink-0 items-center py-2">
           <Image
             src={siteConfig.logo.src}
             alt={siteConfig.logo.alt}
@@ -132,39 +131,79 @@ export default function Navbar() {
       <div
         className={
           "overflow-hidden border-t border-gray-100 bg-white transition-[max-height] duration-300 lg:hidden " +
-          (open ? "max-h-[800px]" : "max-h-0")
+          (open ? "max-h-[90vh]" : "max-h-0") // 👈 800px ki jagah 90vh kiya
         }
       >
-        <ul className="mx-auto flex max-w-7xl flex-col px-4 py-2 sm:px-6">
+        {/* 👈 Inner ul me overflow-y-auto add kiya taaki scroll ho sake */}
+        <ul className="mx-auto flex max-h-[90vh] max-w-7xl flex-col overflow-y-auto px-4 py-2 sm:px-6">
           {siteConfig.nav.map((item) => (
             <li key={item.href}>
-              <Link
-                href={item.href}
-                className={
-                  "block border-b border-gray-100 py-3 text-[15px] font-medium " +
-                  (isActive(item.href) ? "text-brand" : "text-gray-800")
-                }
-              >
-                {item.label}
-              </Link>
-              {item.children && (
-                <ul className="border-b border-gray-100 py-1">
-                  {item.children.map((child) => (
-                    <li key={child.href}>
-                      <Link
-                        href={child.href}
-                        className={
-                          "block py-2 pl-6 pr-2 text-sm " +
-                          (pathname === child.href
-                            ? "font-medium text-brand"
-                            : "text-gray-600")
-                        }
-                      >
-                        {child.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
+              {item.children ? (
+                <>
+                  {/* 👈 Dropdown Toggle Button */}
+                  <button
+                    onClick={() =>
+                      setMobileDropdown((prev) =>
+                        prev === item.href ? null : item.href
+                      )
+                    }
+                    className="flex w-full items-center justify-between border-b border-gray-100 py-3 text-left text-[15px] font-medium text-gray-800"
+                  >
+                    {item.label}
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      className={
+                        "h-4 w-4 transition-transform duration-200 " +
+                        (mobileDropdown === item.href ? "rotate-180" : "")
+                      }
+                    >
+                      <path
+                        d="M6 9l6 6 6-6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                  
+                  {/* 👈 Dropdown Content (Accordion) */}
+                  <ul
+                    className={
+                      "overflow-hidden border-b border-gray-100 transition-[max-height] duration-300 " +
+                      (mobileDropdown === item.href
+                        ? "max-h-[500px]"
+                        : "max-h-0")
+                    }
+                  >
+                    {item.children.map((child) => (
+                      <li key={child.href}>
+                        <Link
+                          href={child.href}
+                          className={
+                            "block py-2 pl-6 pr-2 text-sm " +
+                            (pathname === child.href
+                              ? "font-medium text-brand"
+                              : "text-gray-600")
+                          }
+                        >
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <Link
+                  href={item.href}
+                  className={
+                    "block border-b border-gray-100 py-3 text-[15px] font-medium " +
+                    (isActive(item.href) ? "text-brand" : "text-gray-800")
+                  }
+                >
+                  {item.label}
+                </Link>
               )}
             </li>
           ))}
