@@ -32,8 +32,8 @@ const impactProjects = [
   {
     number: "01",
     title: "Panchgavya se Panchparivartan",
-    launchDate: "Ongoing",
-    endDate: "Ongoing",
+    launchDate: null,
+    endDate: null,
     description:
       "Promoting Panchgavya and its five-fold transformation for sustainable agriculture, health, and rural livelihoods.",
     outcome:
@@ -211,15 +211,22 @@ export default function LivestockPage() {
                     {project.title}
                   </h3>
 
-                  <div className="mt-2 flex flex-wrap gap-3 text-xs font-medium">
-                    <span className="rounded-full bg-brand/10 px-3 py-1 text-brand">
-                      Launched: {project.launchDate}
-                    </span>
+                  {/* Date badges - only shown if launchDate or endDate exists */}
+                  {(project.launchDate || project.endDate) && (
+                    <div className="mt-2 flex flex-wrap gap-3 text-xs font-medium">
+                      {project.launchDate && (
+                        <span className="rounded-full bg-brand/10 px-3 py-1 text-brand">
+                          Launched: {project.launchDate}
+                        </span>
+                      )}
 
-                    <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-700">
-                      Duration: {project.endDate}
-                    </span>
-                  </div>
+                      {project.endDate && (
+                        <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-700">
+                          Duration: {project.endDate}
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   <p className="mt-4 text-sm leading-relaxed text-gray-700">
                     {project.description}

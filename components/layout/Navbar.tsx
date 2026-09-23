@@ -1,4 +1,5 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,12 +8,12 @@ import { siteConfig } from "@/data/site";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [mobileDropdown, setMobileDropdown] = useState<string | null>(null); // 👈 Naya state mobile dropdown ke liye
+  const [mobileDropdown, setMobileDropdown] = useState<string | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
     setOpen(false);
-    setMobileDropdown(null); // 👈 Route change hone par dropdown band ho jaye
+    setMobileDropdown(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -26,7 +27,7 @@ export default function Navbar() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-gray-100 bg-white shadow-sm">
+    <nav className="fixed top-0 left-0 right-0 z-[100] w-full border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-white/80">
       <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-[84px] lg:px-8">
         {/* Logo */}
         <Link href="/" className="flex h-full shrink-0 items-center py-2">
@@ -131,16 +132,14 @@ export default function Navbar() {
       <div
         className={
           "overflow-hidden border-t border-gray-100 bg-white transition-[max-height] duration-300 lg:hidden " +
-          (open ? "max-h-[90vh]" : "max-h-0") // 👈 800px ki jagah 90vh kiya
+          (open ? "max-h-[90dvh]" : "max-h-0")
         }
       >
-        {/* 👈 Inner ul me overflow-y-auto add kiya taaki scroll ho sake */}
-        <ul className="mx-auto flex max-h-[90vh] max-w-7xl flex-col overflow-y-auto px-4 py-2 sm:px-6">
+        <ul className="mx-auto flex max-h-[90dvh] max-w-7xl flex-col overflow-y-auto px-4 py-2 sm:px-6">
           {siteConfig.nav.map((item) => (
             <li key={item.href}>
               {item.children ? (
                 <>
-                  {/* 👈 Dropdown Toggle Button */}
                   <button
                     onClick={() =>
                       setMobileDropdown((prev) =>
@@ -167,8 +166,7 @@ export default function Navbar() {
                       />
                     </svg>
                   </button>
-                  
-                  {/* 👈 Dropdown Content (Accordion) */}
+
                   <ul
                     className={
                       "overflow-hidden border-b border-gray-100 transition-[max-height] duration-300 " +

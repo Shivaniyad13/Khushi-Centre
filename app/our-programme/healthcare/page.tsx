@@ -52,9 +52,9 @@ const teamMembers = [
 const impactProjects = [
   {
     number: "01",
-    title: "Swasth Bachpan Se Swasth Bhavishya",
-    launchDate: "Ongoing",
-    endDate: "Ongoing",
+    title: "Swasth Bachpan Se Swasth Bhavishya Abhiyan",
+    launchDate: "5/06/2008",
+    endDate: "20/08/2013",
     description:
       "A flagship initiative focused on child health, nutrition, immunisation, and early-stage development to build a healthier future for every child.",
     outcome:
@@ -62,9 +62,9 @@ const impactProjects = [
   },
   {
     number: "02",
-    title: "Preventive Care and Healthcare Services",
-    launchDate: "Ongoing",
-    endDate: "Ongoing",
+    title: "Meaningful Engagement and Health Cares Support Program for Old Age",
+    launchDate: "24/04/2008",
+    endDate: "20/08/2012",
     description:
       "Providing accessible preventive care, health check-ups, awareness drives, and essential healthcare services to underserved communities.",
     outcome:
@@ -73,8 +73,8 @@ const impactProjects = [
   {
     number: "03",
     title: "Green Ribbon Campaign",
-    launchDate: "Ongoing",
-    endDate: "Ongoing",
+    launchDate: null,
+    endDate: null,
     description:
       "An awareness campaign promoting mental health, well-being, and social inclusion while reducing the stigma around mental illness.",
     outcome:
@@ -83,8 +83,8 @@ const impactProjects = [
   {
     number: "04",
     title: "Cancer Mukt Bharat Abhiyan",
-    launchDate: "Ongoing",
-    endDate: "Ongoing",
+    launchDate: null,
+    endDate: null,
     description:
       "A nationwide mission for cancer awareness, early screening, and timely referral to reduce the burden of cancer across India.",
     outcome:
@@ -93,8 +93,8 @@ const impactProjects = [
   {
     number: "05",
     title: "Hamara Aspatal",
-    launchDate: "Ongoing",
-    endDate: "Ongoing",
+    launchDate: null,
+    endDate: null,
     description:
       "A community-driven initiative to strengthen local healthcare facilities, improve access to treatment, and support health infrastructure at the grassroots.",
     outcome:
@@ -283,15 +283,22 @@ export default function HealthcarePage() {
                     {project.title}
                   </h3>
 
-                  <div className="mt-2 flex flex-wrap gap-3 text-xs font-medium">
-                    <span className="rounded-full bg-brand/10 px-3 py-1 text-brand">
-                      Launched: {project.launchDate}
-                    </span>
+                  {/* Date badges - only shown if launchDate or endDate exists */}
+                  {(project.launchDate || project.endDate) && (
+                    <div className="mt-2 flex flex-wrap gap-3 text-xs font-medium">
+                      {project.launchDate && (
+                        <span className="rounded-full bg-brand/10 px-3 py-1 text-brand">
+                          Launched: {project.launchDate}
+                        </span>
+                      )}
 
-                    <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-700">
-                      Duration: {project.endDate}
-                    </span>
-                  </div>
+                      {project.endDate && (
+                        <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-700">
+                          Duration: {project.endDate}
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   <p className="mt-4 text-sm leading-relaxed text-gray-700">
                     {project.description}

@@ -10,10 +10,7 @@ export const metadata = {
 };
 
 const teamMembers = [
-
-
-
-   {
+  {
     name: "Saket Mani Trivedi",
     image: "/images/team/1.png",
   },
@@ -21,7 +18,6 @@ const teamMembers = [
     name: "Kernel Vinod Kumar",
     image: "/images/team/head-disaster.jpg",
   },
- 
   {
     name: "Anuj Tiwari",
     image: "/images/team/member-2.jpg",
@@ -40,12 +36,32 @@ const impactProjects = [
   {
     number: "01",
     title: "Kosi Challenge",
-    launchDate: "Ongoing",
-    endDate: "Ongoing",
+    launchDate: "18/08/2008",
+    endDate: "20/08/2010",
     description:
       "A dedicated disaster response and rehabilitation initiative focused on the Kosi river region, providing emergency relief, flood preparedness, and long-term community resilience.",
     outcome:
       "Strengthened disaster preparedness, provided timely relief during floods, and supported rehabilitation of affected communities in the Kosi belt.",
+  },
+  {
+    number: "02",
+    title: "Buy Back Environment",
+    launchDate: "05/06/2012",
+    endDate: "05/06/2014",
+    description:
+      "A dedicated environmental initiative focused on promoting responsible waste management, recycling, resource conservation, and community participation in creating a cleaner and healthier environment. The project encouraged people to return, reuse, and recycle waste materials while creating awareness about sustainable environmental practices.",
+    outcome:
+      "The initiative increased community awareness about recycling and responsible waste disposal, encouraged the recovery and reuse of recyclable materials, and promoted sustainable habits that contributed to a cleaner environment and better resource conservation.",
+  },
+  {
+    number: "03",
+    title: "Environment Health Hazards Screening Camp",
+    launchDate: "12/08/2008",
+    endDate: "12/08/2010",
+    description:
+      "A community-focused initiative aimed at identifying and creating awareness about health hazards caused by environmental factors such as air pollution, contaminated water, poor sanitation, chemical exposure, and unsafe surroundings. The project promoted early screening, preventive healthcare practices, and awareness about maintaining a healthier environment.",
+    outcome:
+      "Health screening and awareness activities helped identify potential environment-related health risks, educated communities about preventive measures, and encouraged safer sanitation, hygiene, and environmental practices to reduce exposure to health hazards.",
   },
 ];
 
@@ -229,15 +245,22 @@ export default function DisasterPage() {
                     {project.title}
                   </h3>
 
-                  <div className="mt-2 flex flex-wrap gap-3 text-xs font-medium">
-                    <span className="rounded-full bg-brand/10 px-3 py-1 text-brand">
-                      Launched: {project.launchDate}
-                    </span>
+                  {/* Date badges - only shown if launchDate or endDate exists */}
+                  {(project.launchDate || project.endDate) && (
+                    <div className="mt-2 flex flex-wrap gap-3 text-xs font-medium">
+                      {project.launchDate && (
+                        <span className="rounded-full bg-brand/10 px-3 py-1 text-brand">
+                          Launched: {project.launchDate}
+                        </span>
+                      )}
 
-                    <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-700">
-                      Duration: {project.endDate}
-                    </span>
-                  </div>
+                      {project.endDate && (
+                        <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-700">
+                          Duration: {project.endDate}
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   <p className="mt-4 text-sm leading-relaxed text-gray-700">
                     {project.description}

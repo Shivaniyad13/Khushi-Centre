@@ -24,7 +24,7 @@ export default function RootLayout({
     <html lang="en" className={poppins.variable}>
       <body className="antialiased">
         <Header />
-        <main>{children}</main>
+        <main className="pt-[70px] lg:pt-[84px]">{children}</main>
         <Footer />
       </body>
     </html>

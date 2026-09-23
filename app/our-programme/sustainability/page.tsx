@@ -12,9 +12,8 @@ export const metadata = {
 const teamMembers = [
   {
     name: "Saket Mani Trivedi",
-     image: "/images/team/1.png",
+    image: "/images/team/1.png",
   },
-
   {
     name: "Mukta Sharma",
     image: "/images/team/10.png",
@@ -23,7 +22,6 @@ const teamMembers = [
     name: "Sumit Kumar",
     image: "/images/team/member-1.jpg",
   },
-  
   {
     name: "Anand Acharya",
     image: "/images/team/member-3.jpg",
@@ -34,8 +32,8 @@ const impactProjects = [
   {
     number: "01",
     title: "Sampoorn Bharat Yatra",
-    launchDate: "Ongoing",
-    endDate: "Ongoing",
+    launchDate: null,
+    endDate: null,
     description:
       "A nationwide journey promoting sustainable living, environmental awareness, and community-led action across urban and rural India.",
     outcome:
@@ -44,8 +42,8 @@ const impactProjects = [
   {
     number: "02",
     title: "Bharat Against Corruption",
-    launchDate: "Ongoing",
-    endDate: "Ongoing",
+    launchDate: null,
+    endDate: null,
     description:
       "An awareness and advocacy campaign encouraging transparency, accountability, and ethical practices for sustainable and equitable development.",
     outcome:
@@ -54,7 +52,7 @@ const impactProjects = [
   {
     number: "03",
     title: "Mission Bharat",
-    launchDate: "Ongoing",
+    launchDate: null,
     endDate: "Ongoing",
     description:
       "A holistic mission integrating environmental protection, renewable energy adoption, waste management, and sustainable livelihoods.",
@@ -64,8 +62,8 @@ const impactProjects = [
   {
     number: "04",
     title: "Smiling Border",
-    launchDate: "Ongoing",
-    endDate: "Ongoing",
+    launchDate: null,
+    endDate: null,
     description:
       "A unique initiative focused on sustainable development, environmental conservation, and community well-being in border regions.",
     outcome:
@@ -257,15 +255,22 @@ export default function SustainabilityPage() {
                     {project.title}
                   </h3>
 
-                  <div className="mt-2 flex flex-wrap gap-3 text-xs font-medium">
-                    <span className="rounded-full bg-brand/10 px-3 py-1 text-brand">
-                      Launched: {project.launchDate}
-                    </span>
+                  {/* Date badges - only shown if launchDate or endDate exists */}
+                  {(project.launchDate || project.endDate) && (
+                    <div className="mt-2 flex flex-wrap gap-3 text-xs font-medium">
+                      {project.launchDate && (
+                        <span className="rounded-full bg-brand/10 px-3 py-1 text-brand">
+                          Launched: {project.launchDate}
+                        </span>
+                      )}
 
-                    <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-700">
-                      Duration: {project.endDate}
-                    </span>
-                  </div>
+                      {project.endDate && (
+                        <span className="rounded-full bg-gray-100 px-3 py-1 text-gray-700">
+                          Duration: {project.endDate}
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   <p className="mt-4 text-sm leading-relaxed text-gray-700">
                     {project.description}
