@@ -5,18 +5,20 @@ const programmes = [
   {
     slug: "healthcare",
     title: "Healthcare",
-    img: "/images/programme-health.jpg",
-    desc: "We believe Healthcare is a fundamental right that nurtures not just the body, but the mind, soul and community as well. Diseases like Cancer and Communicable disease affects millions of lives, often going undiagnosed and undetected due to lack of awareness and access. Our comprehensive healthcare initiatives focus on Physical wellness through preventive care and essential medical services, Emotional well-being through mental health support and counseling, and Societal or community health by addressing the social determinants of health.",
+    img: "/images/programme-education.jpg",
+    desc: "We believe Healthcare is a fundamental right that nurtures not just the body, but the mind, soul and community as well. Diseases like Cancer and Communicable disease affects millions of lives, often going undiagnosed and undetected due to lack of awareness and access. Our comprehensive healthcare initiatives focus on Physical wellness through preventive health care and   addressing environment health , Emotional well-being through mental health support and counseling, and Societal or community health",
     points: [
-      "Preventive care & medical services",
+      "Preventive care & medical Support",
       "Mental health support",
       "Community health programs",
+      "Environmental health hazards"
     ],
   },
   {
     slug: "education",
     title: "Education",
-    img: "/images/programme-education.jpg",
+    
+    img: "/images/programme-health.jpg",
     desc: "Timely intervention is a powerful tool not just in health, but in preventing the environmental health hazards that threatens the communities. We believe that education is the foundation for lasting change—when people are informed, they make better decisions, not only for their health but for their families, neighborhoods, and futures. That's why we prioritize community education by non-formal education, training and sensitizing communities about environment health hazards that goes beyond illness.",
     points: [
       "Non-formal education",
@@ -28,8 +30,8 @@ const programmes = [
     slug: "agriculture",
     title: "Agriculture",
     img: "/images/programme-agriculture.jpg",
-    desc: "Farming is the main source of earning in villages. We promote eco-friendly and sustainable agricultural practices through natural farming, use of bio-fertilizers, water saving methods, and soil care. We focus on eco-friendly techniques that not only increase yields but also protect the environment and ensure long-term productivity. We highly support seed preservation, water conservation, and community-based farming models that strengthen local food systems.",
-    points: ["Natural farming", "Seed preservation", "Horticulture & floriculture"],
+    desc: "Farming is the main source of earning in villages. We promote earth friendly and sustainable agricultural practices through natural  and organic farming, use of bio-fertilizers, water saving methods, and soil care. We focus on  techniques that not only increase yields but also protect the environment and ensure long-term productivity. We highly support seed preservation, water conservation, and community-based farming models that strengthen local food systems.",
+    points: ["Natural farming", "Seed preservation", "Horticulture & floriculture","Soil Conservation"],
   },
   {
     slug: "livestock",
@@ -38,18 +40,18 @@ const programmes = [
     desc: "We recognize the immense ecological, economic, and cultural value of desi Gau in rural life. Our focus goes beyond animal care—we promote Gauvigyan Anusandhan to revive and integrate traditional knowledge systems that support health, agriculture, and sustainable living. Our central approach is the promotion of Panchgavya—a combination of five sacred products from the cow that are milk, curd, ghee, urine, and dung.",
     points: [
       "Gauvigyan Anusandhan",
-      "Panchgavya promotion",
-      "Protection of native breeds",
+      "Panchgavya Se Panchparivartan",
+      "Protection  & Conservation of native breeds",
     ],
   },
   {
     slug: "disaster",
     title: "Disaster",
     img: "/images/programme-disaster.jpg",
-    desc: "Our dedicated team works tirelessly on the ground to provide emergency aid, including food, clean water, medical supplies, clothing, and temporary shelter. We also focus on long-term rehabilitation, helping families rebuild their lives and communities regain stability.",
+    desc: "Our dedicated team works tirelessly on the ground to provide emergency aid, including food, clean water, medical supplies, clothing, and temporary shelter. We also focus on long-term rehabilitation, helping families rebuild their lives  and strenthing communities by enhancing its capacity building  stability.",
     points: [
       "Emergency aid",
-      "Long-term rehabilitation",
+      "Long-term Rehabilitation & Restoration ",
       "Community stability",
     ],
   },

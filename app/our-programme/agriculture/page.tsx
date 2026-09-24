@@ -15,17 +15,19 @@ const teamMembers = [
     image: "/images/team/head-agriculture.jpg",
   },
   {
-    name: "Shashikant",
-    image: "/images/team/member-1.jpg",
+    name: "Prof.Guru Prasad",
+    image: "/images/team/member-3.jpg",
   },
   {
     name: "Dr. Karuna Shankar",
     image: "/images/team/member-2.jpg",
   },
+
   {
-    name: "Guru Prasad",
-    image: "/images/team/member-3.jpg",
+    name: "Shashikant",
+    image: "/images/team/member-1.jpg",
   },
+
 ];
 
 export default function AgriculturePage() {
@@ -109,66 +111,36 @@ export default function AgriculturePage() {
 
           <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
             {/* Left: Content */}
+
             <div className="space-y-5 text-gray-700">
               <p>
-                We support sustainable farming practices, empowering farmers to
-                enhance productivity and protect natural resources.
+                We support sustainable farming practices that empower farmers to improve
+                productivity, strengthen livelihoods, and protect natural resources for
+                future generations.
               </p>
 
               <p>
-                The organization is led by eminent young scientists, leaders,
-                and administrators who are committed to mitigating the
-                challenges of socio-economic backwardness, environmental
-                hazards, and enhancing the capacity of local communities to be
+                Khushi is led by eminent young scientists, leaders, and administrators
+                committed to addressing socio-economic challenges, environmental hazards,
+                and strengthening the capacity of local communities to become
                 self-reliant.
               </p>
 
               <p>
-                Khushi interventions are evidence-based, focusing on building
-                Peace, Prosperity, and Resilience. Few of our popular programs
-                in agriculture include sustainable farming practices, soil and
-                water conservation initiatives, organic farming promotion, crop
-                diversification projects, and capacity-building programs for
-                small and marginal farmers.
+                Our evidence-based interventions focus on building Peace, Prosperity, and
+                Resilience through sustainable farming, soil and water conservation,
+                organic farming, crop diversification, and capacity-building programs
+                for small and marginal farmers.
               </p>
 
               <p>
-                We have also contributed to the development and consultations
-                of national and state policies on agriculture, as well as the
-                preparation of manuals and guidelines globally for sustainable
-                and climate-resilient farming practices.
-              </p>
-
-              <p>
-                The organization is led by eminent young scientists, leaders,
-                and administrators who are committed to mitigating the
-                challenges of socio-economically backward communities,
-                environmental hazards, and who are committed to promoting
-                sustainable agriculture, improving farmers’ livelihoods, and
-                enhancing the capacity of the local community to adopt
-                climate-smart farming practices. Who are committed to
-                increasing crop productivity, supporting small and marginal
-                farmers, and enhancing the capacity of the local community to
-                be self-reliant.
-              </p>
-
-              <p>
-                Khushi interventions are evidence-based, focusing on building
-                Peace, Prosperity, and Resilience. Few of our popular programs
-                in agriculture are sustainable farming practices, soil and
-                water conservation initiatives, organic farming promotion, crop
-                diversification projects, and capacity-building programs for
-                farmers.
-              </p>
-
-              <p>
-                We have also contributed to the development and consultations
-                of national and state policies on agriculture, as well as the
-                preparation of manuals and guidelines globally for sustainable
-                and climate-resilient farming practices.
+                We also contribute to national and state-level consultations and the
+                development of manuals and guidelines promoting sustainable and
+                climate-resilient agriculture. Through knowledge sharing and community
+                engagement, we help farmers adopt practical and environmentally
+                responsible farming practices.
               </p>
             </div>
-
             {/* Right: Sticky Agriculture Image */}
             <div className="lg:sticky lg:top-24 lg:self-start">
               <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">

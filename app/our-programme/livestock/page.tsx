@@ -10,18 +10,21 @@ export const metadata = {
 };
 
 const teamMembers = [
-  {
-    name: "Adv. Kadam Khaib",
-    image: "/images/team/head-livestock.jpg",
-  },
-  {
-    name: "Prof. R.S. Chauhan",
-    image: "/images/team/member-1.jpg",
-  },
+
   {
     name: "Abhinav Kulshrestha",
     image: "/images/team/member-2.jpg",
   },
+  {
+    name: "Adv. Ashutosh Bansal",
+    image: "/images/team/head-livestock.jpg",
+  },
+
+  {
+    name: "Prof. R.S. Chauhan",
+    image: "/images/team/member-1.jpg",
+  },
+
   {
     name: "Dr. Balram Sahu",
     image: "/images/team/member-3.jpg",
@@ -122,52 +125,34 @@ export default function LivestockPage() {
 
           <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
             {/* Left: Content */}
+
             <div className="space-y-5 text-gray-700">
               <p>
-                We strengthen rural livelihoods through sustainable livestock
-                care, training, and veterinary support for resilient
-                communities.
+                We strengthen rural livelihoods through sustainable livestock care,
+                veterinary support, training, and animal welfare initiatives, helping
+                communities build healthier and more resilient livelihoods.
               </p>
 
               <p>
-                The organization is led by eminent young scientists, leaders,
-                and administrators who are committed to mitigating the
-                challenges of socio-economic backwardness, environmental
-                hazards, and enhancing the capacity of local communities to be
+                Khushi is led by eminent young scientists, leaders, and administrators
+                committed to addressing socio-economic challenges, environmental hazards,
+                and strengthening the capacity of local communities to become
                 self-reliant.
               </p>
 
               <p>
-                Khushi interventions are evidence-based, focusing on building
-                Peace, Prosperity, and Resilience. Few of our popular programs
-                in livestock health care include preventive vaccination drives,
-                veterinary training workshops, animal nutrition and welfare
-                initiatives, disease awareness campaigns, and capacity building
-                for local farmers.
+                Our evidence-based interventions focus on building Peace, Prosperity, and
+                Resilience through preventive vaccination drives, veterinary training
+                workshops, animal nutrition and welfare programs, disease awareness
+                campaigns, and capacity building for local farmers.
               </p>
 
               <p>
-                We have also contributed to the development and consultations
-                of national and state policies on livestock health, as well as
-                the preparation of manuals and guidelines globally for
-                veterinary care and livestock management.
-              </p>
-
-              <p>
-                We are committed to improving livestock health, disease
-                prevention, and enhancing the capacity of the local community
-                to manage and care for their animals. Our work aims to reduce
-                livestock mortality, improve animal nutrition, and enhance the
-                capacity of the local community to be self-reliant.
-              </p>
-
-              <p>
-                Through our evidence-based interventions, we focus on building
-                Peace, Prosperity, and Resilience. Our programs in livestock
-                health care include preventive vaccination drives, veterinary
-                training workshops, animal nutrition and welfare initiatives,
-                disease awareness campaigns, and capacity building for local
-                farmers.
+                We also contribute to national and state-level consultations and the
+                development of manuals and guidelines related to livestock health,
+                veterinary care, and sustainable livestock management. Our work aims to
+                reduce animal disease and mortality while promoting responsible and
+                informed livestock care.
               </p>
             </div>
 
@@ -175,11 +160,11 @@ export default function LivestockPage() {
             <div className="lg:sticky lg:top-24 lg:self-start">
               <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">
                 <Image
-                  src="/images/programme-livestock.jpg"
+                  src="/gallery/gallery-17.jpg"
                   alt="Livestock programme"
                   fill
                   priority
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
             </div>

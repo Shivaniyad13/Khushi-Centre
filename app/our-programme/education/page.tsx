@@ -113,59 +113,43 @@ export default function EducationPage() {
 
           <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
             {/* Left: Content */}
-            <div className="space-y-5 text-gray-700">
-              <p>
-                We strengthen communities through inclusive education, skill
-                development, and lifelong learning opportunities for every
-                individual.
-              </p>
+          
+<div className="space-y-5 text-gray-700">
+  <p>
+    We strengthen communities through inclusive education, skill development,
+    and lifelong learning opportunities, with a focus on empowering
+    individuals and creating sustainable community development.
+  </p>
 
-              <p>
-                The organization is led by eminent young scientists, leaders,
-                and administrators who are committed to mitigating the
-                challenges of socio-economic backwardness, environmental health
-                hazards, and enhancing the capacity for making the local
-                community self-reliant.
-              </p>
+  <p>
+    Khushi is led by eminent young scientists, leaders, and administrators
+    committed to addressing socio-economic challenges, environmental health
+    hazards, and building the capacity of local communities to become
+    self-reliant.
+  </p>
 
-              <p>
-                Khushi interventions are evidence-based, focusing on building
-                Peace, Prosperity, and Resilience. Few of our popular programs
-                include Buy Back Environment, Green Ribbon Campaign, Swasth
-                Bachpan Swasth Bhavishya Abhiyan, meaningful engagement
-                programs for adolescents and youth, Smiling Borders, and
-                Sampoorn Bharat Yatra.
-              </p>
+  <p>
+    Our evidence-based interventions focus on building Peace, Prosperity, and
+    Resilience through programs such as Buy Back Environment, Green Ribbon
+    Campaign, Swasth Bachpan Swasth Bhavishya Abhiyan, adolescent and youth
+    engagement programs, Smiling Borders, and Sampoorn Bharat Yatra.
+  </p>
 
-              <p>
-                We have also contributed to the development and consultations
-                of national and state policies on health, as well as the
-                preparation of manuals globally for disaster risk reduction and
-                climate change.
-              </p>
-
-              <p>
-                Timely intervention is a powerful tool — not just in health,
-                but in preventing the environmental health hazards that
-                threaten communities. We believe education is the foundation
-                for lasting change. When people are informed, they make better
-                decisions — not only for their health but for their families,
-                neighborhoods, and futures.
-              </p>
-
-              <p>
-                That&apos;s why we prioritize non-formal education, training,
-                and sensitizing communities. Our approach combines awareness
-                campaigns, life knowledge on hygiene and nutrition, and mental
-                well-being sessions to create a holistic impact.
-              </p>
-            </div>
+  <p>
+    We believe education and timely intervention are foundations for lasting
+    change. Through non-formal education, training, awareness campaigns, and
+    community sensitization on hygiene, nutrition, mental well-being,
+    environmental safety, disaster risk reduction, and climate change, we
+    empower communities to make informed decisions and build healthier,
+    resilient futures.
+  </p>
+</div>
 
             {/* Right: Sticky Education Image */}
             <div className="lg:sticky lg:top-24 lg:self-start">
               <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">
                 <Image
-                  src="/images/programme-education.jpg"
+                   src="/images/programme-health.jpg"
                   alt="Education programme"
                   fill
                   priority

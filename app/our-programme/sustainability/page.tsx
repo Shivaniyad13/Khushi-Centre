@@ -18,9 +18,17 @@ const teamMembers = [
     name: "Mukta Sharma",
     image: "/images/team/10.png",
   },
+   {
+    name: "Raj Kapoor",
+    image: "/images/team/12.png",
+  },
   {
     name: "Sumit Kumar",
     image: "/images/team/member-1.jpg",
+  },
+  {
+    name: "Adv. Kadam Khaib",
+    image: "/images/team/head-livestock.jpg",
   },
   {
     name: "Anand Acharya",
@@ -29,18 +37,29 @@ const teamMembers = [
 ];
 
 const impactProjects = [
+
   {
     number: "01",
-    title: "Sampoorn Bharat Yatra",
-    launchDate: null,
-    endDate: null,
+    title: "Buy Back Environment",
+    launchDate: "05/06/2012",
+    endDate: "05/06/2014",
     description:
-      "A nationwide journey promoting sustainable living, environmental awareness, and community-led action across urban and rural India.",
+      "A dedicated environmental initiative focused on promoting responsible waste management, recycling, resource conservation, and community participation in creating a cleaner and healthier environment. The project encouraged people to return, reuse, and recycle waste materials while creating awareness about sustainable environmental practices.",
     outcome:
-      "Mobilised thousands of citizens, inspired green initiatives, and strengthened the movement for a cleaner, greener Bharat.",
+      "The initiative increased community awareness about recycling and responsible waste disposal, encouraged the recovery and reuse of recyclable materials, and promoted sustainable habits that contributed to a cleaner environment and better resource conservation.",
   },
   {
     number: "02",
+    title: "Smiling Border",
+    launchDate: null,
+    endDate: null,
+    description:
+      "A unique initiative focused on sustainable development, environmental conservation, and community well-being in border regions.",
+    outcome:
+      "Fostered resilience, promoted eco-friendly practices, and improved quality of life in underserved border communities.",
+  },
+  {
+    number: "03",
     title: "Bharat Against Corruption",
     launchDate: null,
     endDate: null,
@@ -50,25 +69,36 @@ const impactProjects = [
       "Increased public awareness, empowered communities to demand accountability, and promoted good governance at grassroots levels.",
   },
   {
-    number: "03",
+    number: "04",
+    title: "Sampoorn Bharat Yatra",
+    launchDate: null,
+    endDate: null,
+    description:
+      "A nationwide journey promoting sustainable living, environmental awareness, and community-led action across urban and rural India.",
+    outcome:
+      "Mobilised thousands of citizens, inspired green initiatives, and strengthened the movement for a cleaner, greener Bharat.",
+  },
+  {
+    number: "05",
     title: "Mission Bharat",
     launchDate: null,
     endDate: "Ongoing",
     description:
-      "A holistic mission integrating environmental protection, renewable energy adoption, waste management, and sustainable livelihoods.",
+      "Mission Bharat is a community grievance redressal initiative that enables citizens to raise complaints and report local issues through a structured platform, connecting them with the concerned government authorities for timely action and resolution.",
     outcome:
-      "Accelerated adoption of eco-friendly practices, reduced carbon footprints, and created green livelihood opportunities.",
+      "Improved access to grievance redressal, strengthened citizen-government communication, and supported faster resolution of community issues through direct coordination with relevant authorities.",
   },
   {
-    number: "04",
-    title: "Smiling Border",
-    launchDate: null,
-    endDate: null,
-    description:
-      "A unique initiative focused on sustainable development, environmental conservation, and community well-being in border regions.",
-    outcome:
-      "Fostered resilience, promoted eco-friendly practices, and improved quality of life in underserved border communities.",
-  },
+  number: "06",
+  title: "Feed India Campaign",
+  launchDate: null,
+  endDate: null,
+  description:
+    "A food security initiative focused on addressing hunger and malnutrition by providing food supplies, organising community kitchens, and promoting sustainable food systems.",
+  outcome:
+    "Improved access to nutritious food, supported vulnerable communities, and promoted sustainable and community-led approaches to food security.",
+},
+
 ];
 
 export default function SustainabilityPage() {
@@ -136,82 +166,35 @@ export default function SustainabilityPage() {
 
           <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
             {/* Left: Content */}
+
             <div className="space-y-5 text-gray-700">
               <p>
-                We champion eco-friendly practices, renewable resources, and
-                community-led actions for a greener, balanced planet.
+                We promote sustainable development through eco-friendly practices,
+                renewable resources, natural resource conservation, and community-led
+                initiatives that support a greener and healthier environment.
               </p>
 
               <p>
-                The organization is led by eminent young scientists, leaders,
-                and administrators who are committed to mitigating the
-                challenges of socio-economically backward communities,
-                environmental hazards, and who are committed to promoting
-                sustainability, reducing environmental impact, and enhancing
-                the capacity of the local community to adopt eco-friendly
-                practices.
+                Khushi is led by eminent young scientists, leaders, and administrators
+                committed to addressing environmental challenges, raising awareness about
+                climate change, and strengthening the capacity of local communities to
+                adopt sustainable and self-reliant practices.
               </p>
 
               <p>
-                We are committed to conserving natural resources, raising
-                awareness about climate change, and enhancing the capacity of
-                the local community to be self-reliant. We are committed to
-                integrating renewable energy, reducing waste, and enhancing the
-                capacity of the local community to adopt sustainable
-                livelihoods.
+                Our evidence-based interventions focus on building Peace, Prosperity, and
+                Resilience through renewable energy adoption, water conservation, waste
+                management and recycling, tree plantation, biodiversity conservation,
+                climate awareness, and sustainable livelihood programs for youth and
+                women.
               </p>
 
               <p>
-                Khushi interventions are evidence-based, focusing on building
-                Peace, Prosperity, and Resilience. Few of our popular programs
-                in sustainability are green energy adoption campaigns, water
-                conservation initiatives, waste management and recycling
-                programs, urban and rural greening projects, and sustainable
-                livelihood training programs for youth and women.
-              </p>
-
-              <p>
-                We have also contributed to the development and consultations
-                of national and state policies on sustainability and
-                environmental protection, as well as the preparation of manuals
-                and guidelines globally for climate action, ecological
-                restoration, and sustainable community development.
-              </p>
-
-              <p>
-                The organization is led by eminent young scientists, leaders,
-                and administrators who are committed to mitigating the
-                challenges of socio-economically backward communities,
-                environmental hazards, and who are committed to fostering
-                sustainable development, promoting environmental awareness, and
-                enhancing the capacity of the local community to live in
-                harmony with nature.
-              </p>
-
-              <p>
-                We are committed to encouraging resource conservation,
-                supporting community-led green initiatives, and enhancing the
-                capacity of the local community to be self-reliant. We are
-                committed to reducing carbon footprints, promoting biodiversity
-                conservation, and enhancing the capacity of the local community
-                to adopt eco-friendly lifestyles and practices.
-              </p>
-
-              <p>
-                Khushi interventions are evidence-based, focusing on building
-                Peace, Prosperity, and Resilience. Few of our popular programs
-                in sustainability are climate awareness campaigns, renewable
-                energy adoption drives, community tree plantation initiatives,
-                sustainable waste management projects, and training programs
-                for youth and women on eco-friendly practices.
-              </p>
-
-              <p>
-                We have also contributed to the development and consultations
-                of national and state policies on environmental sustainability,
-                as well as the preparation of manuals and guidelines globally
-                for climate resilience, environmental protection, and
-                sustainable community development.
+                We also contribute to consultations and the development of manuals and
+                guidelines related to environmental protection, climate resilience,
+                ecological restoration, and sustainable community development, helping
+                communities reduce their environmental impact and adopt responsible
+                lifestyles.
               </p>
             </div>
 
@@ -219,7 +202,7 @@ export default function SustainabilityPage() {
             <div className="lg:sticky lg:top-24 lg:self-start">
               <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">
                 <Image
-                  src="/images/programme-sustainability.jpg"
+                  src="/gallery/gallery-91.jpeg"
                   alt="Sustainability programme"
                   fill
                   priority

@@ -43,26 +43,8 @@ const impactProjects = [
     outcome:
       "Strengthened disaster preparedness, provided timely relief during floods, and supported rehabilitation of affected communities in the Kosi belt.",
   },
-  {
-    number: "02",
-    title: "Buy Back Environment",
-    launchDate: "05/06/2012",
-    endDate: "05/06/2014",
-    description:
-      "A dedicated environmental initiative focused on promoting responsible waste management, recycling, resource conservation, and community participation in creating a cleaner and healthier environment. The project encouraged people to return, reuse, and recycle waste materials while creating awareness about sustainable environmental practices.",
-    outcome:
-      "The initiative increased community awareness about recycling and responsible waste disposal, encouraged the recovery and reuse of recyclable materials, and promoted sustainable habits that contributed to a cleaner environment and better resource conservation.",
-  },
-  {
-    number: "03",
-    title: "Environment Health Hazards Screening Camp",
-    launchDate: "12/08/2008",
-    endDate: "12/08/2010",
-    description:
-      "A community-focused initiative aimed at identifying and creating awareness about health hazards caused by environmental factors such as air pollution, contaminated water, poor sanitation, chemical exposure, and unsafe surroundings. The project promoted early screening, preventive healthcare practices, and awareness about maintaining a healthier environment.",
-    outcome:
-      "Health screening and awareness activities helped identify potential environment-related health risks, educated communities about preventive measures, and encouraged safer sanitation, hygiene, and environmental practices to reduce exposure to health hazards.",
-  },
+  
+  
 ];
 
 export default function DisasterPage() {
@@ -148,63 +130,32 @@ export default function DisasterPage() {
             {/* Left: Content */}
             <div className="space-y-5 text-gray-700">
               <p>
-                We strengthen community resilience through preparedness,
-                response, and recovery programs during disasters and crises.
+                We strengthen community resilience through disaster preparedness,
+                emergency response, and recovery programs, helping communities better
+                prepare for and recover from natural and man-made disasters.
               </p>
 
               <p>
-                The organization is led by eminent young scientists, leaders,
-                and administrators who are committed to mitigating the
-                challenges of socio-economic backwardness, environmental
-                hazards, and enhancing the capacity of local communities to be
-                self-reliant.
+                Khushi is led by eminent young scientists, leaders, and administrators
+                committed to addressing socio-economic challenges, environmental hazards,
+                and strengthening the capacity of local communities to become
+                self-reliant and resilient.
               </p>
 
               <p>
-                Khushi interventions are evidence-based, focusing on building
-                Peace, Prosperity, and Resilience. Few of our popular programs
-                in disaster management include community disaster preparedness
-                workshops, early warning systems, relief and rehabilitation
-                initiatives, resilience-building trainings, and capacity
-                development for local disaster response teams.
+                Our evidence-based interventions focus on building Peace, Prosperity, and
+                Resilience through community disaster preparedness workshops, early
+                warning systems, relief and rehabilitation initiatives, resilience
+                training, and capacity development for local disaster response teams.
               </p>
 
               <p>
-                We have also contributed to the development and consultations
-                of national and state policies on disaster management, as well
-                as the preparation of manuals and guidelines globally for
-                disaster risk reduction and climate resilience.
-              </p>
-
-              <p>
-                The organization is led by eminent young scientists, leaders,
-                and administrators who are committed to mitigating the
-                challenges of socio-economically backward communities,
-                environmental hazards, and who are committed to strengthening
-                disaster preparedness, response, and community resilience. Who
-                are committed to reducing the impact of natural and man-made
-                disasters, building local capacities for emergency response,
-                and enhancing the capacity of the local community to be
-                self-reliant.
-              </p>
-
-              <p>
-                Khushi interventions are evidence-based, focusing on building
-                Peace, Prosperity, and Resilience. Few of our popular programs
-                in disaster management are community disaster preparedness
-                workshops, early warning systems, relief and rehabilitation
-                initiatives, resilience-building trainings, and capacity
-                development for local disaster response teams.
-              </p>
-
-              <p>
-                We have also contributed to the development and consultations
-                of national and state policies on disaster management, as well
-                as the preparation of manuals and guidelines globally for
-                disaster risk reduction and climate resilience.
+                We also contribute to national and state-level consultations and the
+                development of manuals and guidelines related to disaster risk reduction
+                and climate resilience, supporting communities in reducing disaster
+                risks and strengthening local emergency response capacities.
               </p>
             </div>
-
             {/* Right: Sticky Disaster Image */}
             <div className="lg:sticky lg:top-24 lg:self-start">
               <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">

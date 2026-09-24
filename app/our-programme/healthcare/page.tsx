@@ -11,7 +11,7 @@ export const metadata = {
 
 const images = {
   hero: "/images/programme-health.jpg",
-  about: "/images/programme-health.jpg",
+  about:"/images/programme-education.jpg",
   team: {
     anurag: "/images/team/11.jpg",
     rakhi: "/images/team/member-1.jpg",
@@ -52,7 +52,7 @@ const teamMembers = [
 const impactProjects = [
   {
     number: "01",
-    title: "Swasth Bachpan Se Swasth Bhavishya Abhiyan",
+    title: "Swasth Bachpan Swasth Bhavishya Abhiyan",
     launchDate: "5/06/2008",
     endDate: "20/08/2013",
     description:
@@ -93,13 +93,23 @@ const impactProjects = [
   {
     number: "05",
     title: "Hamara Aspatal",
-    launchDate: null,
-    endDate: null,
+    launchDate: "2008",
+    endDate: "2013",
     description:
       "A community-driven initiative to strengthen local healthcare facilities, improve access to treatment, and support health infrastructure at the grassroots.",
     outcome:
       "Better-equipped local health centres, improved patient care, and stronger community ownership of public health.",
   },
+  {
+      number: "03",
+      title: "Environment Health Hazards Screening Camp",
+      launchDate: "12/08/2008",
+      endDate: "12/08/2010",
+      description:
+        "A community-focused initiative aimed at identifying and creating awareness about health hazards caused by environmental factors such as air pollution, contaminated water, poor sanitation, chemical exposure, and unsafe surroundings. The project promoted early screening, preventive healthcare practices, and awareness about maintaining a healthier environment.",
+      outcome:
+        "Health screening and awareness activities helped identify potential environment-related health risks, educated communities about preventive measures, and encouraged safer sanitation, hygiene, and environmental practices to reduce exposure to health hazards.",
+    },
 ];
 
 export default function HealthcarePage() {
@@ -185,63 +195,34 @@ export default function HealthcarePage() {
             {/* Left: Content */}
             <div className="space-y-5 text-gray-700">
               <p>
-                We promote accessible healthcare, preventive awareness, and
-                holistic well-being for every individual and community.
+                We promote accessible healthcare, preventive awareness, and holistic
+                well-being for every individual, with a focus on underserved and
+                socio-economically backward communities.
               </p>
 
               <p>
-                The organization is led by eminent young scientists, leaders,
-                and administrators who are committed to mitigating the
-                challenges of socio-economic backwardness, environmental health
-                hazards, and enhancing the capacity of local communities to be
-                self-reliant.
+                The organization is led by eminent doctors, healthcare professionals,
+                young scientists, leaders, and administrators committed to improving
+                access to quality healthcare, addressing environmental health hazards,
+                reducing health inequities, and strengthening the capacity of local
+                communities to become self-reliant.
               </p>
 
               <p>
-                Khushi interventions are evidence-based, focusing on building
-                Peace, Prosperity, and Resilience. Few of our popular programs
-                in healthcare include Swasth Bachpan Se Swasth Bhavishya,
-                community health camps, maternal and child health initiatives,
-                preventive healthcare awareness programs, and capacity building
-                for local health workers.
+                Khushi interventions are evidence-based and focused on building Peace,
+                Prosperity, and Resilience. Our healthcare programs include Swasth
+                Bachpan Se Swasth Bhavishya, community health camps, maternal and child
+                health initiatives, preventive healthcare awareness, and capacity
+                building for local health workers.
               </p>
 
               <p>
-                We have also contributed to the development and consultations
-                of national and state policies on health, as well as the
-                preparation of manuals and guidelines globally for public
-                health, disease prevention, and health system strengthening.
-              </p>
-
-              <p>
-                The organization is led by eminent young scientists, leaders,
-                and administrators who are committed to mitigating the
-                challenges of socio-economically backward communities,
-                environmental health hazards, and who are committed to
-                improving access to quality healthcare, preventive health
-                services, and enhancing the capacity of the local community to
-                be self-reliant. Who are committed to mitigating health
-                inequities, raising awareness about disease prevention, and
-                enhancing the capacity of the local community to be
-                self-reliant.
-              </p>
-
-              <p>
-                Khushi interventions are evidence-based, focusing on building
-                Peace, Prosperity, and Resilience. Few of our popular programs
-                in healthcare are Swasth Bachpan Se Swasth Bhavishya,
-                community health camps, maternal and child health initiatives,
-                preventive healthcare awareness programs, and capacity building
-                for local health workers.
-              </p>
-
-              <p>
-                We have also contributed to the development and consultations
-                of national and state policies on health, as well as the
-                preparation of manuals and guidelines globally for public
-                health, disease prevention, and health system strengthening.
+                We have also contributed to national and state health policy development,
+                consultations, and the preparation of manuals and guidelines related to
+                public health, disease prevention, and health system strengthening.
               </p>
             </div>
+        
 
             {/* Right: Sticky Healthcare Image */}
             <div className="lg:sticky lg:top-24 lg:self-start">
