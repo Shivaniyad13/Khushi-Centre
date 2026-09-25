@@ -41,6 +41,37 @@ export default function HomePage() {
       {/* TOP BANNER — sits directly below the navbar */}
       <HeroSlider />
 
+    {/* TAGLINE STRIP — Premium */}
+<section className="relative overflow-hidden bg-gradient-to-r from-brand via-brand-dark to-brand text-white">
+  {/* soft glow orbs */}
+  <div className="pointer-events-none absolute -left-20 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-white/20 blur-3xl" />
+  <div className="pointer-events-none absolute -right-20 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-white/20 blur-3xl" />
+
+  {/* shimmer sweep */}
+  <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent animate-shimmer" />
+
+  <div className="relative mx-auto flex max-w-7xl flex-col items-center justify-center gap-3 px-4 py-5 text-center sm:flex-row sm:gap-5 sm:px-6 lg:px-8">
+    <p className="group cursor-default text-base font-bold tracking-[0.15em] uppercase sm:text-lg transition-all duration-500 hover:tracking-[0.25em] hover:text-white">
+      Every Smile Is Precious
+    </p>
+
+    <span className="hidden h-1.5 w-1.5 rounded-full bg-white/70 shadow-[0_0_10px_rgba(255,255,255,0.9)] sm:block animate-pulse" />
+
+    <p className="text-sm font-medium text-white/90 sm:text-base transition-colors duration-300 hover:text-white">
+      Serving Communities Since 2008
+    </p>
+
+    <span className="hidden h-1.5 w-1.5 rounded-full bg-white/70 shadow-[0_0_10px_rgba(255,255,255,0.9)] sm:block animate-pulse" />
+
+    <p className="relative inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-semibold backdrop-blur-md shadow-[0_0_20px_rgba(255,255,255,0.15)] transition-all duration-500 hover:bg-white hover:text-brand hover:shadow-[0_0_35px_rgba(255,255,255,0.6)] hover:scale-105">
+      <span className="h-2 w-2 rounded-full bg-white transition-colors duration-500 group-hover:bg-brand" />
+      18 Years of Impact · 2008–2026
+    </p>
+  </div>
+
+  {/* bottom light border */}
+  <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/50 to-transparent" />
+</section>
       {/* FROM CHALLENGE TO CHANGE — two-column layout with image on the right */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -119,8 +150,8 @@ export default function HomePage() {
           />
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {[
-              { t: "Healthcare", d: "We believe Healthcare is a fundamental right that nurtures not just the body, but the mind, soul and community as well.", img: "programme-health.jpg" },
-              { t: "Education", d: "Timely intervention is a powerful tool not just in health, but in preventing the environmental health hazards that threatens the communities.", img: "programme-education.jpg" },
+              { t: "Healthcare", d: "We believe Healthcare is a fundamental right that nurtures not just the body, but the mind, soul and community as well.", img: "programme-education.jpg" },
+              { t: "Education", d: "Timely intervention is a powerful tool not just in health, but in preventing the environmental health hazards that threatens the communities.", img: "programme-health.jpg" },
               { t: "Agriculture", d: "Farming is the main source of earning in villages. We promote eco-friendly and sustainable agricultural practices through natural farming.", img: "programme-agriculture.jpg" },
               { t: "Livestock", d: "We recognize the immense ecological, economic, and cultural value of desi Gay in rural life. Our focus goes beyond animal care.", img: "programme-livestock.jpg" },
               { t: "Disaster", d: "Our dedicated team works tirelessly on the ground to provide emergency aid, including food, clean water, medical supplies, clothing, and temporary shelter.", img: "programme-disaster.jpg" },
