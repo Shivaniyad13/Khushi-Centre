@@ -9,9 +9,11 @@ const nextConfig: NextConfig = {
     contentDispositionType: "attachment",
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
     remotePatterns: [
+      { protocol: "http", hostname: "localhost", port: "5000" },
+      { protocol: "http", hostname: "127.0.0.1", port: "5000" },
       { protocol: "https", hostname: "khushicentre.in" },
       { protocol: "https", hostname: "www.khushicentre.in" },
-      { protocol: "https", hostname: "res.cloudinary.com" },   // ⬅️ Cloudinary add karo (testimonial videos ke liye)
+      { protocol: "https", hostname: "res.cloudinary.com" },
     ],
   },
 };

@@ -83,8 +83,8 @@ export default function CampaignPage() {
               </div>
             </Link>
           ))}
-        </div>
-      </section>
+        </div>             
+      </section>                                             
 
       {/* Donate CTA */}
       <section className="bg-gray-50">

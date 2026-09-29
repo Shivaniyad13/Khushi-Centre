@@ -10,16 +10,19 @@ export default function AdminLoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const getApiUrl = (): string => process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
     setLoading(true);
 
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/admin/login`, {
+      const baseUrl = getApiUrl();
+      const res = await fetch(`${baseUrl}/api/admin/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: email.trim(), password }),
       });
 
       const data = await res.json();
@@ -28,58 +31,78 @@ export default function AdminLoginPage() {
         throw new Error(data.error || "Login failed");
       }
 
-      localStorage.setItem("admin_token", data.token);
-      router.push("/admin");
-    } catch (err: any) {
-      setError(err.message || "Something went wrong");
+      if (data.token) {
+        localStorage.setItem("admin_token", data.token);
+        router.push("/admin");
+      } else {
+        throw new Error("Invalid token received from server");
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Something went wrong";
+      setError(msg);
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 to-slate-700 p-4">
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white p-8 rounded-xl shadow-2xl w-full max-w-md"
-      >
-        <h1 className="text-2xl font-bold text-slate-900 mb-1">Admin Login</h1>
-        <p className="text-sm text-gray-500 mb-6">Khushi Centre Dashboard</p>
-
-        {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-2 rounded mb-4 text-sm">
-            {error}
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 p-4">
+      <div className="w-full max-w-md">
+        <div className="mb-6 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-400 font-extrabold text-white shadow-lg text-xl">
+            KC
           </div>
-        )}
+          <h1 className="text-2xl font-extrabold text-white">Khushi Admin Portal</h1>
+          <p className="mt-1 text-xs text-emerald-400 font-medium">Rehabilitation & Research Centre</p>
+        </div>
 
-        <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-        <input
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          placeholder="admin@khushi.com"
-          className="w-full border border-gray-300 rounded-lg px-3 py-2 mb-4 focus:outline-none focus:ring-2 focus:ring-slate-900"
-        />
-
-        <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-          placeholder="••••••••"
-          className="w-full border border-gray-300 rounded-lg px-3 py-2 mb-6 focus:outline-none focus:ring-2 focus:ring-slate-900"
-        />
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full bg-slate-900 text-white py-2.5 rounded-lg font-medium hover:bg-slate-800 transition disabled:opacity-50"
+        <form
+          onSubmit={handleSubmit}
+          className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl shadow-2xl"
         >
-          {loading ? "Logging in..." : "Login"}
-        </button>
-      </form>
+          {error && (
+            <div className="mb-5 rounded-lg border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
+              {error}
+            </div>
+          )}
+
+          <div className="mb-4">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Admin Email
+            </label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              placeholder="admin@khushicentre.in"
+              className="w-full rounded-xl border border-white/10 bg-slate-900/60 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            />
+          </div>
+
+          <div className="mb-6">
+            <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-300">
+              Password
+            </label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              placeholder="••••••••"
+              className="w-full rounded-xl border border-white/10 bg-slate-900/60 px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 py-3 text-sm font-bold text-white shadow-lg transition hover:from-emerald-500 hover:to-teal-400 disabled:opacity-50"
+          >
+            {loading ? "Authenticating..." : "Sign In to Dashboard"}
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
