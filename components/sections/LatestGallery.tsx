@@ -10,7 +10,7 @@ export default function LatestGallery() {
   const [loading, setLoading] = useState<boolean>(true);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const getApiUrl = () =>
+  const getApiUrl = (): string =>
     process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function LatestGallery() {
     (async () => {
       try {
         const baseUrl = getApiUrl();
-        const res = await fetch(`${baseUrl}/api/gallery`, {
+        const res = await fetch(baseUrl + "/api/gallery", {
           cache: "no-store",
         });
         if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -56,7 +56,7 @@ export default function LatestGallery() {
       return rawUrl;
     }
     const baseUrl = getApiUrl();
-    return `${baseUrl}${rawUrl.startsWith("/") ? "" : "/"}${rawUrl}`;
+    return baseUrl + (rawUrl.startsWith("/") ? "" : "/") + rawUrl;
   };
 
   return (
@@ -107,42 +107,58 @@ export default function LatestGallery() {
         ) : (
           <>
             {/* Main slide */}
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-emerald-100 shadow-xl shadow-emerald-900/5 sm:aspect-[16/9] sm:rounded-2xl">
-              {images.map((img, i) => (
-                <div
-                  key={img.id || i}
-                  className={`absolute inset-0 transition-all duration-700 ease-out ${
-                    i === active
-                      ? "opacity-100 scale-100 z-10"
-                      : "opacity-0 scale-105 z-0"
-                  }`}
-                >
-                  <Image
-                    src={resolveImageUrl(img.url)}
-                    alt={img.caption ?? `Gallery image ${i + 1}`}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 1024px) 100vw, 1000px"
-                    className="object-cover"
-                    priority={i === 0}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                  {img.caption && (
-                    <div className="absolute bottom-3 left-3 right-3 z-20 sm:bottom-4 sm:left-4 sm:right-4">
-                      <p className="max-w-xl text-xs font-semibold text-white drop-shadow-lg sm:text-sm">
-                        {img.caption}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              ))}
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-emerald-100 bg-emerald-950/5 shadow-xl shadow-emerald-900/5 sm:aspect-[16/9] sm:rounded-2xl">
+              {images.map((img, i) => {
+                const slideClass =
+                  "absolute inset-0 transition-all duration-700 ease-out " +
+                  (i === active
+                    ? "opacity-100 scale-100 z-10"
+                    : "opacity-0 scale-105 z-0");
+
+                return (
+                  <div key={img.id || i} className={slideClass}>
+                    {/* Blurred backdrop to fill letterbox area */}
+                    <Image
+                      src={resolveImageUrl(img.url)}
+                      alt=""
+                      fill
+                      unoptimized
+                      aria-hidden
+                      sizes="(max-width: 1024px) 100vw, 1000px"
+                      className="scale-110 object-cover blur-2xl opacity-60"
+                    />
+
+                    {/* Actual image — contain so nothing is cropped */}
+                    <Image
+                      src={resolveImageUrl(img.url)}
+                      alt={img.caption || "Gallery image " + (i + 1)}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 1024px) 100vw, 1000px"
+                      className="relative z-10 object-contain"
+                      priority={i === 0}
+                    />
+
+                    {/* Caption gradient */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
+
+                    {img.caption && (
+                      <div className="absolute bottom-3 left-3 right-3 z-30 sm:bottom-4 sm:left-4 sm:right-4">
+                        <p className="max-w-xl text-xs font-semibold text-white drop-shadow-lg sm:text-sm">
+                          {img.caption}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
 
               {images.length > 1 && (
                 <>
                   <button
                     onClick={() => go(active - 1)}
                     aria-label="Previous"
-                    className="absolute left-2 top-1/2 z-20 -translate-y-1/2 rounded-full border border-white/40 bg-white/30 p-1.5 text-emerald-800 backdrop-blur-md transition hover:bg-emerald-500 hover:text-white sm:left-3 sm:p-2"
+                    className="absolute left-2 top-1/2 z-40 -translate-y-1/2 rounded-full border border-white/40 bg-white/30 p-1.5 text-emerald-800 backdrop-blur-md transition hover:bg-emerald-500 hover:text-white sm:left-3 sm:p-2"
                   >
                     <svg
                       className="h-3.5 w-3.5 sm:h-4 sm:w-4"
@@ -159,7 +175,7 @@ export default function LatestGallery() {
                   <button
                     onClick={() => go(active + 1)}
                     aria-label="Next"
-                    className="absolute right-2 top-1/2 z-20 -translate-y-1/2 rounded-full border border-white/40 bg-white/30 p-1.5 text-emerald-800 backdrop-blur-md transition hover:bg-emerald-500 hover:text-white sm:right-3 sm:p-2"
+                    className="absolute right-2 top-1/2 z-40 -translate-y-1/2 rounded-full border border-white/40 bg-white/30 p-1.5 text-emerald-800 backdrop-blur-md transition hover:bg-emerald-500 hover:text-white sm:right-3 sm:p-2"
                   >
                     <svg
                       className="h-3.5 w-3.5 sm:h-4 sm:w-4"
@@ -176,45 +192,51 @@ export default function LatestGallery() {
                 </>
               )}
 
-              <div className="absolute bottom-2.5 left-1/2 z-20 flex -translate-x-1/2 gap-1.5 sm:bottom-3">
-                {images.map((_, i) => (
-                  <button
-                    key={i}
-                    onClick={() => go(i)}
-                    aria-label={`Go to slide ${i + 1}`}
-                    className={`h-1 rounded-full transition-all duration-500 ${
-                      i === active
-                        ? "w-5 bg-emerald-400 sm:w-6"
-                        : "w-1 bg-white/70 hover:bg-white"
-                    }`}
-                  />
-                ))}
+              <div className="absolute bottom-2.5 left-1/2 z-40 flex -translate-x-1/2 gap-1.5 sm:bottom-3">
+                {images.map((_, i) => {
+                  const dotClass =
+                    "h-1 rounded-full transition-all duration-500 " +
+                    (i === active
+                      ? "w-5 bg-emerald-400 sm:w-6"
+                      : "w-1 bg-white/70 hover:bg-white");
+                  return (
+                    <button
+                      key={i}
+                      onClick={() => go(i)}
+                      aria-label={"Go to slide " + (i + 1)}
+                      className={dotClass}
+                    />
+                  );
+                })}
               </div>
             </div>
 
             {/* Thumbnail strip */}
             {images.length > 1 && (
               <div className="mt-3 flex justify-center gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-4 sm:gap-2.5">
-                {images.map((img, i) => (
-                  <button
-                    key={img.id || i}
-                    onClick={() => go(i)}
-                    className={`relative h-11 w-16 shrink-0 overflow-hidden rounded-lg border-2 transition-all duration-300 sm:h-12 sm:w-20 ${
-                      i === active
-                        ? "border-emerald-500 scale-105 shadow-lg shadow-emerald-500/30"
-                        : "border-white/60 opacity-70 hover:opacity-100"
-                    }`}
-                  >
-                    <Image
-                      src={resolveImageUrl(img.url)}
-                      alt=""
-                      fill
-                      unoptimized
-                      sizes="100px"
-                      className="object-cover"
-                    />
-                  </button>
-                ))}
+                {images.map((img, i) => {
+                  const thumbClass =
+                    "relative h-11 w-16 shrink-0 overflow-hidden rounded-lg border-2 bg-emerald-50 transition-all duration-300 sm:h-12 sm:w-20 " +
+                    (i === active
+                      ? "border-emerald-500 scale-105 shadow-lg shadow-emerald-500/30"
+                      : "border-white/60 opacity-70 hover:opacity-100");
+                  return (
+                    <button
+                      key={img.id || i}
+                      onClick={() => go(i)}
+                      className={thumbClass}
+                    >
+                      <Image
+                        src={resolveImageUrl(img.url)}
+                        alt=""
+                        fill
+                        unoptimized
+                        sizes="100px"
+                        className="object-cover"
+                      />
+                    </button>
+                  );
+                })}
               </div>
             )}
           </>
