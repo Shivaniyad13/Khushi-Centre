@@ -21,7 +21,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={poppins.variable}>
+    <html
+      lang="en"
+      className={poppins.variable}
+      data-scroll-behavior="smooth"
+    >
       <body className="antialiased">
         <Header />
         <main className="pt-[70px] lg:pt-[84px]">{children}</main>
