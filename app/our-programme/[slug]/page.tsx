@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { programmes } from "@/data/programmes";
 import { siteConfig } from "@/data/site";
+import ProgrammeTeamSection from "@/components/sections/ProgrammeTeamSection";
 
 type Params = { slug: string };
 
@@ -97,6 +98,9 @@ export default async function ProgrammeDetailPage({
           </Link>
         </div>
       </section>
+
+      {/* ================= TEAM SECTION (id="team") ================= */}
+      <ProgrammeTeamSection slug={slug} />
 
       {/* Related programmes */}
       <section className="border-t border-gray-100 bg-gray-50">

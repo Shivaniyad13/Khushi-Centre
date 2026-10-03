@@ -9,77 +9,37 @@ export const metadata = {
     "Eco-friendly practices, renewable resources, and community-led actions for a greener, balanced planet.",
 };
 
+const images = {
+  hero: "/images/programme-sustainability.jpg",
+  about: "/gallery/gallery-91.jpeg",
+};
+
 const teamMembers = [
-  {
-    name: "Saket Mani Trivedi",
-    image: "/images/team/1.png",
-  },
-  {
-    name: "Mukta Sharma",
-    image: "/images/team/10.png",
-  },
-   {
-    name: "Raj Kapoor",
-    image: "/images/team/12.png",
-  },
-  {
-    name: "Sumit Kumar",
-    image: "/images/team/member-1.jpg",
-  },
-  {
-    name: "Adv. Kadam Khaib",
-    image: "/images/team/head-livestock.jpg",
-  },
-  {
-    name: "Anand Acharya",
-    image: "/images/team/member-3.jpg",
-  },
+  { name: "Saket Mani Trivedi", image: "/images/team/1.png" },
+  { name: "Mukta Sharma", image: "/images/team/10.png" },
+  { name: "Raj Kapoor", image: "/images/team/12.png" },
+  { name: "Sumit Kumar", image: "/images/team/member-1.jpg" },
+  { name: "Adv. Kadam Khaib", image: "/images/team/head-livestock.jpg" },
+  { name: "Anand Acharya", image: "/images/team/member-3.jpg" },
 ];
 
-const impactProjects = [
+// ---------------- Impact Projects ----------------
+// image: /images/campaigns/... folder se path
+// link: external ya internal link (optional)
+const impactProjects: {
+  number: string;
+  title: string;
+  launchDate: string | null;
+  endDate: string | null;
+  description: string;
+  outcome: string;
+  image?: string;
+  link?: string;
+}[] = [
 
-  {
+
+   {
     number: "01",
-    title: "Buy Back Environment",
-    launchDate: "05/06/2012",
-    endDate: "05/06/2014",
-    description:
-      "A dedicated environmental initiative focused on promoting responsible waste management, recycling, resource conservation, and community participation in creating a cleaner and healthier environment. The project encouraged people to return, reuse, and recycle waste materials while creating awareness about sustainable environmental practices.",
-    outcome:
-      "The initiative increased community awareness about recycling and responsible waste disposal, encouraged the recovery and reuse of recyclable materials, and promoted sustainable habits that contributed to a cleaner environment and better resource conservation.",
-  },
-  {
-    number: "02",
-    title: "Smiling Border",
-    launchDate: null,
-    endDate: null,
-    description:
-      "A unique initiative focused on sustainable development, environmental conservation, and community well-being in border regions.",
-    outcome:
-      "Fostered resilience, promoted eco-friendly practices, and improved quality of life in underserved border communities.",
-  },
-  {
-    number: "03",
-    title: "Bharat Against Corruption",
-    launchDate: null,
-    endDate: null,
-    description:
-      "An awareness and advocacy campaign encouraging transparency, accountability, and ethical practices for sustainable and equitable development.",
-    outcome:
-      "Increased public awareness, empowered communities to demand accountability, and promoted good governance at grassroots levels.",
-  },
-  {
-    number: "04",
-    title: "Sampoorn Bharat Yatra",
-    launchDate: null,
-    endDate: null,
-    description:
-      "A nationwide journey promoting sustainable living, environmental awareness, and community-led action across urban and rural India.",
-    outcome:
-      "Mobilised thousands of citizens, inspired green initiatives, and strengthened the movement for a cleaner, greener Bharat.",
-  },
-  {
-    number: "05",
     title: "Mission Bharat",
     launchDate: null,
     endDate: "Ongoing",
@@ -87,18 +47,70 @@ const impactProjects = [
       "Mission Bharat is a community grievance redressal initiative that enables citizens to raise complaints and report local issues through a structured platform, connecting them with the concerned government authorities for timely action and resolution.",
     outcome:
       "Improved access to grievance redressal, strengthened citizen-government communication, and supported faster resolution of community issues through direct coordination with relevant authorities.",
+    image: "/images/campaigns/campaign-viksit-bharat.png",
+    link: "https://missionbharat.org/",
   },
   {
-  number: "06",
-  title: "Feed India Campaign",
-  launchDate: null,
-  endDate: null,
-  description:
-    "A food security initiative focused on addressing hunger and malnutrition by providing food supplies, organising community kitchens, and promoting sustainable food systems.",
-  outcome:
-    "Improved access to nutritious food, supported vulnerable communities, and promoted sustainable and community-led approaches to food security.",
-},
-
+    number: "02",
+    title: "Buy Back Environment",
+    launchDate: "05/06/2012",
+    endDate: "05/06/2014",
+    description:
+      "A dedicated environmental initiative focused on promoting responsible waste management, recycling, resource conservation, and community participation in creating a cleaner and healthier environment. The project encouraged people to return, reuse, and recycle waste materials while creating awareness about sustainable environmental practices.",
+    outcome:
+      "The initiative increased community awareness about recycling and responsible waste disposal, encouraged the recovery and reuse of recyclable materials, and promoted sustainable habits that contributed to a cleaner environment and better resource conservation.",
+    image: "/images/campaigns/campaign-buy-back-environment.png",
+    link: "/campaign/buy-back-environment-2012",
+  },
+  {
+    number: "03",
+    title: "Smiling Border",
+    launchDate: null,
+    endDate: null,
+    description:
+      "A unique initiative focused on sustainable development, environmental conservation, and community well-being in border regions.",
+    outcome:
+      "Fostered resilience, promoted eco-friendly practices, and improved quality of life in underserved border communities.",
+    image: "/images/campaigns/campaign-smiling-borders.png",
+    link: "/campaign/smiling-border",
+  },
+  {
+    number: "04",
+    title: "Bharat Against Corruption",
+    launchDate: null,
+    endDate: null,
+    description:
+      "An awareness and advocacy campaign encouraging transparency, accountability, and ethical practices for sustainable and equitable development.",
+    outcome:
+      "Increased public awareness, empowered communities to demand accountability, and promoted good governance at grassroots levels.",
+    image: "/images/campaigns/campaign-anti-corruption.jpg",
+    link: "",
+  },
+  {
+    number: "05",
+    title: "Sampoorn Bharat Yatra",
+    launchDate: null,
+    endDate: null,
+    description:
+      "A nationwide journey promoting sustainable living, environmental awareness, and community-led action across urban and rural India.",
+    outcome:
+      "Mobilised thousands of citizens, inspired green initiatives, and strengthened the movement for a cleaner, greener Bharat.",
+    image: "/images/campaigns/campaign-sampoorn-bharat.jpg",
+    link: "/campaign/sampoorn-bharat-yatra",
+  },
+ 
+  {
+    number: "06",
+    title: "Feed India Campaign",
+    launchDate: null,
+    endDate: null,
+    description:
+      "A food security initiative focused on addressing hunger and malnutrition by providing food supplies, organising community kitchens, and promoting sustainable food systems.",
+    outcome:
+      "Improved access to nutritious food, supported vulnerable communities, and promoted sustainable and community-led approaches to food security.",
+    image: "/images/campaigns/campaign-feed-india.png",
+    link: "/campaign/feed-india-campaign",
+  },
 ];
 
 export default function SustainabilityPage() {
@@ -108,39 +120,49 @@ export default function SustainabilityPage() {
       <ProgrammeHero
         title="Sustainability"
         subtitle="We champion eco-friendly practices, renewable resources, and community-led actions for a greener, balanced planet."
-        image="/images/programme-sustainability.jpg"
+        image={images.hero}
       />
 
       {/* Team Section */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionTitle
-          align="center"
-          // eyebrow="Our Team"
-          title="Sustainability Team"
-        />
+        <SectionTitle align="center" title="Sustainability Team" />
 
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {teamMembers.map((member) => (
             <div
               key={member.name}
               className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition hover:shadow-md"
             >
-              <div className="relative h-40 w-full overflow-hidden bg-gradient-to-br from-brand/10 to-brand/20">
-                {/* Emoji fallback layer (always rendered underneath) */}
+              <div
+                className="relative h-40 w-full overflow-hidden"
+                style={{
+                  background:
+                    "linear-gradient(135deg, rgba(0,128,0,0.10), rgba(0,128,0,0.20))",
+                }}
+              >
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 flex items-center justify-center"
+                  className="absolute inset-0 z-0 flex items-center justify-center"
                 >
-                  <span className="text-6xl leading-none">👤</span>
+                  <span
+                    className="text-6xl leading-none"
+                    style={{ fontSize: "4rem" }}
+                  >
+                    👤
+                  </span>
                 </div>
 
-                {/* Image layer (CSS background — fails silently if 404) */}
                 {member.image ? (
                   <div
                     role="img"
                     aria-label={member.name}
-                    className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-                    style={{ backgroundImage: `url("${member.image}")` }}
+                    className="absolute inset-0 z-10"
+                    style={{
+                      backgroundImage: `url("${member.image}")`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                      backgroundRepeat: "no-repeat",
+                    }}
                   />
                 ) : null}
               </div>
@@ -164,45 +186,46 @@ export default function SustainabilityPage() {
             title="Building a Sustainable Tomorrow"
           />
 
-          <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
+          <div className="mt-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
             {/* Left: Content */}
-
-            <div className="space-y-5 text-gray-700">
-              <p>
-                We promote sustainable development through eco-friendly practices,
-                renewable resources, natural resource conservation, and community-led
-                initiatives that support a greener and healthier environment.
+            <div className="space-y-5">
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                We promote sustainable development through eco-friendly
+                practices, renewable resources, natural resource conservation,
+                and community-led initiatives that support a greener and
+                healthier environment.
               </p>
 
-              <p>
-                Khushi is led by eminent young scientists, leaders, and administrators
-                committed to addressing environmental challenges, raising awareness about
-                climate change, and strengthening the capacity of local communities to
-                adopt sustainable and self-reliant practices.
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                Khushi is led by eminent young scientists, leaders, and
+                administrators committed to addressing environmental
+                challenges, raising awareness about climate change, and
+                strengthening the capacity of local communities to adopt
+                sustainable and self-reliant practices.
               </p>
 
-              <p>
-                Our evidence-based interventions focus on building Peace, Prosperity, and
-                Resilience through renewable energy adoption, water conservation, waste
-                management and recycling, tree plantation, biodiversity conservation,
-                climate awareness, and sustainable livelihood programs for youth and
-                women.
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                Our evidence-based interventions focus on building Peace,
+                Prosperity, and Resilience through renewable energy adoption,
+                water conservation, waste management and recycling, tree
+                plantation, biodiversity conservation, climate awareness, and
+                sustainable livelihood programs for youth and women.
               </p>
 
-              <p>
-                We also contribute to consultations and the development of manuals and
-                guidelines related to environmental protection, climate resilience,
-                ecological restoration, and sustainable community development, helping
-                communities reduce their environmental impact and adopt responsible
-                lifestyles.
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                We also contribute to consultations and the development of
+                manuals and guidelines related to environmental protection,
+                climate resilience, ecological restoration, and sustainable
+                community development, helping communities reduce their
+                environmental impact and adopt responsible lifestyles.
               </p>
             </div>
 
-            {/* Right: Sticky Sustainability Image */}
-            <div className="lg:sticky lg:top-24 lg:self-start">
+            {/* Right: Image */}
+            <div className="w-full">
               <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">
                 <Image
-                  src="/gallery/gallery-91.jpeg"
+                  src={images.about}
                   alt="Sustainability programme"
                   fill
                   priority
@@ -226,19 +249,34 @@ export default function SustainabilityPage() {
           {impactProjects.map((project) => (
             <div
               key={project.number}
-              className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:shadow-md sm:p-8"
+              className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:shadow-md sm:p-8"
             >
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[auto_1fr]">
-                <span className="text-5xl font-bold text-brand/30">
-                  {project.number}
-                </span>
+              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[180px_1fr]">
+                {/* Left: Number + Campaign Image */}
+                <div className="flex flex-col items-center gap-4">
+                  <span className="text-5xl font-bold text-brand/30">
+                    {project.number}
+                  </span>
 
+                  {project.image && (
+                    <div className="relative h-28 w-28 overflow-hidden rounded-2xl border border-gray-100 bg-gradient-to-br from-brand/5 via-white to-brand/10 sm:h-32 sm:w-32">
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        sizes="128px"
+                        className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {/* Right: Content */}
                 <div>
                   <h3 className="text-xl font-semibold text-gray-900">
                     {project.title}
                   </h3>
 
-                  {/* Date badges - only shown if launchDate or endDate exists */}
                   {(project.launchDate || project.endDate) && (
                     <div className="mt-2 flex flex-wrap gap-3 text-xs font-medium">
                       {project.launchDate && (
@@ -263,11 +301,41 @@ export default function SustainabilityPage() {
                     <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                       What Happened
                     </p>
-
                     <p className="mt-1 text-sm text-gray-800">
                       {project.outcome}
                     </p>
                   </div>
+
+                  {/* Link button */}
+                  {project.link && (
+                    <Link
+                      href={project.link}
+                      target={
+                        project.link.startsWith("http") ? "_blank" : undefined
+                      }
+                      rel={
+                        project.link.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
+                    >
+                      Know More
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                      >
+                        <path
+                          d="M5 12h14M12 5l7 7-7 7"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>

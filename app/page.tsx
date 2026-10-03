@@ -3,42 +3,6 @@ import Image from "next/image";
 import SectionTitle from "@/components/sections/SectionTitle";
 import HeroSlider from "@/components/sections/HeroSlider";
 import LatestGallery from "@/components/sections/LatestGallery";
-import { useState, useEffect, useRef } from 'react';
-import {
-    X
-} from 'lucide-react';
-
-
-
-
-
-// ─── Page Load Popup ──────────────────────────────────────────────
-    const [showPopup, setShowPopup] = useState(false)
-
-    // Popup har page load par show karo (thoda delay ke saath)
-    useEffect(() => {
-        const timer = setTimeout(() => setShowPopup(true), 400)
-        return () => clearTimeout(timer)
-    }, [])
-
-    // Popup open ho to background scroll band
-    useEffect(() => {
-        if (showPopup) {
-            document.body.style.overflow = 'hidden'
-        }
-    }, [showPopup])
-
-    const closePopup = () => {
-        setShowPopup(false)
-        document.body.style.overflow = 'auto'
-    }
-
-
-
-
-
-
-
 
 const faqs = [
   {
@@ -74,47 +38,6 @@ const faqs = [
 export default function HomePage() {
   return (
     <>
-
-
-
-
-
-
-
-{showPopup && (
-                <div
-                    className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-                    onClick={closePopup}
-                >
-                    <div
-                        className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl"
-                        onClick={(e) => e.stopPropagation()}
-                    >
-
-                        <button
-                            onClick={closePopup}
-                            aria-label="Close popup"
-                            className="absolute right-3 top-3 z-10 rounded-full bg-white/90 p-2 text-gray-800 shadow-md transition hover:bg-white hover:text-black"
-                        >
-                            <X className="h-5 w-5" />
-                        </button>
-
-                        <img
-                            src="/popup.png"
-                            alt="Popup"
-                            className="max-h-[85vh] w-full object-contain"
-                        />
-                    </div>
-                </div>
-            )}
-
-
-
-
-
-
-
-
       {/* TOP BANNER — sits directly below the navbar */}
       <HeroSlider />
 

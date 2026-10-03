@@ -15,26 +15,10 @@ export const siteConfig = {
     office: "GRS India Group, B-14, Sector 64, Noida",
 
     socials: [
-      {
-        label: "Facebook",
-        href: "https://www.facebook.com/KhushiCentreForRehabilitationResearch/",
-        icon: "facebook" as const,
-      },
-      {
-        label: "Instagram",
-        href: "https://www.instagram.com/khushicentre2008",
-        icon: "instagram" as const,
-      },
-      {
-        label: "YouTube",
-        href: "https://youtube.com/@khushicentre",
-        icon: "youtube" as const,
-      },
-      {
-        label: "Twitter",
-        href: "https://x.com/",
-        icon: "twitter" as const,
-      },
+      { label: "Facebook",  href: "https://www.facebook.com/KhushiCentreForRehabilitationResearch/", icon: "facebook" as const },
+      { label: "Instagram", href: "https://www.instagram.com/khushicentre2008", icon: "instagram" as const },
+      { label: "YouTube",   href: "https://youtube.com/@khushicentre", icon: "youtube" as const },
+      { label: "Twitter",   href: "https://x.com/", icon: "twitter" as const },
     ],
   },
 
@@ -43,82 +27,57 @@ export const siteConfig = {
       label: "Home",
       href: "/",
     },
-
     {
       label: "About",
       href: "/about-us",
       children: [
-        {
-          label: "Our Team",
-          href: "/our-team",
-        },
-        {
-          label: "Articles",
-          href: "/Articles",
-        },
+        { label: "Our Team", href: "/our-team" },
+        { label: "Articles", href: "/Articles" },
       ],
     },
-
     {
       label: "Our Programme",
       href: "/our-programme",
       children: [
-        {
-          label: "All Programmes",
-          href: "/our-programme",
-        },
-        {
-          label: "Healthcare",
-          href: "/our-programme/healthcare",
-        },
-        {
-          label: "Education",
-          href: "/our-programme/education",
-        },
-        {
-          label: "Agriculture",
-          href: "/our-programme/agriculture",
-        },
-        {
-          label: "Livestock",
-          href: "/our-programme/livestock",
-        },
-        {
-          label: "Disaster",
-          href: "/our-programme/disaster",
-        },
-        {
-          label: "Sustainability",
-          href: "/our-programme/sustainability",
-        },
+        { label: "All Programmes",  href: "/our-programme" },
+        { label: "Healthcare",      href: "/our-programme/healthcare" },
+        { label: "Education",       href: "/our-programme/education" },
+        { label: "Agriculture",     href: "/our-programme/agriculture" },
+        { label: "Livestock",       href: "/our-programme/livestock" },
+        { label: "Disaster",        href: "/our-programme/disaster" },
+        { label: "Sustainability",  href: "/our-programme/sustainability" },
       ],
     },
-
-    {
+   {
       label: "Gallery",
-      href: "/gallery",
+      href: "/gallery",                 // 👈 parent link (optional landing page)
+      children: [
+        { label: "Images", href: "/gallery" },
+        { label: "Videos", href: "/gallery/videos" },
+        { label: "News",   href: "/gallery/news" },
+      ],
     },
-
     {
       label: "Contact",
       href: "/contact-us",
     },
-
     {
       label: "Campaign",
       href: "/campaign",
+      highlight: true,           // 👈 isse button jaisa highlight hoga
     },
   ] as {
     label: string;
     href: string;
+    highlight?: boolean;         // 👈 type me add kiya
     children?: {
       label: string;
       href: string;
     }[];
   }[],
 
- donate: {
-  label: "Support Us",
-  href: "/donate-now",   // folder ke naam se match
-},
+  donate: {
+    label: "Support Us",
+    href: "/donate-now",
+  },
 };
