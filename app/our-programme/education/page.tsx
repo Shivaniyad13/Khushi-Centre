@@ -44,11 +44,7 @@ export default function EducationPage() {
 
       {/* Team Section */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionTitle
-          align="center"
-          // eyebrow="Our Team"
-          title="Education Team"
-        />
+        <SectionTitle align="center" title="Education Team" />
 
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {teamMembers.map((member) => (
@@ -63,7 +59,6 @@ export default function EducationPage() {
                     "linear-gradient(135deg, rgba(0,128,0,0.10), rgba(0,128,0,0.20))",
                 }}
               >
-                {/* Emoji fallback (bottom layer, always visible) */}
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 z-0 flex items-center justify-center"
@@ -76,7 +71,6 @@ export default function EducationPage() {
                   </span>
                 </div>
 
-                {/* Image layer (top layer) — CSS background, silent on 404 */}
                 {member.image ? (
                   <div
                     role="img"
@@ -111,45 +105,46 @@ export default function EducationPage() {
             title="Education for Lasting Change"
           />
 
-          <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
+          <div className="mt-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
             {/* Left: Content */}
-          
-<div className="space-y-5 text-gray-700">
-  <p>
-    We strengthen communities through inclusive education, skill development,
-    and lifelong learning opportunities, with a focus on empowering
-    individuals and creating sustainable community development.
-  </p>
+            <div className="space-y-5">
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                We strengthen communities through inclusive education, skill
+                development, and lifelong learning opportunities, with a focus
+                on empowering individuals and creating sustainable community
+                development.
+              </p>
 
-  <p>
-    Khushi is led by eminent young scientists, leaders, and administrators
-    committed to addressing socio-economic challenges, environmental health
-    hazards, and building the capacity of local communities to become
-    self-reliant.
-  </p>
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                Khushi is led by eminent young scientists, leaders, and
+                administrators committed to addressing socio-economic
+                challenges, environmental health hazards, and building the
+                capacity of local communities to become self-reliant.
+              </p>
 
-  <p>
-    Our evidence-based interventions focus on building Peace, Prosperity, and
-    Resilience through programs such as Buy Back Environment, Green Ribbon
-    Campaign, Swasth Bachpan Swasth Bhavishya Abhiyan, adolescent and youth
-    engagement programs, Smiling Borders, and Sampoorn Bharat Yatra.
-  </p>
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                Our evidence-based interventions focus on building Peace,
+                Prosperity, and Resilience through programs such as Buy Back
+                Environment, Green Ribbon Campaign, Swasth Bachpan Swasth
+                Bhavishya Abhiyan, adolescent and youth engagement programs,
+                Smiling Borders, and Sampoorn Bharat Yatra.
+              </p>
 
-  <p>
-    We believe education and timely intervention are foundations for lasting
-    change. Through non-formal education, training, awareness campaigns, and
-    community sensitization on hygiene, nutrition, mental well-being,
-    environmental safety, disaster risk reduction, and climate change, we
-    empower communities to make informed decisions and build healthier,
-    resilient futures.
-  </p>
-</div>
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                We believe education and timely intervention are foundations
+                for lasting change. Through non-formal education, training,
+                awareness campaigns, and community sensitization on hygiene,
+                nutrition, mental well-being, environmental safety, disaster
+                risk reduction, and climate change, we empower communities to
+                make informed decisions and build healthier, resilient futures.
+              </p>
+            </div>
 
-            {/* Right: Sticky Education Image */}
-            <div className="lg:sticky lg:top-24 lg:self-start">
+            {/* Right: Image */}
+            <div className="w-full">
               <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">
                 <Image
-                   src="/images/programme-health.jpg"
+                  src="/images/programme-health.jpg"
                   alt="Education programme"
                   fill
                   priority

@@ -22,12 +22,10 @@ const teamMembers = [
     name: "Dr. Karuna Shankar",
     image: "/images/team/member-2.jpg",
   },
-
   {
     name: "Shashikant",
     image: "/images/team/member-1.jpg",
   },
-
 ];
 
 export default function AgriculturePage() {
@@ -42,11 +40,7 @@ export default function AgriculturePage() {
 
       {/* Team Section */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionTitle
-          align="center"
-          // eyebrow="Our Team"
-          title="Agriculture Team"
-        />
+        <SectionTitle align="center" title="Agriculture Team" />
 
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {teamMembers.map((member) => (
@@ -61,7 +55,6 @@ export default function AgriculturePage() {
                     "linear-gradient(135deg, rgba(0,128,0,0.10), rgba(0,128,0,0.20))",
                 }}
               >
-                {/* Emoji fallback (bottom layer, always visible) */}
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 z-0 flex items-center justify-center"
@@ -74,7 +67,6 @@ export default function AgriculturePage() {
                   </span>
                 </div>
 
-                {/* Image layer (top layer) — CSS background, silent on 404 */}
                 {member.image ? (
                   <div
                     role="img"
@@ -109,40 +101,41 @@ export default function AgriculturePage() {
             title="Sustainable Farming for Rural Prosperity"
           />
 
-          <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
+          <div className="mt-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
             {/* Left: Content */}
-
-            <div className="space-y-5 text-gray-700">
-              <p>
-                We support sustainable farming practices that empower farmers to improve
-                productivity, strengthen livelihoods, and protect natural resources for
-                future generations.
+            <div className="space-y-5">
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                We support sustainable farming practices that empower farmers
+                to improve productivity, strengthen livelihoods, and protect
+                natural resources for future generations.
               </p>
 
-              <p>
-                Khushi is led by eminent young scientists, leaders, and administrators
-                committed to addressing socio-economic challenges, environmental hazards,
-                and strengthening the capacity of local communities to become
-                self-reliant.
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                Khushi is led by eminent young scientists, leaders, and
+                administrators committed to addressing socio-economic
+                challenges, environmental hazards, and strengthening the
+                capacity of local communities to become self-reliant.
               </p>
 
-              <p>
-                Our evidence-based interventions focus on building Peace, Prosperity, and
-                Resilience through sustainable farming, soil and water conservation,
-                organic farming, crop diversification, and capacity-building programs
-                for small and marginal farmers.
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                Our evidence-based interventions focus on building Peace,
+                Prosperity, and Resilience through sustainable farming, soil
+                and water conservation, organic farming, crop diversification,
+                and capacity-building programs for small and marginal farmers.
               </p>
 
-              <p>
-                We also contribute to national and state-level consultations and the
-                development of manuals and guidelines promoting sustainable and
-                climate-resilient agriculture. Through knowledge sharing and community
-                engagement, we help farmers adopt practical and environmentally
-                responsible farming practices.
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                We also contribute to national and state-level consultations
+                and the development of manuals and guidelines promoting
+                sustainable and climate-resilient agriculture. Through
+                knowledge sharing and community engagement, we help farmers
+                adopt practical and environmentally responsible farming
+                practices.
               </p>
             </div>
-            {/* Right: Sticky Agriculture Image */}
-            <div className="lg:sticky lg:top-24 lg:self-start">
+
+            {/* Right: Image */}
+            <div className="w-full">
               <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">
                 <Image
                   src="/images/programme-agriculture.jpg"

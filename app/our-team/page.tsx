@@ -1,73 +1,236 @@
 import Image from "next/image";
+import Link from "next/link";
 import SectionTitle from "@/components/sections/SectionTitle";
-import { leadership, teamMembers } from "@/data/team";
+import { leadership, teamMembers, programmeTeams } from "@/data/team";
+
+// ---------------- Patrons & Advisers ----------------
+const patrons: { name: string; role?: string; image?: string }[] = [
+  // abhi khaali — placeholder cards dikhenge
+];
+
+const patronPlaceholders = 6;
+
+// ---------------- Placeholder Card ----------------
+function PlaceholderCard() {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-green-50 to-green-100">
+        <div className="flex h-full w-full items-center justify-center">
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            className="h-2/3 w-2/3 text-brand/70"
+          >
+            <path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------------- Person Card ----------------
+function PersonCard({
+  name,
+  role,
+  image,
+}: {
+  name: string;
+  role?: string;
+  image?: string;
+}) {
+  return (
+    <div className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-green-50 via-white to-brand/10">
+        {image ? (
+          <Image
+            src={image}
+            alt={name}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-green-50 to-green-100">
+            <svg
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              className="h-2/3 w-2/3 text-brand/70"
+            >
+              <path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z" />
+            </svg>
+          </div>
+        )}
+      </div>
+      <div className="p-4 text-center">
+        <h3 className="text-base font-bold text-gray-900">{name}</h3>
+        {role && <p className="mt-1 text-sm font-medium text-brand">{role}</p>}
+      </div>
+    </div>
+  );
+}
+
+// ---------------- Programme Team Card ----------------
+function ProgrammeTeamCard({
+  slug,
+  title,
+  cover,
+  memberCount,
+}: {
+  slug: string;
+  title: string;
+  cover?: string;
+  memberCount: number;
+}) {
+  return (
+    <div className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <Link href={`/our-programme/${slug}#team`} className="block">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-green-50 via-white to-brand/10">
+          {cover ? (
+            <Image
+              src={cover}
+              alt={`${title} team`}
+              fill
+              sizes="(max-width: 768px) 100vw, 33vw"
+              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-green-50 to-green-100">
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-2/3 w-2/3 text-brand/70"
+              >
+                <path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z" />
+              </svg>
+            </div>
+          )}
+
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+
+          <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
+            <h3 className="text-xl font-bold">{title} Team</h3>
+            <p className="mt-1 text-sm text-white/80">
+              {memberCount > 0 ? `${memberCount} members` : "Team coming soon"}
+            </p>
+          </div>
+        </div>
+      </Link>
+
+      <div className="p-5 text-center">
+        <Link
+          href={`/our-programme/${slug}#team`}
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
+        >
+          See all team of {title}
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+          >
+            <path
+              d="M5 12h14M12 5l7 7-7 7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 export default function OurTeamPage() {
+  const hasPatrons = patrons.length > 0;
+
   return (
     <>
-   
-
-      {/* Leadership */}
+      {/* ================= 1. PATRONS AND ADVISERS ================= */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionTitle
-          eyebrow="Leadership"
-          title="Meet Our Leadership"
-          subtitle="Our dedicated team of passionate leaders and experts works together to inspire change and empower communities."
+          eyebrow="Guiding Lights"
+          title="Meet Our Patrons and Advisers"
+          subtitle="Visionaries whose guidance and support shape our journey."
         />
 
-        <div className="mx-auto mt-12 grid max-w-4xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {leadership.map((l) => (
-            <div
-              key={l.name}
-              className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-              {/* 👇 aspect-[4/3] se height kam */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
-                <Image
-                  src={l.image}
-                  alt={l.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+        <div className="mx-auto mt-12 grid max-w-6xl grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-6">
+          {hasPatrons
+            ? patrons.map((p, i) => (
+                <PersonCard
+                  key={`patron-${i}-${p.name}`}
+                  name={p.name}
+                  role={p.role}
+                  image={p.image}
                 />
-              </div>
-              <div className="p-4 text-center">
-                <h3 className="text-base font-bold text-gray-900">{l.name}</h3>
-                <p className="mt-1 text-sm font-medium text-brand">{l.role}</p>
-              </div>
-            </div>
+              ))
+            : Array.from({ length: patronPlaceholders }).map((_, i) => (
+                <PlaceholderCard key={`patron-slot-${i}`} />
+              ))}
+        </div>
+      </section>
+
+      {/* ================= 2. EXECUTIVE BOARD MEMBERS ================= */}
+      <section className="bg-brand-light">
+        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <SectionTitle
+            eyebrow="Leadership"
+            title="Executive Board Members"
+            subtitle="Our dedicated team of passionate leaders and experts works together to inspire change and empower communities."
+          />
+
+          <div className="mx-auto mt-12 grid max-w-4xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {leadership.map((l, i) => (
+              <PersonCard
+                key={`leader-${i}-${l.name}`}
+                name={l.name}
+                role={l.role}
+                image={l.image}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= 3. PROGRAMME TEAMS ================= */}
+      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <SectionTitle
+          eyebrow="Programme Teams"
+          title="Teams Behind Our Programmes"
+          subtitle="Dedicated teams working across healthcare, education, agriculture, livestock, disaster response and sustainability."
+        />
+
+        <div className="mx-auto mt-12 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {programmeTeams.map((programme) => (
+            <ProgrammeTeamCard
+              key={programme.slug}
+              slug={programme.slug}
+              title={programme.title}
+              cover={programme.cover}
+              memberCount={programme.members.length}
+            />
           ))}
         </div>
       </section>
 
-      {/* Team Members */}
+      {/* ================= 4. STAFF AND CO-ORDINATORS ================= */}
       <section className="bg-brand-light">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <SectionTitle
             eyebrow="Our People"
-            title="Our Team Members"
+            title="Staff and Co-ordinators"
             subtitle="Meet the dedicated individuals who contribute their time, skills and efforts towards supporting the mission of Khushi Centre for Rehabilitation & Research."
           />
 
           <div className="mx-auto mt-12 grid max-w-4xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {teamMembers.map((m) => (
-              <div
-                key={m.name}
-                className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
-                  <Image
-                    src={m.image}
-                    alt={m.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-4 text-center">
-                  <h3 className="text-base font-bold text-gray-900">{m.name}</h3>
-                </div>
-              </div>
+            {teamMembers.map((m, i) => (
+              <PersonCard
+                key={`staff-${i}-${m.name}`}
+                name={m.name}
+                role={m.role}
+                image={m.image}
+              />
             ))}
           </div>
         </div>

@@ -9,26 +9,16 @@ export const metadata = {
     "Sustainable livestock care, training, and veterinary support for resilient communities.",
 };
 
+const images = {
+  hero: "/images/programme-livestock.jpg",
+  about: "/gallery/gallery-17.jpg",
+};
+
 const teamMembers = [
-
-  {
-    name: "Abhinav Kulshrestha",
-    image: "/images/team/member-2.jpg",
-  },
-  {
-    name: "Adv. Ashutosh Bansal",
-    image: "/images/team/head-livestock.jpg",
-  },
-
-  {
-    name: "Prof. R.S. Chauhan",
-    image: "/images/team/member-1.jpg",
-  },
-
-  {
-    name: "Dr. Balram Sahu",
-    image: "/images/team/member-3.jpg",
-  },
+  { name: "Abhinav Kulshrestha", image: "/images/team/member-2.jpg" },
+  { name: "Adv. Ashutosh Bansal", image: "/images/team/head-livestock.jpg" },
+  { name: "Prof. R.S. Chauhan", image: "/images/team/member-1.jpg" },
+  { name: "Dr. Balram Sahu", image: "/images/team/member-3.jpg" },
 ];
 
 const impactProjects = [
@@ -41,6 +31,8 @@ const impactProjects = [
       "Promoting Panchgavya and its five-fold transformation for sustainable agriculture, health, and rural livelihoods.",
     outcome:
       "Revived traditional knowledge, supported organic farming, and improved rural self-reliance.",
+    image: "/images/campaigns/campaign-panchgavy.png",
+    link: "https://panchgavyasepanchparivartan.vercel.app",
   },
 ];
 
@@ -51,16 +43,12 @@ export default function LivestockPage() {
       <ProgrammeHero
         title="Livestock"
         subtitle="Sustainable livestock care, training, and veterinary support for resilient communities."
-        image="/images/programme-livestock.jpg"
+        image={images.hero}
       />
 
       {/* Team Section */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionTitle
-          align="center"
-          // eyebrow="Our Team"
-          title="Livestock Team"
-        />
+        <SectionTitle align="center" title="Livestock Team" />
 
         <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {teamMembers.map((member) => (
@@ -75,7 +63,6 @@ export default function LivestockPage() {
                     "linear-gradient(135deg, rgba(0,128,0,0.10), rgba(0,128,0,0.20))",
                 }}
               >
-                {/* Emoji fallback (bottom layer, always visible) */}
                 <div
                   aria-hidden="true"
                   className="absolute inset-0 z-0 flex items-center justify-center"
@@ -88,7 +75,6 @@ export default function LivestockPage() {
                   </span>
                 </div>
 
-                {/* Image layer (top layer) — CSS background, silent on 404 */}
                 {member.image ? (
                   <div
                     role="img"
@@ -123,48 +109,50 @@ export default function LivestockPage() {
             title="Sustainable Livestock & Rural Livelihoods"
           />
 
-          <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
+          <div className="mt-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
             {/* Left: Content */}
-
-            <div className="space-y-5 text-gray-700">
-              <p>
-                We strengthen rural livelihoods through sustainable livestock care,
-                veterinary support, training, and animal welfare initiatives, helping
-                communities build healthier and more resilient livelihoods.
+            <div className="space-y-5">
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                We strengthen rural livelihoods through sustainable livestock
+                care, veterinary support, training, and animal welfare
+                initiatives, helping communities build healthier and more
+                resilient livelihoods.
               </p>
 
-              <p>
-                Khushi is led by eminent young scientists, leaders, and administrators
-                committed to addressing socio-economic challenges, environmental hazards,
-                and strengthening the capacity of local communities to become
-                self-reliant.
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                Khushi is led by eminent young scientists, leaders, and
+                administrators committed to addressing socio-economic
+                challenges, environmental hazards, and strengthening the
+                capacity of local communities to become self-reliant.
               </p>
 
-              <p>
-                Our evidence-based interventions focus on building Peace, Prosperity, and
-                Resilience through preventive vaccination drives, veterinary training
-                workshops, animal nutrition and welfare programs, disease awareness
-                campaigns, and capacity building for local farmers.
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                Our evidence-based interventions focus on building Peace,
+                Prosperity, and Resilience through preventive vaccination
+                drives, veterinary training workshops, animal nutrition and
+                welfare programs, disease awareness campaigns, and capacity
+                building for local farmers.
               </p>
 
-              <p>
-                We also contribute to national and state-level consultations and the
-                development of manuals and guidelines related to livestock health,
-                veterinary care, and sustainable livestock management. Our work aims to
-                reduce animal disease and mortality while promoting responsible and
-                informed livestock care.
+              <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
+                We also contribute to national and state-level consultations
+                and the development of manuals and guidelines related to
+                livestock health, veterinary care, and sustainable livestock
+                management. Our work aims to reduce animal disease and
+                mortality while promoting responsible and informed livestock
+                care.
               </p>
             </div>
 
-            {/* Right: Sticky Livestock Image */}
-            <div className="lg:sticky lg:top-24 lg:self-start">
+            {/* Right: Image */}
+            <div className="w-full">
               <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">
                 <Image
-                  src="/gallery/gallery-17.jpg"
+                  src={images.about}
                   alt="Livestock programme"
                   fill
                   priority
-                  className="object-contain"
+                  className="object-cover"
                 />
               </div>
             </div>
@@ -180,25 +168,40 @@ export default function LivestockPage() {
           title="See Our Impact Projects"
         />
 
-        <div className="mt-12 space-y-8">
+        <div className="mt-14 space-y-8">
           {impactProjects.map((project) => (
             <div
               key={project.number}
-              className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:shadow-md sm:p-8"
+              className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:shadow-md sm:p-8"
             >
-              <div className="grid grid-cols-1 gap-6 lg:grid-cols-[auto_1fr]">
-                <span className="text-5xl font-bold text-brand/30">
-                  {project.number}
-                </span>
+              <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[180px_1fr] lg:gap-10">
+                {/* Left: Number + Campaign Image */}
+                <div className="flex flex-col items-center gap-4">
+                  <span className="text-5xl font-bold text-brand/30">
+                    {project.number}
+                  </span>
 
-                <div>
+                  {project.image && (
+                    <div className="relative h-28 w-28 overflow-hidden rounded-2xl border border-gray-100 bg-gradient-to-br from-brand/5 via-white to-brand/10 sm:h-32 sm:w-32">
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        sizes="128px"
+                        className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {/* Right: Content */}
+                <div className="space-y-4">
                   <h3 className="text-xl font-semibold text-gray-900">
                     {project.title}
                   </h3>
 
-                  {/* Date badges - only shown if launchDate or endDate exists */}
                   {(project.launchDate || project.endDate) && (
-                    <div className="mt-2 flex flex-wrap gap-3 text-xs font-medium">
+                    <div className="flex flex-wrap gap-3 text-xs font-medium">
                       {project.launchDate && (
                         <span className="rounded-full bg-brand/10 px-3 py-1 text-brand">
                           Launched: {project.launchDate}
@@ -213,19 +216,48 @@ export default function LivestockPage() {
                     </div>
                   )}
 
-                  <p className="mt-4 text-sm leading-relaxed text-gray-700">
+                  <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
                     {project.description}
                   </p>
 
-                  <div className="mt-4 rounded-xl border border-gray-100 bg-gray-50/60 p-4">
+                  <div className="rounded-xl border border-gray-100 bg-gray-50/60 p-4">
                     <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">
                       What Happened
                     </p>
-
-                    <p className="mt-1 text-sm text-gray-800">
+                    <p className="mt-1 text-sm leading-relaxed text-gray-800">
                       {project.outcome}
                     </p>
                   </div>
+
+                  {project.link && (
+                    <Link
+                      href={project.link}
+                      target={
+                        project.link.startsWith("http") ? "_blank" : undefined
+                      }
+                      rel={
+                        project.link.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-brand-dark"
+                    >
+                      Know More
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+                      >
+                        <path
+                          d="M5 12h14M12 5l7 7-7 7"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
