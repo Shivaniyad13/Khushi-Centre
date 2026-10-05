@@ -22,18 +22,19 @@ export const campaigns: Campaign[] = [
     externalLink: "https://missionbharat.org/",
     status: "ongoing",
   },
-  {
-    slug: "breast-cancer-mission-2026",
-    title: "Breast Cancer Mission",
-    year: "2026",
-    shortDesc:
-      "Awareness, early detection, and support for breast cancer patients.",
-    description:
-      "The Breast Cancer Mission focuses on spreading awareness, promoting early detection, and providing support to patients and their families. We organise screening camps, awareness drives, and counselling sessions across communities.",
-    image: "/images/campaigns/campaign-breast-cancer.jpeg",
-    externalLink: "https://breast-cancer-mission-frontend.vercel.app/",
-    status: "ongoing",
-  },
+ {
+  slug: "cancer-mukt-bharat-abhiyan",
+  title: "Cancer Mukt Bharat Abhiyan",
+  year: "2026",
+  shortDesc:
+    "Awareness, early detection, and support for breast cancer patients.",
+  description:
+    "The Breast Cancer Mission focuses on spreading awareness, promoting early detection, and providing support to patients and their families. We organise screening camps, awareness drives, and counselling sessions across communities.",
+  image: "/images/campaigns/campaign-breast-cancer.png",
+  externalLink: "https://cmba.in/",
+  status: "ongoing",
+},
+
   {
     slug: "panchgavya-se-panchparivartan",
     title: "Panchgavya Se Panchparivartan",

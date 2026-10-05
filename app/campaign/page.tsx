@@ -9,18 +9,23 @@ export default function CampaignPage() {
 
   return (
     <>
-      {/* ============ HERO ============ */}
+      {/* =========================================================
+          HERO
+      ========================================================= */}
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-brand-dark via-brand-dark to-brand/50">
         <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-brand/30 blur-3xl" />
+
         <div className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-brand/20 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl px-4 py-24 text-center text-white sm:px-6 lg:px-8 lg:py-32">
           <span className="mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.2em] backdrop-blur-sm">
             Our Initiatives
           </span>
+
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
             Campaigns
           </h1>
+
           <p className="mx-auto mt-5 max-w-2xl text-base text-white/85 sm:text-lg">
             At Khushi Centre for Rehabilitation &amp; Research, we design and
             implement campaigns that inspire change, promote inclusion, and
@@ -29,7 +34,9 @@ export default function CampaignPage() {
         </div>
       </section>
 
-      {/* ============ ONGOING CAMPAIGNS ============ */}
+      {/* =========================================================
+          ONGOING CAMPAIGNS
+      ========================================================= */}
       <section className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <SectionTitle
           align="center"
@@ -38,7 +45,9 @@ export default function CampaignPage() {
           subtitle="Campaigns currently running and those beginning next — join the movement today."
         />
 
-        {/* Featured (1st) ongoing campaign */}
+        {/* =======================================================
+            FEATURED FIRST CAMPAIGN
+        ======================================================= */}
         {ongoingCampaigns[0] && (
           <Link
             href={
@@ -46,42 +55,55 @@ export default function CampaignPage() {
               `/campaign/${ongoingCampaigns[0].slug}`
             }
             {...(ongoingCampaigns[0].externalLink
-              ? { target: "_blank", rel: "noopener noreferrer" }
+              ? {
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                }
               : {})}
             className="group mt-14 grid overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-[0_10px_40px_-15px_rgba(0,0,0,0.15)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_25px_60px_-20px_rgba(0,0,0,0.25)] lg:grid-cols-2"
           >
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-brand/5 via-white to-brand/10 lg:aspect-auto lg:min-h-[380px]">
+            {/* IMAGE */}
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-white lg:aspect-auto lg:min-h-[380px]">
               <Image
                 src={ongoingCampaigns[0].image}
                 alt={ongoingCampaigns[0].title}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain p-8 transition-transform duration-700 group-hover:scale-105 sm:p-12"
+                className="object-contain p-4 transition-transform duration-700 group-hover:scale-105 sm:p-6"
               />
+
+              {/* Ongoing Badge */}
               <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand shadow-sm backdrop-blur">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
+
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
                 </span>
+
                 Ongoing
               </span>
             </div>
 
+            {/* CONTENT */}
             <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
               {ongoingCampaigns[0].year && (
                 <span className="mb-3 inline-block w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
                   {ongoingCampaigns[0].year}
                 </span>
               )}
+
               <h3 className="text-2xl font-bold leading-tight text-gray-900 transition-colors group-hover:text-brand sm:text-3xl">
                 {ongoingCampaigns[0].title}
               </h3>
+
               <p className="mt-4 text-sm leading-relaxed text-gray-600 sm:text-base">
                 {ongoingCampaigns[0].shortDesc}
               </p>
+
               <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand">
                 Read More
+
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
@@ -100,7 +122,9 @@ export default function CampaignPage() {
           </Link>
         )}
 
-        {/* Remaining ongoing campaigns (2nd, 3rd, ...) */}
+        {/* =======================================================
+            REMAINING ONGOING CAMPAIGNS
+        ======================================================= */}
         {ongoingCampaigns.length > 1 && (
           <div className="mt-8 grid gap-8 sm:grid-cols-2">
             {ongoingCampaigns.slice(1).map((c) => (
@@ -108,25 +132,35 @@ export default function CampaignPage() {
                 key={c.slug}
                 href={c.externalLink || `/campaign/${c.slug}`}
                 {...(c.externalLink
-                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  ? {
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    }
                   : {})}
                 className="group flex flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-[0_10px_40px_-15px_rgba(0,0,0,0.12)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_25px_60px_-20px_rgba(0,0,0,0.22)]"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-brand/5 via-white to-brand/10">
+                {/* IMAGE */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
                   <Image
                     src={c.image}
                     alt={c.title}
                     fill
                     sizes="(max-width: 640px) 100vw, 50vw"
-                    className="object-contain p-8 transition-transform duration-700 group-hover:scale-105 sm:p-10"
+                    className="object-contain p-4 transition-transform duration-700 group-hover:scale-105 sm:p-6"
                   />
+
+                  {/* Ongoing Badge */}
                   <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand shadow-sm backdrop-blur">
                     <span className="relative flex h-2 w-2">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
+
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
                     </span>
+
                     Ongoing
                   </span>
+
+                  {/* External Badge */}
                   {c.externalLink && (
                     <span className="absolute right-5 top-5 rounded-full bg-brand/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white shadow-sm backdrop-blur">
                       External
@@ -134,20 +168,25 @@ export default function CampaignPage() {
                   )}
                 </div>
 
+                {/* CONTENT */}
                 <div className="flex flex-1 flex-col p-7 sm:p-8">
                   {c.year && (
                     <span className="mb-2 inline-block w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand transition-colors group-hover:bg-brand group-hover:text-white">
                       {c.year}
                     </span>
                   )}
+
                   <h3 className="text-lg font-bold text-gray-900 transition-colors group-hover:text-brand sm:text-xl">
                     {c.title}
                   </h3>
+
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600">
                     {c.shortDesc}
                   </p>
+
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-brand">
                     Read More
+
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -169,7 +208,9 @@ export default function CampaignPage() {
         )}
       </section>
 
-      {/* ============ PAST CAMPAIGNS ============ */}
+      {/* =========================================================
+          PAST CAMPAIGNS
+      ========================================================= */}
       <section className="border-t border-gray-100 bg-gradient-to-b from-gray-50 to-white">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
           <SectionTitle
@@ -185,23 +226,31 @@ export default function CampaignPage() {
                 key={c.slug}
                 href={c.externalLink || `/campaign/${c.slug}`}
                 {...(c.externalLink
-                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  ? {
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    }
                   : {})}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-brand/30 hover:shadow-xl"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-gray-50 via-white to-brand/5">
+                {/* IMAGE */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-white">
                   <Image
                     src={c.image}
                     alt={c.title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-contain p-6 transition-transform duration-700 group-hover:scale-105 sm:p-8"
+                    className="object-contain p-4 transition-transform duration-700 group-hover:scale-105 sm:p-6"
                   />
+
+                  {/* Year */}
                   {c.year && (
                     <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-gray-700 shadow-sm backdrop-blur">
                       {c.year}
                     </span>
                   )}
+
+                  {/* External */}
                   {c.externalLink && (
                     <span className="absolute right-4 top-4 rounded-full bg-brand/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white shadow-sm backdrop-blur">
                       External
@@ -209,15 +258,19 @@ export default function CampaignPage() {
                   )}
                 </div>
 
+                {/* CONTENT */}
                 <div className="flex flex-1 flex-col p-6">
                   <h3 className="text-base font-bold text-gray-900 transition-colors group-hover:text-brand sm:text-lg">
                     {c.title}
                   </h3>
+
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-gray-600 line-clamp-2">
                     {c.shortDesc}
                   </p>
+
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand">
                     Read More
+
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -239,16 +292,21 @@ export default function CampaignPage() {
         </div>
       </section>
 
-      {/* ============ DONATE CTA ============ */}
+      {/* =========================================================
+          DONATE CTA
+      ========================================================= */}
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-brand-dark via-brand-dark to-brand/50">
         <div className="pointer-events-none absolute -top-20 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-brand/30 blur-3xl" />
+
         <div className="relative mx-auto max-w-4xl px-4 py-20 text-center text-white sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold sm:text-3xl lg:text-4xl">
             Your small contribution can become someone&apos;s biggest hope ❤️
           </h2>
+
           <p className="mt-4 text-white/85">
             Please scan the QR Code and donate as per your ability.
           </p>
+
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
               href="/donate-now"
@@ -256,6 +314,7 @@ export default function CampaignPage() {
             >
               Support Us
             </Link>
+
             <Link
               href="/contact-us"
               className="rounded-full border-2 border-white/60 px-8 py-4 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"

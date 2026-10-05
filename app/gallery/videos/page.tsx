@@ -182,7 +182,7 @@ export default function VideoGalleryPage() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
-            16 saal ka safar — gaon se shehar tak, bachchon ki muskaan se
+            18 saal ka safar — gaon se shehar tak, bachchon ki muskaan se
             buzurgon ki duaaon tak. Ye videos sirf clips nahi, hamare dil ki
             kahaniyan hain.
           </p>

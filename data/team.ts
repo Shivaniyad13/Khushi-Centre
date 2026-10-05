@@ -57,16 +57,18 @@ export const leadership: Leader[] = [
 ];
 
 export const teamMembers: TeamMember[] = [
+
+   {
+    name: "Kritika Singh",
+    role: "HR Head / Admin",
+    image: "/images/team/5.png",
+  },
   {
     name: "Shivani Yadav",
     role: "Project Coordinator",
     image: "/images/team/9.jpg",
   },
-  {
-    name: "Kritika Singh",
-    role: "HR Head / Admin",
-    image: "/images/team/5.png",
-  },
+ 
   { name: "Rohit Rawat", image: "/images/team/6.png" },
   { name: "Umesh Kumar", image: "/images/team/7.png" },
   { name: "Anand Kumar", image: "/images/team/8.png" },
