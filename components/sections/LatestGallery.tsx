@@ -10,18 +10,17 @@ export default function LatestGallery() {
   const [loading, setLoading] = useState<boolean>(true);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const getApiUrl = (): string =>
-    process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
-
   useEffect(() => {
     let cancelled = false;
     (async () => {
       try {
-        const baseUrl = getApiUrl();
-        const res = await fetch(baseUrl + "/api/gallery", {
+        const res = await fetch("/backend/api/gallery", {
           cache: "no-store",
         });
-        if (!res.ok) throw new Error("Failed to fetch gallery");
+        const contentType = res.headers.get("content-type") || "";
+        if (!res.ok || !contentType.includes("application/json")) {
+          throw new Error("Failed to fetch gallery");
+        }
         const data: { images: GalleryImage[] } = await res.json();
         if (!cancelled) setImages(data.images ?? []);
       } catch (e) {
@@ -55,18 +54,15 @@ export default function LatestGallery() {
     if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) {
       return rawUrl;
     }
-    const baseUrl = getApiUrl();
-    return baseUrl + (rawUrl.startsWith("/") ? "" : "/") + rawUrl;
+    return "/backend" + (rawUrl.startsWith("/") ? "" : "/") + rawUrl;
   };
 
   return (
     <section className="relative isolate overflow-hidden bg-gradient-to-br from-emerald-50 via-green-50 to-teal-100 py-14 sm:py-20">
-      {/* soft glow orbs */}
       <div className="pointer-events-none absolute -left-32 top-0 h-72 w-72 rounded-full bg-emerald-300/30 blur-3xl" />
       <div className="pointer-events-none absolute -right-32 bottom-0 h-72 w-72 rounded-full bg-teal-300/30 blur-3xl" />
 
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        {/* Header */}
         <div className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
           <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.3em] text-emerald-700 sm:text-xs">
             Latest 2026 Gallery
@@ -106,7 +102,6 @@ export default function LatestGallery() {
           </div>
         ) : (
           <>
-            {/* Main slide */}
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-emerald-100 bg-emerald-950/5 shadow-xl shadow-emerald-900/5 sm:aspect-[16/9] sm:rounded-2xl">
               {images.map((img, i) => {
                 const slideClass =
@@ -117,7 +112,6 @@ export default function LatestGallery() {
 
                 return (
                   <div key={img.id || i} className={slideClass}>
-                    {/* Blurred backdrop to fill letterbox area */}
                     <Image
                       src={resolveImageUrl(img.url)}
                       alt=""
@@ -128,7 +122,6 @@ export default function LatestGallery() {
                       className="scale-110 object-cover blur-2xl opacity-60"
                     />
 
-                    {/* Actual image — contain so nothing is cropped */}
                     <Image
                       src={resolveImageUrl(img.url)}
                       alt={img.caption || "Gallery image " + (i + 1)}
@@ -139,7 +132,6 @@ export default function LatestGallery() {
                       priority={i === 0}
                     />
 
-                    {/* Caption gradient */}
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-t from-black/70 via-black/25 to-transparent" />
 
                     {img.caption && (
@@ -211,7 +203,6 @@ export default function LatestGallery() {
               </div>
             </div>
 
-            {/* Thumbnail strip */}
             {images.length > 1 && (
               <div className="mt-3 flex justify-center gap-2 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-4 sm:gap-2.5">
                 {images.map((img, i) => {

@@ -6,6 +6,7 @@ import type { GalleryData } from "@/types/gallery";
 const FILE = path.join(process.cwd(), "data", "gallery.json");
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 export async function GET(): Promise<NextResponse<GalleryData>> {
   try {

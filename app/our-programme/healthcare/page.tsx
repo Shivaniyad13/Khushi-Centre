@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SectionTitle from "@/components/sections/SectionTitle";
 import ProgrammeHero from "@/components/sections/ProgrammeHero";
+import { programmeTeams, leadership, teamMembers } from "@/data/team";
 
 export const metadata = {
   title: "Healthcare | Khushi Centre",
@@ -12,28 +13,19 @@ export const metadata = {
 const images = {
   hero: "/images/programme-health.jpg",
   about: "/images/programme-education.jpg",
-  team: {
-    anurag: "/images/team/11.jpg",
-    rakhi: "/images/team/member-1.jpg",
-    swati: "/images/team/member-2.jpg",
-    nandni: "/images/team/member-3.jpg",
-    prakash: "/images/team/member-4.jpg",
-    jyoti: "/images/team/member-5.jpg",
-  },
 };
 
-const teamMembers = [
-  { name: "Dr. Anurag Srivastava", image: images.team.anurag },
-  { name: "Dr. Rakhi", image: images.team.rakhi },
-  { name: "Dr. Swati", image: images.team.swati },
-  { name: "Dr. Nandni Bhojraj", image: images.team.nandni },
-  { name: "Dr. Prakash Jha", image: images.team.prakash },
-  { name: "Dr. Jyoti Singh", image: images.team.jyoti },
-];
+const healthcareHead = programmeTeams.find((t) => t.slug === "healthcare");
+
+// Look up the name by matching the cover image against leadership & teamMembers
+const headName = healthcareHead?.cover
+  ? leadership.find((l) => l.image === healthcareHead.cover)?.name ||
+    teamMembers.find((t) => t.image === healthcareHead.cover)?.name ||
+    null
+  : null;
 
 const impactProjects = [
-
-   {
+  {
     number: "01",
     title: "Cancer Mukt Bharat Abhiyan",
     launchDate: null,
@@ -57,8 +49,6 @@ const impactProjects = [
     image: "/images/campaigns/campaign-swasth-bachpan.png",
     link: "",
   },
-
-
   {
     number: "03",
     title: "Green Ribbon Campaign",
@@ -81,11 +71,8 @@ const impactProjects = [
       "Providing accessible preventive care, health check-ups, awareness drives, and essential healthcare services to underserved communities.",
     outcome:
       "Improved health outcomes, early detection of diseases, and enhanced community awareness about preventive healthcare.",
-    //  image: "/images/campaigns/campaign-swasth-bachpan.png",
     link: "",
   },
-  
- 
   {
     number: "05",
     title: "Hamara Aspatal",
@@ -95,7 +82,7 @@ const impactProjects = [
       "A community-driven initiative to strengthen local healthcare facilities, improve access to treatment, and support health infrastructure at the grassroots.",
     outcome:
       "Better-equipped local health centres, improved patient care, and stronger community ownership of public health.",
-     image: "",
+    image: "",
     link: "",
   },
   {
@@ -107,7 +94,6 @@ const impactProjects = [
       "A community-focused initiative aimed at identifying and creating awareness about health hazards caused by environmental factors such as air pollution, contaminated water, poor sanitation, chemical exposure, and unsafe surroundings. The project promoted early screening, preventive healthcare practices, and awareness about maintaining a healthier environment.",
     outcome:
       "Health screening and awareness activities helped identify potential environment-related health risks, educated communities about preventive measures, and encouraged safer sanitation, hygiene, and environmental practices to reduce exposure to health hazards.",
-    //  image: "/images/campaigns/campaign-swasth-bachpan.png",
     link: "",
   },
 ];
@@ -122,59 +108,31 @@ export default function HealthcarePage() {
         image={images.hero}
       />
 
-      {/* Team Section */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionTitle align="center" title="Healthcare Team" />
+      {/* Programme Head */}
+      {healthcareHead?.cover && (
+        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <SectionTitle align="center" title="Programme Head" />
 
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-          {teamMembers.map((member) => (
-            <div
-              key={member.name}
-              className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition hover:shadow-md"
-            >
-              <div
-                className="relative h-40 w-full overflow-hidden"
-                style={{
-                  background:
-                    "linear-gradient(135deg, rgba(0,128,0,0.10), rgba(0,128,0,0.20))",
-                }}
-              >
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 z-0 flex items-center justify-center"
-                >
-                  <span
-                    className="text-6xl leading-none"
-                    style={{ fontSize: "4rem" }}
-                  >
-                    👤
-                  </span>
-                </div>
-
-                {member.image ? (
-                  <div
-                    role="img"
-                    aria-label={member.name}
-                    className="absolute inset-0 z-10"
-                    style={{
-                      backgroundImage: `url("${member.image}")`,
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                      backgroundRepeat: "no-repeat",
-                    }}
-                  />
-                ) : null}
-              </div>
-
-              <div className="p-3 text-center">
-                <h3 className="text-xs font-semibold text-gray-900 sm:text-sm">
-                  {member.name}
-                </h3>
+          <div className="mt-12 flex flex-col items-center">
+            <div className="w-56 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm sm:w-64">
+              <div className="relative h-56 w-full sm:h-64">
+                <Image
+                  src={healthcareHead.cover}
+                  alt={headName || "Programme Head"}
+                  fill
+                  sizes="(min-width: 640px) 256px, 224px"
+                  className="object-cover"
+                />
               </div>
             </div>
-          ))}
-        </div>
-      </section>
+            {headName && (
+              <p className="mt-4 text-center text-base font-semibold text-gray-900">
+                {headName}
+              </p>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* About the Programme */}
       <section className="bg-gray-50/60 py-20">

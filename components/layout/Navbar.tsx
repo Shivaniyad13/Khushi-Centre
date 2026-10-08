@@ -127,12 +127,14 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
+          {/* ✅ SUPPORT US — Desktop (gradient rose-orange) */}
           <Link
             href={siteConfig.donate.href}
-            className="hidden rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-brand-dark lg:inline-flex"
+            className="hidden rounded-full bg-gradient-to-r from-rose-500 to-orange-500 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:from-rose-600 hover:to-orange-600 lg:inline-flex"
           >
             {siteConfig.donate.label}
           </Link>
+
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -263,10 +265,11 @@ export default function Navbar() {
             );
           })}
 
+          {/* ✅ SUPPORT US — Mobile (gradient rose-orange) */}
           <li className="py-4">
             <Link
               href={siteConfig.donate.href}
-              className="block rounded-full bg-brand px-6 py-3 text-center text-sm font-semibold text-white"
+              className="block rounded-full bg-gradient-to-r from-rose-500 to-orange-500 px-6 py-3 text-center text-sm font-semibold text-white shadow-md transition hover:from-rose-600 hover:to-orange-600"
             >
               {siteConfig.donate.label}
             </Link>

@@ -22,18 +22,18 @@ export const campaigns: Campaign[] = [
     externalLink: "https://missionbharat.org/",
     status: "ongoing",
   },
- {
-  slug: "cancer-mukt-bharat-abhiyan",
-  title: "Cancer Mukt Bharat Abhiyan",
-  year: "2026",
-  shortDesc:
-    "Awareness, early detection, and support for breast cancer patients.",
-  description:
-    "The Breast Cancer Mission focuses on spreading awareness, promoting early detection, and providing support to patients and their families. We organise screening camps, awareness drives, and counselling sessions across communities.",
-  image: "/images/campaigns/campaign-breast-cancer.png",
-  externalLink: "https://cmba.in/",
-  status: "ongoing",
-},
+  {
+    slug: "cancer-mukt-bharat-abhiyan",
+    title: "Cancer Mukt Bharat Abhiyan",
+    year: "2026",
+    shortDesc:
+      "Awareness, early detection, and support for breast cancer patients.",
+    description:
+      "The Breast Cancer Mission focuses on spreading awareness, promoting early detection, and providing support to patients and their families. We organise screening camps, awareness drives, and counselling sessions across communities.",
+    image: "/images/campaigns/campaign-breast-cancer.png",
+    externalLink: "https://cmba.in/",
+    status: "ongoing",
+  },
 
   {
     slug: "panchgavya-se-panchparivartan",
@@ -43,7 +43,7 @@ export const campaigns: Campaign[] = [
     description:
       "Panchgavya Se Panchparivartan is a social-impact and sustainability movement inspired by India's timeless bio-knowledge system. It connects ancient ecological understanding with modern scientific thinking, green technology, and community-led innovation.",
     image: "/images/campaigns/campaign-panchgavy.png",
-    externalLink: "https://panchgavyasepanchparivartan.vercel.app/",
+    externalLink: "https://gauvigyan.in/",
     status: "ongoing",
   },
 
@@ -107,6 +107,8 @@ export const campaigns: Campaign[] = [
     description:
       "Buy Back Environment focuses on environmental health hazards and the protection and restoration of degraded ecosystems. We work on afforestation, waste management, and community-led environmental action.",
     image: "/images/campaigns/campaign-buy-back-environment.png",
+     externalLink: "https://www.youtube.com/watch?v=f2PDI0qISBc&time_continue=2&source_ve_path=NzY3NTg&embeds_referring_euri=http%3A%2F%2Flocalhost%3A3000%2F",
+
     status: "past",
   },
   {
