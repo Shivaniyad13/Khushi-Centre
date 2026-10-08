@@ -1,10 +1,11 @@
-import type { NextConfig } from "next";
+/** @type {import('next').NextConfig} */
+const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:5000";
 
-const nextConfig: NextConfig = {
-  allowedDevOrigins: ["192.168.1.9"],
+const nextConfig = {
+  allowedDevOrigins: ["192.168.1.9", "10.122.254.187"],
 
   turbopack: {
-    root: __dirname,
+    root: import.meta.dirname,
   },
 
   images: {
@@ -12,7 +13,6 @@ const nextConfig: NextConfig = {
     contentDispositionType: "attachment",
     contentSecurityPolicy:
       "default-src 'self'; script-src 'none'; sandbox;",
-
     remotePatterns: [
       { protocol: "http", hostname: "localhost", port: "5000" },
       { protocol: "http", hostname: "127.0.0.1", port: "5000" },
@@ -20,6 +20,19 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "www.khushicentre.in" },
       { protocol: "https", hostname: "res.cloudinary.com" },
     ],
+  },
+
+  async rewrites() {
+    return [
+      {
+        source: "/backend/:path*",
+        destination: `${BACKEND_URL}/:path*`,
+      },
+      {
+        source: "/uploads/:path*",
+        destination: `${BACKEND_URL}/uploads/:path*`,
+      },
+    ];
   },
 };
 

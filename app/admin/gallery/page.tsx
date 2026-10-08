@@ -13,7 +13,7 @@ export default function AdminGalleryPage() {
   const [error, setError] = useState<string>("");
   const [success, setSuccess] = useState<string>("");
 
-  const getApiUrl = (): string => process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+ const getApiUrl = (): string => process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
   const getAuthToken = (): string | null => {
     if (typeof window === "undefined") return null;

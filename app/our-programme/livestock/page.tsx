@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SectionTitle from "@/components/sections/SectionTitle";
 import ProgrammeHero from "@/components/sections/ProgrammeHero";
+import { programmeTeams, leadership, teamMembers } from "@/data/team";
 
 export const metadata = {
   title: "Livestock | Khushi Centre",
@@ -14,12 +15,14 @@ const images = {
   about: "/gallery/gallery-17.jpg",
 };
 
-const teamMembers = [
-  { name: "Abhinav Kulshrestha", image: "/images/team/member-2.jpg" },
-  { name: "Adv. Ashutosh Bansal", image: "/images/team/head-livestock.jpg" },
-  { name: "Prof. R.S. Chauhan", image: "/images/team/member-1.jpg" },
-  { name: "Dr. Balram Sahu", image: "/images/team/member-3.jpg" },
-];
+const livestockHead = programmeTeams.find((t) => t.slug === "livestock");
+
+// Match cover image against leadership & teamMembers to fetch the name
+const headName = livestockHead?.cover
+  ? leadership.find((l) => l.image === livestockHead.cover)?.name ||
+  teamMembers.find((t) => t.image === livestockHead.cover)?.name ||
+  null
+  : null;
 
 const impactProjects = [
   {
@@ -32,7 +35,7 @@ const impactProjects = [
     outcome:
       "Revived traditional knowledge, supported organic farming, and improved rural self-reliance.",
     image: "/images/campaigns/campaign-panchgavy.png",
-    link: "https://panchgavyasepanchparivartan.vercel.app",
+    link: "https://gauvigyan.in/",
   },
 ];
 
@@ -46,59 +49,31 @@ export default function LivestockPage() {
         image={images.hero}
       />
 
-      {/* Team Section */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionTitle align="center" title="Livestock Team" />
+      {/* Programme Head */}
+      {livestockHead?.cover && (
+        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+          <SectionTitle align="center" title="Programme Head" />
 
-        <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-          {teamMembers.map((member) => (
-            <div
-              key={member.name}
-              className="overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition hover:shadow-md"
-            >
-              <div
-                className="relative h-40 w-full overflow-hidden"
-                style={{
-                  background:
-                    "linear-gradient(135deg, rgba(0,128,0,0.10), rgba(0,128,0,0.20))",
-                }}
-              >
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 z-0 flex items-center justify-center"
-                >
-                  <span
-                    className="text-6xl leading-none"
-                    style={{ fontSize: "4rem" }}
-                  >
-                    👤
-                  </span>
-                </div>
-
-                {member.image ? (
-                  <div
-                    role="img"
-                    aria-label={member.name}
-                    className="absolute inset-0 z-10"
-                    style={{
-                      backgroundImage: `url("${member.image}")`,
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                      backgroundRepeat: "no-repeat",
-                    }}
-                  />
-                ) : null}
-              </div>
-
-              <div className="p-3 text-center">
-                <h3 className="text-xs font-semibold text-gray-900 sm:text-sm">
-                  {member.name}
-                </h3>
+          <div className="mt-12 flex flex-col items-center">
+            <div className="w-56 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm sm:w-64">
+              <div className="relative h-56 w-full sm:h-64">
+                <Image
+                  src={livestockHead.cover}
+                  alt={headName || "Programme Head"}
+                  fill
+                  sizes="(min-width: 640px) 256px, 224px"
+                  className="object-cover"
+                />
               </div>
             </div>
-          ))}
-        </div>
-      </section>
+            {headName && (
+              <p className="mt-4 text-center text-base font-semibold text-gray-900">
+                {headName}
+              </p>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* About the Programme */}
       <section className="bg-gray-50/60 py-20">
