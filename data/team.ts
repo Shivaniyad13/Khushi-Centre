@@ -106,6 +106,7 @@ export const leadership: Leader[] = [
   {
     name: "Mukta Sharma",
     role: "Treasurer",
+    education:"PG Diploma Biotechnology ,                   PG Diploma in Bioinformatics",
     image: "/images/team/10.png",
   },
   {
