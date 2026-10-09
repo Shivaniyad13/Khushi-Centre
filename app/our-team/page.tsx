@@ -13,10 +13,12 @@ import {
 function PersonCard({
   name,
   role,
+  education,
   image,
 }: {
   name: string;
   role?: string;
+  education?: string;
   image?: string;
 }) {
   return (
@@ -44,28 +46,50 @@ function PersonCard({
       </div>
       <div className="p-4 text-center">
         <h3 className="text-base font-bold text-gray-900">{name}</h3>
-        {role && <p className="mt-1 text-sm font-medium text-brand">{role}</p>}
+
+        {role && (
+          <p className="mt-1 text-sm font-medium text-brand">{role}</p>
+        )}
+
+        {education && (
+          <p className="mt-1 text-xs font-medium text-gray-600">{education}</p>
+        )}
       </div>
     </div>
   );
 }
 
-// ---------------- Patron Card (naam-only, koi image nahi) ----------------
-function PatronCard({ name, role }: { name: string; role?: string }) {
+// ---------------- Patron Card ----------------
+function PatronCard({
+  name,
+  role,
+  education,
+}: {
+  name: string;
+  role?: string;
+  education?: string;
+}) {
   return (
     <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white px-5 py-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
       <h3 className="text-base font-bold text-gray-900">{name}</h3>
+
       {role && <p className="mt-1 text-sm font-medium text-brand">{role}</p>}
+
+      {education && (
+        <p className="mt-1 text-xs font-medium text-gray-600">{education}</p>
+      )}
     </div>
   );
 }
 
 // ---------------- Programme Team Card ----------------
-// Photo ke upar overlay me bas "{Title} Program Head" dikhta hai.
-// Button: "Explore Program"
 function ProgrammeTeamCard({ programme }: { programme: ProgrammeTeam }) {
-  const headImage = programme.members[0]?.image ?? programme.cover;
-  const title = `${programme.title} Program Head`;
+  const head = programme.members[0];
+  const headImage = head?.image ?? programme.cover;
+  const headName = head?.name;
+  const headRole = head?.role;
+  const headEducation = head?.education;
+  const label = `${programme.title} Programme Head`;
 
   return (
     <div className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
@@ -74,7 +98,7 @@ function ProgrammeTeamCard({ programme }: { programme: ProgrammeTeam }) {
           {headImage ? (
             <Image
               src={headImage}
-              alt={title}
+              alt={headName || label}
               fill
               sizes="(max-width: 768px) 100vw, 33vw"
               className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
@@ -91,13 +115,33 @@ function ProgrammeTeamCard({ programme }: { programme: ProgrammeTeam }) {
             </div>
           )}
 
-          {/* Photo ke upar overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
+          {/* Top-right label */}
+          <span className="absolute right-3 top-3 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm sm:text-[11px]">
+            {label}
+          </span>
+
+          {/* Bottom content */}
           <div className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
-            <h3 className="text-base font-bold leading-tight sm:text-lg">
-              {title}
-            </h3>
+            {headName && (
+              <p className="text-sm font-bold leading-tight text-white sm:text-base">
+                {headName}
+              </p>
+            )}
+
+            {headRole && (
+              <p className="mt-1 text-[11px] font-semibold leading-snug text-brand-light sm:text-xs">
+                {headRole}
+              </p>
+            )}
+
+            {headEducation && (
+              <p className="mt-0.5 text-[10px] font-medium leading-snug text-white/75 sm:text-[11px]">
+                {headEducation}
+              </p>
+            )}
           </div>
         </div>
       </Link>
@@ -145,6 +189,7 @@ export default function OurTeamPage() {
                 key={`patron-${i}-${p.name}`}
                 name={p.name}
                 role={p.role}
+                education={p.education}
               />
             ))}
           </div>
@@ -152,7 +197,6 @@ export default function OurTeamPage() {
       </section>
 
       {/* ================= 2. EXECUTIVE BOARD MEMBERS ================= */}
-      {/* 4 upar + 4 neeche = lg pe 4 columns */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionTitle
           eyebrow="Leadership"
@@ -166,6 +210,7 @@ export default function OurTeamPage() {
               key={`leader-${i}-${l.name}`}
               name={l.name}
               role={l.role}
+              education={l.education}
               image={l.image}
             />
           ))}
@@ -206,6 +251,7 @@ export default function OurTeamPage() {
               key={`staff-${i}-${m.name}`}
               name={m.name}
               role={m.role}
+              education={m.education}
               image={m.image}
             />
           ))}

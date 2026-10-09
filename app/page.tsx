@@ -156,7 +156,7 @@ export default function HomePage() {
               { t: "Agriculture", d: "Farming is the main source of earning in villages. We promote eco-friendly and sustainable agricultural practices through natural farming.", img: "programme-agriculture.jpg" },
               { t: "Livestock", d: "We recognize the immense ecological, economic, and cultural value of desi Gay in rural life. Our focus goes beyond animal care.", img: "/gallery/gallery-17.jpg" },
               { t: "Disaster", d: "Our dedicated team works tirelessly on the ground to provide emergency aid, including food, clean water, medical supplies, clothing, and temporary shelter.", img: "programme-disaster.jpg" },
-              { t: "Sustainability", d: "True impact is not just about immediate relief—it's about creating solutions that last.", img: "programme-sustainability.jpg" },
+              { t: "Sustainability", d: "True impact is not just about immediate relief—it's about creating solutions that last.", img: "/gallery/gallery-91.jpeg", },
             ].map((prog) => (
               <div key={prog.t} className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:shadow-lg">
                 <div className="relative aspect-[16/10] w-full overflow-hidden">

@@ -12,50 +12,33 @@ export const metadata = {
 
 const educationHead = programmeTeams.find((t) => t.slug === "education");
 
-// Match cover image against leadership & teamMembers to fetch the name
-const headName = educationHead?.cover
-  ? leadership.find((l) => l.image === educationHead.cover)?.name ||
-    teamMembers.find((t) => t.image === educationHead.cover)?.name ||
-    null
+// ✅ Head member = members[0] (name, role, education, image sab yahin se)
+const headMember = educationHead?.members?.[0];
+
+// Fallback: agar members[0] me name na ho toh leadership/teamMembers se match karo
+const fallbackLeader = educationHead?.cover
+  ? leadership.find((l) => l.image === educationHead.cover) ||
+    teamMembers.find((t) => t.image === educationHead.cover)
   : null;
+
+const headName = headMember?.name || fallbackLeader?.name || null;
+const headRole = headMember?.role || fallbackLeader?.role || null;
+const headEducation =
+  headMember?.education || fallbackLeader?.education || null;
+const headImage =
+  headMember?.image || educationHead?.cover || null;
 
 export default function EducationPage() {
   return (
     <>
-      {/* Hero Section */}
+      {/* ================= HERO ================= */}
       <ProgrammeHero
         title="Education"
         subtitle="Building informed communities through non-formal education and awareness."
         image="/images/programme-education.jpg"
       />
 
-      {/* Programme Head */}
-      {educationHead?.cover && (
-        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <SectionTitle align="center" title="Programme Head" />
-
-          <div className="mt-12 flex flex-col items-center">
-            <div className="w-56 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm sm:w-64">
-              <div className="relative h-56 w-full sm:h-64">
-                <Image
-                  src={educationHead.cover}
-                  alt={headName || "Programme Head"}
-                  fill
-                  sizes="(min-width: 640px) 256px, 224px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-            {headName && (
-              <p className="mt-4 text-center text-base font-semibold text-gray-900">
-                {headName}
-              </p>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* About the Programme */}
+      {/* ================= ABOUT + PROGRAMME HEAD (combined) ================= */}
       <section className="bg-gray-50/60 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
@@ -64,6 +47,50 @@ export default function EducationPage() {
             title="Education for Lasting Change"
           />
 
+          {/* ✅ Programme Head — compact horizontal card */}
+          {headImage && (
+            <div className="mx-auto mt-10 max-w-3xl">
+              <div className="flex flex-col items-center gap-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:flex-row sm:gap-6 sm:p-6">
+                {/* Head Photo */}
+                <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-2xl border border-gray-100 sm:h-28 sm:w-28">
+                  <Image
+                    src={headImage}
+                    alt={headName || "Programme Head"}
+                    fill
+                    sizes="112px"
+                    className="object-cover object-top"
+                  />
+                </div>
+
+                {/* Head Info */}
+                <div className="text-center sm:text-left">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-brand/70">
+                    Programme Head
+                  </p>
+
+                  {headName && (
+                    <h3 className="mt-1 text-lg font-bold text-gray-900">
+                      {headName}
+                    </h3>
+                  )}
+
+                  {headRole && (
+                    <p className="mt-0.5 text-sm font-medium text-brand">
+                      {headRole}
+                    </p>
+                  )}
+
+                  {headEducation && (
+                    <p className="mt-1 text-xs font-medium leading-relaxed text-gray-600">
+                      {headEducation}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Content + Image */}
           <div className="mt-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
             {/* Left: Content */}
             <div className="space-y-5">
@@ -103,7 +130,7 @@ export default function EducationPage() {
             <div className="w-full">
               <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">
                 <Image
-                  src="/images/programme-health.jpg"
+                  src="/images/programme-education.jpg"
                   alt="Education programme"
                   fill
                   priority
@@ -115,7 +142,7 @@ export default function EducationPage() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* ================= CTA ================= */}
       <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
         <Link
           href="/donate-now"

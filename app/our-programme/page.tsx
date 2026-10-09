@@ -6,7 +6,7 @@ const programmes = [
   {
     slug: "healthcare",
     title: "Healthcare",
-    img: "/images/programme-education.jpg",
+    img: "/images/programme-health.jpg",
     desc: "We believe Healthcare is a fundamental right that nurtures not just the body, but the mind, soul and community as well. Diseases like Cancer and Communicable disease affects millions of lives, often going undiagnosed and undetected due to lack of awareness and access. Our comprehensive healthcare initiatives focus on Physical wellness through preventive health care and addressing environment health, Emotional well-being through mental health support and counseling, and Societal or community health.",
     points: [
       "Preventive care & medical Support",
@@ -18,7 +18,8 @@ const programmes = [
   {
     slug: "education",
     title: "Education",
-    img: "/images/programme-health.jpg",
+    
+    img: "/images/programme-education.jpg",
     desc: "Timely intervention is a powerful tool not just in health, but in preventing the environmental health hazards that threatens the communities. We believe that education is the foundation for lasting change—when people are informed, they make better decisions, not only for their health but for their families, neighborhoods, and futures. That's why we prioritize community education by non-formal education, training and sensitizing communities about environment health hazards that goes beyond illness.",
     points: [
       "Non-formal education",
@@ -63,7 +64,7 @@ const programmes = [
   {
     slug: "sustainability",
     title: "Sustainability",
-    img: "/images/programme-sustainability.jpg",
+    img: "/gallery/gallery-91.jpeg",
     desc: "True impact is not just about immediate relief—it's about creating solutions that last. We focus on sustainable practices that protect the environment and ensure long-term productivity.",
     points: [
       "Sustainable practices",

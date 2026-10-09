@@ -12,17 +12,22 @@ export const metadata = {
 
 const images = {
   hero: "/images/programme-health.jpg",
-  about: "/images/programme-education.jpg",
+  about: "/images/programme-health.jpg",
 };
 
 const healthcareHead = programmeTeams.find((t) => t.slug === "healthcare");
+const headMember = healthcareHead?.members?.[0];
 
-// Look up the name by matching the cover image against leadership & teamMembers
-const headName = healthcareHead?.cover
-  ? leadership.find((l) => l.image === healthcareHead.cover)?.name ||
-    teamMembers.find((t) => t.image === healthcareHead.cover)?.name ||
-    null
+const fallbackLeader = healthcareHead?.cover
+  ? leadership.find((l) => l.image === healthcareHead.cover) ||
+    teamMembers.find((t) => t.image === healthcareHead.cover)
   : null;
+
+const headName = headMember?.name || fallbackLeader?.name || null;
+const headRole = headMember?.role || fallbackLeader?.role || null;
+const headEducation =
+  headMember?.education || fallbackLeader?.education || null;
+const headImage = headMember?.image || healthcareHead?.cover || null;
 
 const impactProjects = [
   {
@@ -101,50 +106,61 @@ const impactProjects = [
 export default function HealthcarePage() {
   return (
     <>
-      {/* Hero Section */}
       <ProgrammeHero
         title="Healthcare"
         subtitle="Preventive care, mental health support, and community wellness for all."
         image={images.hero}
       />
 
-      {/* Programme Head */}
-      {healthcareHead?.cover && (
-        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <SectionTitle align="center" title="Programme Head" />
-
-          <div className="mt-12 flex flex-col items-center">
-            <div className="w-56 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm sm:w-64">
-              <div className="relative h-56 w-full sm:h-64">
-                <Image
-                  src={healthcareHead.cover}
-                  alt={headName || "Programme Head"}
-                  fill
-                  sizes="(min-width: 640px) 256px, 224px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-            {headName && (
-              <p className="mt-4 text-center text-base font-semibold text-gray-900">
-                {headName}
-              </p>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* About the Programme */}
       <section className="bg-gray-50/60 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
             align="center"
             eyebrow="About the Programme"
-            title="Healthcare for Every Community"
+            title="Healthcare for all"
           />
 
+          {headImage && (
+            <div className="mx-auto mt-10 max-w-3xl">
+              <div className="flex flex-col items-center gap-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:flex-row sm:gap-6 sm:p-6">
+                <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-2xl border border-gray-100 sm:h-28 sm:w-28">
+                  <Image
+                    src={headImage}
+                    alt={headName || "Programme Head"}
+                    fill
+                    sizes="112px"
+                    className="object-cover object-top"
+                  />
+                </div>
+
+                <div className="text-center sm:text-left">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-brand/70">
+                    Programme Head
+                  </p>
+
+                  {headName && (
+                    <h3 className="mt-1 text-lg font-bold text-gray-900">
+                      {headName}
+                    </h3>
+                  )}
+
+                  {headRole && (
+                    <p className="mt-0.5 text-sm font-medium text-brand">
+                      {headRole}
+                    </p>
+                  )}
+
+                  {headEducation && (
+                    <p className="mt-1 text-xs font-medium leading-relaxed text-gray-600">
+                      {headEducation}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
           <div className="mt-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
-            {/* Left: Content */}
             <div className="space-y-5">
               <p className="hyphens-auto text-base leading-relaxed text-gray-700 lg:text-justify">
                 We promote accessible healthcare, preventive awareness, and
@@ -178,7 +194,6 @@ export default function HealthcarePage() {
               </p>
             </div>
 
-            {/* Right: Image */}
             <div className="w-full">
               <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">
                 <Image
@@ -194,7 +209,6 @@ export default function HealthcarePage() {
         </div>
       </section>
 
-      {/* See Our Impact Projects */}
       <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionTitle
           align="center"
@@ -209,7 +223,6 @@ export default function HealthcarePage() {
               className="group rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition hover:shadow-md sm:p-8"
             >
               <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[180px_1fr] lg:gap-10">
-                {/* Left: Number + Campaign Image */}
                 <div className="flex flex-col items-center gap-4">
                   <span className="text-5xl font-bold text-brand/30">
                     {project.number}
@@ -228,7 +241,6 @@ export default function HealthcarePage() {
                   )}
                 </div>
 
-                {/* Right: Content */}
                 <div className="space-y-4">
                   <h3 className="text-xl font-semibold text-gray-900">
                     {project.title}
@@ -299,7 +311,6 @@ export default function HealthcarePage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
         <Link
           href="/donate-now"

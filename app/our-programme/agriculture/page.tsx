@@ -12,50 +12,32 @@ export const metadata = {
 
 const agricultureHead = programmeTeams.find((t) => t.slug === "agriculture");
 
-// Match cover image against leadership & teamMembers to fetch the name
-const headName = agricultureHead?.cover
-  ? leadership.find((l) => l.image === agricultureHead.cover)?.name ||
-    teamMembers.find((t) => t.image === agricultureHead.cover)?.name ||
-    null
+// ✅ Head member = members[0] (name, role, education, image sab yahin se)
+const headMember = agricultureHead?.members?.[0];
+
+// Fallback: agar members[0] me name na ho toh leadership/teamMembers se match karo
+const fallbackLeader = agricultureHead?.cover
+  ? leadership.find((l) => l.image === agricultureHead.cover) ||
+  teamMembers.find((t) => t.image === agricultureHead.cover)
   : null;
+
+const headName = headMember?.name || fallbackLeader?.name || null;
+const headRole = headMember?.role || fallbackLeader?.role || null;
+const headEducation =
+  headMember?.education || fallbackLeader?.education || null;
+const headImage = headMember?.image || agricultureHead?.cover || null;
 
 export default function AgriculturePage() {
   return (
     <>
-      {/* Hero Section */}
+      {/* ================= HERO ================= */}
       <ProgrammeHero
         title="Agriculture"
         subtitle="Promoting eco-friendly and sustainable farming for a greener tomorrow."
         image="/images/programme-agriculture.jpg"
       />
 
-      {/* Programme Head */}
-      {agricultureHead?.cover && (
-        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-          <SectionTitle align="center" title="Programme Head" />
-
-          <div className="mt-12 flex flex-col items-center">
-            <div className="w-56 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm sm:w-64">
-              <div className="relative h-56 w-full bg-gradient-to-br from-brand/5 via-white to-brand/10 p-4 sm:h-64">
-                <Image
-                  src={agricultureHead.cover}
-                  alt={headName || "Programme Head"}
-                  fill
-                  sizes="(min-width: 640px) 256px, 224px"
-                  className="object-contain p-4"
-                />
-              </div>
-            </div>
-            {headName && (
-              <p className="mt-4 text-center text-base font-semibold text-gray-900">
-                {headName}
-              </p>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* About the Programme */}
+      {/* ================= ABOUT + PROGRAMME HEAD (combined) ================= */}
       <section className="bg-gray-50/60 py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
@@ -64,6 +46,50 @@ export default function AgriculturePage() {
             title="Sustainable Farming for Rural Prosperity"
           />
 
+          {/* ✅ Programme Head — compact horizontal card */}
+          {headImage && (
+            <div className="mx-auto mt-10 max-w-3xl">
+              <div className="flex flex-col items-center gap-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:flex-row sm:gap-6 sm:p-6">
+                {/* Head Photo */}
+                <div className="relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-2xl border border-gray-100 bg-gradient-to-br from-brand/5 via-white to-brand/10 sm:h-28 sm:w-28">
+                  <Image
+                    src={headImage}
+                    alt={headName || "Programme Head"}
+                    fill
+                    sizes="112px"
+                    className="object-contain p-2"
+                  />
+                </div>
+
+                {/* Head Info */}
+                <div className="text-center sm:text-left">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-brand/70">
+                    Programme Head
+                  </p>
+
+                  {headName && (
+                    <h3 className="mt-1 text-lg font-bold text-gray-900">
+                      {headName}
+                    </h3>
+                  )}
+
+                  {headRole && (
+                    <p className="mt-0.5 text-sm font-medium text-brand">
+                      {headRole}
+                    </p>
+                  )}
+
+                  {headEducation && (
+                    <p className="mt-1 text-xs font-medium leading-relaxed text-gray-600">
+                      {headEducation}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Content + Image */}
           <div className="mt-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
             {/* Left: Content */}
             <div className="space-y-5">
@@ -113,7 +139,7 @@ export default function AgriculturePage() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* ================= CTA ================= */}
       <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
         <Link
           href="/donate-now"
