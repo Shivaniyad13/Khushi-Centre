@@ -118,8 +118,8 @@ function ProgrammeTeamCard({ programme }: { programme: ProgrammeTeam }) {
           {/* Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
 
-          {/* Top-right label */}
-          <span className="absolute right-3 top-3 rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-sm sm:text-[11px]">
+          {/* Top-right label — dark mode */}
+          <span className="absolute right-3 top-3 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white shadow-md ring-1 ring-white/20 backdrop-blur-sm sm:text-[11px]">
             {label}
           </span>
 
@@ -237,11 +237,11 @@ export default function OurTeamPage() {
         </div>
       </section>
 
-      {/* ================= 4. STAFF AND CO-ORDINATORS ================= */}
+      {/* ================= 4. Our CO-ORDINATORS ================= */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionTitle
           eyebrow="Our People"
-          title="Staff and Co-ordinators"
+          title="Our  Co-ordinators"
           subtitle="Meet the dedicated individuals who contribute their time, skills and efforts towards supporting the mission of Khushi Centre for Rehabilitation & Research."
         />
 

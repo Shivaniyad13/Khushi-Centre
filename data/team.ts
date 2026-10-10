@@ -82,7 +82,7 @@ export const leadership: Leader[] = [
   {
     name: "Raj Kapoor",
     role: "CEO",
-    education:"B.A. LL.B.",
+    education: "B.A. LL.B.",
     image: "/images/team/12.png",
   },
   {
@@ -106,13 +106,14 @@ export const leadership: Leader[] = [
   {
     name: "Mukta Sharma",
     role: "Treasurer",
-    education:"PG Diploma Biotechnology ,                   PG Diploma in Bioinformatics",
+    education: "PG Diploma Biotechnology ,                   PG Diploma in Bioinformatics",
     image: "/images/team/10.png",
   },
   {
-    name: "Nandini Bhojraj",
+    name: "Vaidya Smt. Nandini Bhojraj",
+    education:"B.A., M.S., M.D.",
     role: "Member Secretary",
-    image: "",
+     image: "/images/team/16.png",
   },
 ];
 
@@ -128,21 +129,26 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Shivani Yadav",
     role: "Project Coordinator",
-     education: "B.tech(CSE)",
+    education: "B.tech(CSE)",
     image: "/images/team/9.jpg",
   },
   {
     name: "Rohit Rawat",
     image: "/images/team/6.png",
-    education:"Msc IT"
+    education: "Msc IT"
   },
   {
     name: "Umesh Kumar",
     image: "/images/team/7.png",
   },
   {
-    name: "Anand Kumar",
-    image: "/images/team/8.png",
+    name: "Daya Shankar Parashar",
+    image: "/images/team/17.png",
+  },
+
+   {
+    name: "Vinod Chaubey",
+    image: "/images/team/18.png",
   },
 ];
 
@@ -170,10 +176,12 @@ export const programmeTeams: ProgrammeTeam[] = [
       {
         name: "Vinod Kumar",
         // role: "Programme Head – Disaster Response",
+        education: "M Tech (Mechanical Engineering), M Sc ( Defence and Strategy Studies), MBA(HR) , Fellowship of Institution of Engineers.",
         image: "/images/team/14.jpeg",
       },
     ],
   },
+
   {
     slug: "sustainability",
     title: "Sustainability",
@@ -215,12 +223,13 @@ export const programmeTeams: ProgrammeTeam[] = [
   {
     slug: "livestock",
     title: "Livestock",
-    cover: "/images/team/15.jpeg",
+    cover: "/images/team/16.png",
     members: [
       {
-        name: "Abhinav Kulshrestha",
-        // role: "Programme Head – Livestock",
-        image: "/images/team/15.jpeg",
+        name: "Vaidya Smt. Nandini Bhojraj",
+        //  role: "Programme Head – Livestock",
+        education:"B.A., M.S., M.D.",
+        image: "/images/team/16.png",
       },
     ],
   },
