@@ -17,26 +17,23 @@ export default function HeroSliderClient({ slides }: { slides: Slide[] }) {
   }, [slides.length]);
 
   return (
-    <div className="relative w-full">
-      {/* Stack all slides, only active one is relative (defines height), rest absolute */}
+    <div className="relative aspect-[16/9] w-full overflow-hidden bg-brand-dark sm:aspect-[16/7] lg:aspect-[16/6]">
       {slides.map((slide, i) => (
         <div
           key={slide.src}
           className={
             i === index
-              ? "relative block w-full transition-opacity duration-700 ease-in-out opacity-100"
-              : "absolute inset-0 w-full transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none"
+              ? "absolute inset-0 transition-opacity duration-700 ease-in-out opacity-100"
+              : "absolute inset-0 transition-opacity duration-700 ease-in-out opacity-0 pointer-events-none"
           }
         >
           <Image
             src={slide.src}
             alt={slide.alt}
-            width={1920}
-            height={800}
+            fill
             priority={i === 0}
             sizes="100vw"
-            // ✅ No fill, no object-cover → image apni natural ratio me poori dikhegi
-            className="h-auto w-full"
+            className="object-cover object-center"
           />
         </div>
       ))}

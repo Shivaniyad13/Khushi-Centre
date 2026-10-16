@@ -13,6 +13,7 @@ export default function HeroSlider() {
       .filter((f) =>
         /\.(png|jpe?g|webp|gif|avif|svg)$/i.test(f)
       )
+      .filter((f) => f !== "Happy Navratri with Maa Durga.png")
       .sort((a, b) =>
         a.localeCompare(b, undefined, {
           numeric: true,

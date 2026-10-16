@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { campaigns } from "@/data/campaigns";
@@ -55,6 +56,52 @@ export default async function CampaignDetailPage({
 
       {/* Body */}
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+        {campaign.registrationLink && (
+          <div className="mb-10 overflow-hidden rounded-2xl border border-rose-200 bg-rose-50 shadow-sm">
+            <div className="relative aspect-[8/3] w-full">
+              <Image
+                src={campaign.image}
+                alt={`${campaign.title} event banner with QR code for registration`}
+                fill
+                priority
+                sizes="(max-width: 896px) 100vw, 896px"
+                className="object-contain"
+              />
+            </div>
+            <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <p className="font-semibold text-rose-900">
+                Join us on {campaign.year} at the University of Delhi.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={campaign.registrationLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center justify-center rounded-full bg-rose-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-rose-700"
+                >
+                  Register Now
+                </a>
+                {campaign.externalLink && (
+                  <a
+                    href={campaign.externalLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-full border border-rose-200 bg-white px-4 py-2 text-sm font-semibold text-rose-800 transition hover:bg-rose-100"
+                  >
+                    <Image
+                      src="/images/campaigns/cmba.jpeg"
+                      alt="Cancer Mukt Bharat Abhiyan logo"
+                      width={36}
+                      height={36}
+                      className="h-9 w-9 rounded-full object-contain"
+                    />
+                    CMBA Website
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
         <p className="text-lg leading-relaxed text-gray-700">
           {campaign.description}
         </p>

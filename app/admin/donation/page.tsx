@@ -288,6 +288,16 @@ export default function AdminDonationPage() {
                       {d.paymentId && (
                         <div className="text-[10px] text-gray-400">Ref: {d.paymentId}</div>
                       )}
+                      {d.screenshotUrl && (
+                        <a
+                          href={d.screenshotUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="mt-1 block text-xs font-medium text-brand underline"
+                        >
+                          View payment screenshot
+                        </a>
+                      )}
                     </td>
 
                     <td className="px-4 py-3.5">
@@ -356,6 +366,16 @@ export default function AdminDonationPage() {
                     </p>
                   </div>
                 </div>
+                {d.screenshotUrl && (
+                  <a
+                    href={d.screenshotUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-block text-sm font-medium text-brand underline"
+                  >
+                    View payment screenshot
+                  </a>
+                )}
 
                 <div className="mt-3 flex items-center justify-between border-t border-gray-100 pt-2">
                   <select

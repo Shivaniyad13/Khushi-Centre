@@ -6,11 +6,26 @@ export type Campaign = {
   description: string;
   image: string;
   externalLink?: string;
+  registrationLink?: string;
   status: "ongoing" | "past"; // 👈 naya field
 };
 
 export const campaigns: Campaign[] = [
   // ================= ONGOING / UPCOMING (Top 3) =================
+  {
+    slug: "cancer-mukt-bharat-abhiyan",
+    title: "Cancer Mukt Delhi University Abhiyan",
+    year: "30 October 2026",
+    shortDesc:
+      "Join us at the University of Delhi for the Cancer Mukt Delhi University Abhiyan. Scan the QR code or register online.",
+    description:
+      "Join the Cancer Mukt Delhi University Abhiyan on Friday, 30 October 2026, from 2:30 PM to 5:30 PM at Dr. B. R. Ambedkar Auditorium, Department of Social Work, University of Delhi, North Campus, New Delhi. Register by scanning the QR code on the event banner or using the online registration link.",
+    image: "/images/campaigns/banner_4k_poster_style.png",
+    externalLink: "https://cmba.in/",
+    registrationLink:
+      "https://docs.google.com/forms/d/e/1FAIpQLSdQ8wrh2SRpPUxF6GOginPFVeSPIDeIoiNq8trduB5IOPAmJw/viewform?usp=header",
+    status: "ongoing",
+  },
   {
     slug: "viksit-bharat-mission",
     title: "Viksit Bharat Mission",
@@ -18,20 +33,8 @@ export const campaigns: Campaign[] = [
     shortDesc: "A national mission for a developed and prosperous Bharat.",
     description:
       "Viksit Bharat Mission is a nationwide initiative aimed at transforming India into a developed nation by 2047, focusing on inclusive growth, digital infrastructure, social justice, and sustainable development.",
-    image: "/images/campaigns/campaign-viksit-bharat.png",
+    image: "/images/campaigns/mission-bharat.png",
     externalLink: "https://missionbharat.org/",
-    status: "ongoing",
-  },
-  {
-    slug: "cancer-mukt-bharat-abhiyan",
-    title: "Cancer Mukt Bharat Abhiyan",
-    year: "2026",
-    shortDesc:
-      "Awareness, early detection, and support for breast cancer patients.",
-    description:
-      "The Breast Cancer Mission focuses on spreading awareness, promoting early detection, and providing support to patients and their families. We organise screening camps, awareness drives, and counselling sessions across communities.",
-    image: "/images/campaigns/campaign-breast-cancer.png",
-    externalLink: "https://cmba.in/",
     status: "ongoing",
   },
 

@@ -7,6 +7,7 @@ export interface Donation {
   currency: string;
   purpose?: string;
   paymentId?: string;
+  screenshotUrl?: string;
   status: "pending" | "success" | "failed";
   createdAt: string;
 }

@@ -49,77 +49,81 @@ export default function CampaignPage() {
             FEATURED FIRST CAMPAIGN
         ======================================================= */}
         {ongoingCampaigns[0] && (
-          <Link
-            href={
-              ongoingCampaigns[0].externalLink ||
-              `/campaign/${ongoingCampaigns[0].slug}`
-            }
-            {...(ongoingCampaigns[0].externalLink
-              ? {
-                  target: "_blank",
-                  rel: "noopener noreferrer",
-                }
-              : {})}
-            className="group mt-14 grid overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-[0_10px_40px_-15px_rgba(0,0,0,0.15)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_25px_60px_-20px_rgba(0,0,0,0.25)] lg:grid-cols-2"
-          >
-            {/* IMAGE */}
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-white lg:aspect-auto lg:min-h-[380px]">
+          <article className="group mt-14 overflow-hidden rounded-3xl border border-rose-200 bg-white shadow-[0_10px_40px_-15px_rgba(0,0,0,0.15)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_25px_60px_-20px_rgba(0,0,0,0.25)]">
+            <Link
+              href={ongoingCampaigns[0].registrationLink || `/campaign/${ongoingCampaigns[0].slug}`}
+              target={ongoingCampaigns[0].registrationLink ? "_blank" : undefined}
+              rel={ongoingCampaigns[0].registrationLink ? "noopener noreferrer" : undefined}
+              aria-label={`Register for ${ongoingCampaigns[0].title}`}
+              className="relative block aspect-[8/3] w-full overflow-hidden bg-rose-50"
+            >
               <Image
                 src={ongoingCampaigns[0].image}
-                alt={ongoingCampaigns[0].title}
+                alt={`${ongoingCampaigns[0].title} event banner. Scan the QR code or select Register Now to sign up.`}
                 fill
                 priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-contain p-4 transition-transform duration-700 group-hover:scale-105 sm:p-6"
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
               />
-
-              {/* Ongoing Badge */}
-              <span className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand shadow-sm backdrop-blur">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-500 opacity-75" />
-
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
-                </span>
-
-                Ongoing
+              <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-rose-700 shadow-sm">
+                Featured · Register by QR
               </span>
-            </div>
+            </Link>
 
             {/* CONTENT */}
-            <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
+            <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+              <div>
               {ongoingCampaigns[0].year && (
-                <span className="mb-3 inline-block w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
+                <span className="mb-3 inline-block w-fit rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-700">
                   {ongoingCampaigns[0].year}
                 </span>
               )}
 
-              <h3 className="text-2xl font-bold leading-tight text-gray-900 transition-colors group-hover:text-brand sm:text-3xl">
+              <h3 className="text-2xl font-bold leading-tight text-gray-900 transition-colors group-hover:text-rose-700 sm:text-3xl">
                 {ongoingCampaigns[0].title}
               </h3>
 
-              <p className="mt-4 text-sm leading-relaxed text-gray-600 sm:text-base">
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-gray-600 sm:text-base">
                 {ongoingCampaigns[0].shortDesc}
               </p>
-
-              <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-brand">
-                Read More
-
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  className="h-4 w-4 transition-transform group-hover:translate-x-1"
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-3">
+                {ongoingCampaigns[0].registrationLink && (
+                  <a
+                    href={ongoingCampaigns[0].registrationLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center rounded-full bg-rose-600 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-rose-700"
+                  >
+                    Register Now
+                  </a>
+                )}
+                {ongoingCampaigns[0].externalLink && (
+                  <a
+                    href={ongoingCampaigns[0].externalLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 rounded-full border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-800 transition hover:border-rose-300 hover:text-rose-700"
+                  >
+                    <Image
+                      src="/images/campaigns/cmba.jpeg"
+                      alt="Cancer Mukt Bharat Abhiyan logo"
+                      width={40}
+                      height={40}
+                      className="h-10 w-10 rounded-full object-contain"
+                    />
+                    Visit CMBA Website
+                  </a>
+                )}
+                <Link
+                  href={`/campaign/${ongoingCampaigns[0].slug}`}
+                  className="inline-flex items-center justify-center rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-800 transition hover:border-brand hover:text-brand"
                 >
-                  <path
-                    d="M5 12h14M12 5l7 7-7 7"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
+                  Campaign Details
+                </Link>
+              </div>
             </div>
-          </Link>
+          </article>
         )}
 
         {/* =======================================================
