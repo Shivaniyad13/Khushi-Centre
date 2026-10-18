@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { load } from "@cashfreepayments/cashfree-js";
+import { apiUrl } from "@/lib/api";
 
 const campaigns = [
   "Viksit Bharat Mission",
@@ -77,7 +78,7 @@ export default function DonatePage() {
         donationData.set("message", message);
         donationData.set("screenshot", screenshot);
 
-        const response = await fetch("/backend/api/donation", {
+        const response = await fetch(apiUrl("/api/donation"), {
           method: "POST",
           body: donationData,
         });
@@ -92,7 +93,7 @@ export default function DonatePage() {
         return;
       }
 
-      const res = await fetch("/backend/api/cashfree/create-order", {
+      const res = await fetch(apiUrl("/api/cashfree/create-order"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, phone, amount, campaign, message }),
@@ -108,11 +109,11 @@ export default function DonatePage() {
         throw new Error("Payment provider did not return a checkout session. Please try UPI instead.");
       }
 
-      const mode = (data.mode === "production" ? "production" : "sandbox") as
-        | "production"
-        | "sandbox";
+      if (data.mode !== "production" && data.mode !== "sandbox") {
+        throw new Error("Payment service returned an invalid checkout mode. Please try again.");
+      }
 
-      const cashfree = await load({ mode });
+      const cashfree = await load({ mode: data.mode });
       if (!cashfree) throw new Error("Secure checkout could not be loaded. Please try UPI instead.");
 
       const checkoutResult: unknown = await cashfree.checkout({

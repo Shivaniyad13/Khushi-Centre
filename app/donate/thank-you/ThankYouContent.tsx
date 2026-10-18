@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { apiUrl } from "@/lib/api";
 
 export default function ThankYouContent() {
   const params = useSearchParams();
@@ -17,7 +18,7 @@ export default function ThankYouContent() {
 
     (async () => {
       try {
-        const res = await fetch("/backend/api/cashfree/verify", {
+        const res = await fetch(apiUrl("/api/cashfree/verify"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ order_id: orderId }),
