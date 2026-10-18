@@ -2,7 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import SectionTitle from "@/components/sections/SectionTitle";
 import HeroSlider from "@/components/sections/HeroSlider";
+import CampaignBanner from "@/components/sections/CampaignBanner";
 import LatestGallery from "@/components/sections/LatestGallery";
+import { campaigns } from "@/data/campaigns";
 
 const faqs = [
   {
@@ -36,9 +38,14 @@ const faqs = [
 ];
 
 export default function HomePage() {
+  const cancerCampaign = campaigns.find(
+    (campaign) => campaign.slug === "cancer-mukt-bharat-abhiyan"
+  );
+
   return (
     <>
       {/* TOP BANNER — sits directly below the navbar */}
+      {cancerCampaign && <CampaignBanner campaign={cancerCampaign} />}
       <HeroSlider />
 
       {/* TAGLINE STRIP — Premium */}
