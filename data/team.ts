@@ -111,9 +111,9 @@ export const leadership: Leader[] = [
   },
   {
     name: "Vaidya Smt. Nandini Bhojraj",
-    education:"B.A., M.S., M.D.",
+    education: "BAMS, M.D. (Ayurveda)",
     role: "Member Secretary",
-     image: "/images/team/16.png",
+    image: "/images/team/16.png",
   },
 ];
 
@@ -146,7 +146,7 @@ export const teamMembers: TeamMember[] = [
     image: "/images/team/17.png",
   },
 
-   {
+  {
     name: "Vinod Chaubey",
     image: "/images/team/18.png",
   },
@@ -226,9 +226,9 @@ export const programmeTeams: ProgrammeTeam[] = [
     cover: "/images/team/16.png",
     members: [
       {
+
         name: "Vaidya Smt. Nandini Bhojraj",
-        //  role: "Programme Head – Livestock",
-        education:"B.A., M.S., M.D.",
+        education: "BAMS, M.D. (Ayurveda)",
         image: "/images/team/16.png",
       },
     ],

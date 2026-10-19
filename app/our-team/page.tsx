@@ -179,7 +179,7 @@ export default function OurTeamPage() {
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <SectionTitle
             eyebrow="Guiding Lights"
-            title="Meet Our Patrons and Advisers"
+            title="Meet Our Patrons and Advisors"
             subtitle="Visionaries whose guidance and support shape our journey."
           />
 

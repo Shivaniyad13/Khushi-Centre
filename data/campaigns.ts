@@ -15,12 +15,12 @@ export const campaigns: Campaign[] = [
   {
     slug: "cancer-mukt-bharat-abhiyan",
     title: "Cancer Mukt Delhi University Abhiyan",
-    year: "30 October 2026",
+    year: "31 October 2026",
     shortDesc:
       "Join us at the University of Delhi for the Cancer Mukt Delhi University Abhiyan. Scan the QR code or register online.",
     description:
-      "Join the Cancer Mukt Delhi University Abhiyan on Friday, 30 October 2026, from 2:30 PM to 5:30 PM at Dr. B. R. Ambedkar Auditorium, Department of Social Work, University of Delhi, North Campus, New Delhi. Register by scanning the QR code on the event banner or using the online registration link.",
-    image: "/images/campaigns/banner_4k_poster_style.png",
+      "Join the Cancer Mukt Delhi University Abhiyan on Saturday, 31 October 2026, from 2:30 PM to 5:30 PM at Dr. B. R. Ambedkar Auditorium, Department of Social Work, University of Delhi, North Campus, New Delhi. Register by scanning the QR code on the event banner or using the online registration link.",
+    image: "/images/campaigns/banner_final_marking_edited.png",
     externalLink: "https://cmba.in/",
     registrationLink:
       "https://docs.google.com/forms/d/e/1FAIpQLSdQ8wrh2SRpPUxF6GOginPFVeSPIDeIoiNq8trduB5IOPAmJw/viewform?usp=header",
