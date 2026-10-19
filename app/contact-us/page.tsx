@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { apiUrl } from "@/lib/api";
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -23,26 +24,39 @@ export default function ContactPage() {
     setStatus("loading");
     setErrorMsg("");
 
-    console.log("API URL:", process.env.NEXT_PUBLIC_API_URL); // 👈 DEBUG LINE
-
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/contact`, {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify(form),
-});
-
-      const data = await res.json();
+      const res = await fetch(apiUrl("/api/contact"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      const text = await res.text();
+      let payload: unknown;
+      try {
+        payload = JSON.parse(text) as unknown;
+      } catch {
+        throw new Error(
+          `Contact service returned an invalid response (${res.status}). Please try again.`
+        );
+      }
+      if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+        throw new Error(
+          `Contact service returned an invalid response (${res.status}). Please try again.`
+        );
+      }
+      const data = payload as { error?: unknown };
 
       if (!res.ok) {
-        throw new Error(data.error || "Something went wrong");
+        throw new Error(
+          typeof data.error === "string" ? data.error : "Something went wrong"
+        );
       }
 
       setStatus("success");
       setForm({ name: "", email: "", phone: "", message: "" });
-    } catch (err: any) {
+    } catch (err) {
       setStatus("error");
-      setErrorMsg(err.message || "Failed to send");
+      setErrorMsg(err instanceof Error ? err.message : "Failed to send");
     }
   };
 
@@ -52,7 +66,7 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl px-4 py-20 text-center text-white sm:px-6 lg:px-8 lg:py-28">
           <h1 className="text-4xl font-bold sm:text-5xl">Contact Us</h1>
           <p className="mx-auto mt-4 max-w-2xl text-white/90">
-            We'd love to hear from you — whether it's a question, an idea, or a helping hand.
+            We&apos;d love to hear from you — whether it&apos;s a question, an idea, or a helping hand.
           </p>
         </div>
       </section>
@@ -62,7 +76,7 @@ export default function ContactPage() {
           <div>
             <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">Get in Touch</h2>
             <p className="mt-3 text-gray-600">
-              Reach out through any of the channels below, or fill the form and we'll get back to you within 24 hours.
+              Reach out through any of the channels below, or fill the form and we&apos;ll get back to you within 24 hours.
             </p>
             <ul className="mt-8 space-y-5 text-gray-700">
               <li className="flex gap-4">
@@ -112,7 +126,7 @@ export default function ContactPage() {
 
             {status === "success" && (
               <div className="mt-4 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
-                ✅ Message sent! We'll get back to you soon.
+                ✅ Message sent! We&apos;ll get back to you soon.
               </div>
             )}
 
