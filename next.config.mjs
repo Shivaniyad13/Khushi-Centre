@@ -2,7 +2,7 @@
 const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:5000";
 
 const nextConfig = {
-  allowedDevOrigins: ["192.168.1.9", "10.122.254.187"],
+  allowedDevOrigins: ["192.168.1.5", "192.168.1.9", "10.122.254.187"],
 
   turbopack: {
     root: import.meta.dirname,
