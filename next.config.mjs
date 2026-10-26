@@ -29,6 +29,18 @@ const nextConfig = {
         destination: `${BACKEND_URL}/:path*`,
       },
       {
+        source: "/api/cashfree/:path*",
+        destination: `${BACKEND_URL}/api/cashfree/:path*`,
+      },
+      {
+        source: "/api/donation",
+        destination: `${BACKEND_URL}/api/donation`,
+      },
+      {
+        source: "/api/donations/:path*",
+        destination: `${BACKEND_URL}/api/donations/:path*`,
+      },
+      {
         source: "/uploads/:path*",
         destination: `${BACKEND_URL}/uploads/:path*`,
       },
