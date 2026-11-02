@@ -32,6 +32,7 @@ export default function HeroSliderClient({ slides }: { slides: Slide[] }) {
             alt={slide.alt}
             fill
             priority={i === 0}
+            unoptimized
             sizes="100vw"
             className="object-cover object-center"
           />

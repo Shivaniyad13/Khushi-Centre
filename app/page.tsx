@@ -3,7 +3,7 @@ import Image from "next/image";
 import SectionTitle from "@/components/sections/SectionTitle";
 import HeroSlider from "@/components/sections/HeroSlider";
 import CampaignBanner from "@/components/sections/CampaignBanner";
-import LatestGallery from "@/components/sections/LatestGallery";
+import CancerMuktBharatShowcase from "@/components/sections/CancerMuktBharatShowcase";
 import { campaigns } from "@/data/campaigns";
 
 const faqs = [
@@ -188,8 +188,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* LATEST GALLERY SECTION */}
-      <LatestGallery />
+      {/* LATEST CAMPAIGN SHOWCASE */}
+      <CancerMuktBharatShowcase />
 
       {/* TESTIMONIAL VIDEOS */}
       <section className="relative isolate overflow-hidden bg-gradient-to-br from-gray-50 via-white to-brand-light/40 py-24 sm:py-28">
@@ -203,17 +203,18 @@ export default function HomePage() {
             subtitle="Real stories from the communities we serve — in their own words."
           />
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+          {/* ✅ flex-wrap + justify-center = last row always centered */}
+          <div className="mt-14 flex flex-wrap justify-center gap-6">
             {[
-              { id: "9IyJvtg-MCg", name: "Abhinav sharma", role: "Healthcare Beneficiary" },
+              { id: "9IyJvtg-MCg", name: "Abhinav Sharma", role: "Healthcare Beneficiary" },
               { id: "DCaGkGo4N0s", name: "Nandani Bhojraj", role: "Education Programme" },
-              { id: "03uD076ZF0E", name: "Saket mani Trivedi", role: "Founder & Managing Trustee" },
-              { id: "wC5FzkCgBL8", name: "Renu Kulshrestha", role: "Executive Director " },
+              { id: "03uD076ZF0E", name: "Saket Mani Trivedi", role: "Founder & Managing Trustee" },
+              { id: "wC5FzkCgBL8", name: "Renu Kulshrestha", role: "Executive Director" },
               { id: "1nJXjqTa8jk", name: "Mukta Sharma", role: "Livestock Programme" },
             ].map((t, i) => (
               <div
                 key={i}
-                className={`group relative overflow-hidden rounded-2xl bg-black shadow-lg transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl lg:col-span-2 ${i === 3 ? "lg:col-start-2" : ""}`}
+                className="group relative w-full overflow-hidden rounded-2xl bg-black shadow-lg transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
               >
                 <div className="relative aspect-video w-full overflow-hidden">
                   <iframe

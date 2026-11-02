@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import HeroSliderClient from "./HeroSliderClient";
+import { cancerMuktBharatSliderImages } from "@/data/cancer-mukt-bharat";
 
 export default function HeroSlider() {
   const dir = path.join(process.cwd(), "public", "slider");
@@ -24,8 +25,9 @@ export default function HeroSlider() {
         src: `/slider/${f}`,
         alt: f.replace(/\.[^.]+$/, ""),
       }));
+    slides.push(...cancerMuktBharatSliderImages);
   } catch {
-    slides = [];
+    slides = [...cancerMuktBharatSliderImages];
   }
 
   if (slides.length === 0) {
