@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import SectionTitle from "@/components/sections/SectionTitle";
+import CampaignBanner from "@/components/sections/CampaignBanner";
+import { campaigns } from "@/data/campaigns";
 import {
   patrons,
   leadership,
@@ -47,12 +49,12 @@ function PersonCard({
       <div className="p-4 text-center">
         <h3 className="text-base font-bold text-gray-900">{name}</h3>
 
-        {role && (
-          <p className="mt-1 text-sm font-medium text-brand">{role}</p>
-        )}
-
         {education && (
           <p className="mt-1 text-xs font-medium text-gray-600">{education}</p>
+        )}
+
+        {role && (
+          <p className="mt-1 text-sm font-medium text-brand">{role}</p>
         )}
       </div>
     </div>
@@ -73,11 +75,11 @@ function PatronCard({
     <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-gray-100 bg-white px-5 py-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
       <h3 className="text-base font-bold text-gray-900">{name}</h3>
 
-      {role && <p className="mt-1 text-sm font-medium text-brand">{role}</p>}
-
       {education && (
         <p className="mt-1 text-xs font-medium text-gray-600">{education}</p>
       )}
+
+      {role && <p className="mt-1 text-sm font-medium text-brand">{role}</p>}
     </div>
   );
 }
@@ -131,15 +133,15 @@ function ProgrammeTeamCard({ programme }: { programme: ProgrammeTeam }) {
               </p>
             )}
 
-            {headRole && (
-              <p className="mt-1 text-[11px] font-semibold leading-snug text-brand-light sm:text-xs">
-                {headRole}
-              </p>
-            )}
-
             {headEducation && (
               <p className="mt-0.5 text-[10px] font-medium leading-snug text-white/75 sm:text-[11px]">
                 {headEducation}
+              </p>
+            )}
+
+            {headRole && (
+              <p className="mt-1 text-[11px] font-semibold leading-snug text-brand-light sm:text-xs">
+                {headRole}
               </p>
             )}
           </div>
@@ -172,8 +174,21 @@ function ProgrammeTeamCard({ programme }: { programme: ProgrammeTeam }) {
 }
 
 export default function OurTeamPage() {
+  const cancerCampaign = campaigns.find(
+    (campaign) => campaign.slug === "cancer-mukt-bharat-abhiyan"
+  );
+
   return (
     <>
+      {cancerCampaign && (
+        <CampaignBanner
+          campaign={{
+            ...cancerCampaign,
+            image: "/images/cancer-mukt-bharat-banner.png",
+          }}
+        />
+      )}
+
       {/* ================= 1. PATRONS AND ADVISERS ================= */}
       <section className="bg-brand-light">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">

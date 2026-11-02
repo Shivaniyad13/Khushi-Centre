@@ -58,7 +58,11 @@ export default function CampaignPage() {
               className="relative block aspect-[8/3] w-full overflow-hidden bg-rose-50"
             >
               <Image
-                src={ongoingCampaigns[0].image}
+                src={
+                  ongoingCampaigns[0].slug === "cancer-mukt-bharat-abhiyan"
+                    ? "/images/cancer-mukt-bharat-banner.png"
+                    : ongoingCampaigns[0].image
+                }
                 alt={`${ongoingCampaigns[0].title} event banner. Scan the QR code or select Register Now to sign up.`}
                 fill
                 priority

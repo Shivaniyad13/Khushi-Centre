@@ -29,7 +29,11 @@ export default function CampaignBanner({ campaign }: { campaign: Campaign }) {
       <div className="mx-auto grid max-w-7xl gap-4 px-3 py-4 sm:px-6 sm:py-6 lg:grid-cols-[1.65fr_0.85fr] lg:gap-6 lg:px-8">
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white shadow-xl shadow-rose-950/10 sm:aspect-[16/8] lg:aspect-[8/3]">
           <Image
-            src={campaign.image}
+            src={
+              campaign.slug === "cancer-mukt-bharat-abhiyan"
+                ? "/images/cancer-mukt-bharat-banner.png"
+                : campaign.image
+            }
             alt={`${campaign.title} event banner`}
             fill
             priority
@@ -84,7 +88,7 @@ export default function CampaignBanner({ campaign }: { campaign: Campaign }) {
           </Link>
 
           {eventImages.length > 1 && (
-            <div className="absolute right-3 top-1/2 z-10 flex -translate-y-1/2 flex-col gap-2 sm:right-4">
+            <div className="absolute right-3 top-1/2 z-10 flex -translate-y-1/2 flex-row gap-2 sm:right-4">
               <button
                 type="button"
                 onClick={() =>

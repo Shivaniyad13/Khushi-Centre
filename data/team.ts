@@ -69,9 +69,8 @@ export const formerPresidents: Patron[] = [
 export const leadership: Leader[] = [
   {
     name: "Dr. Anurag Srivastava",
-    role: "Chairman",
-    education:
-      "MS, FRCS (Edin.), PhD (Cardiff), MPH (UNC-Chapel Hill) · Professor & Head, Department of Surgical Disciplines",
+    role: "Chairman; Professor & Head, Department of Surgical Disciplines",
+    education: "PhD (Cardiff), MPH (UNC-Chapel Hill), FRCS (Edin.), MS",
     image: "/images/team/11.jpg",
   },
   {
@@ -80,9 +79,9 @@ export const leadership: Leader[] = [
     image: "/images/team/2.png",
   },
   {
-    name: "Raj Kapoor",
+    name: " Adv. Raj Kapoor",
     role: "CEO",
-    education: "B.A. LL.B.",
+    education: "LL.B.",
     image: "/images/team/12.png",
   },
   {
@@ -92,26 +91,26 @@ export const leadership: Leader[] = [
     image: "/images/team/1.png",
   },
   {
-    name: "Renu Kulshrestha",
+    name: " Dr. Renu Kulshrestha",
     role: "Executive Director",
-    education: "MPhil, PhD",
+    education: "PhD, M.Phil.",
     image: "/images/team/3.png",
   },
   {
     name: "Mandvi Kumari",
     role: "Secretary General",
-    education: "MA, M.Ed.",
+    education: "M.Ed., MA",
     image: "/images/team/4.png",
   },
   {
     name: "Mukta Sharma",
     role: "Treasurer",
-    education: "PG Diploma Biotechnology ,                   PG Diploma in Bioinformatics",
+    education: "PG Diploma in Biotechnology, PG Diploma in Bioinformatics",
     image: "/images/team/10.png",
   },
   {
-    name: "Vaidya Smt. Nandini Bhojraj",
-    education: "BAMS, M.D. (Ayurveda)",
+    name: " Dr. Vaidya Nandini Bhojraj",
+    education: "M.D. (Ayurveda), BAMS",
     role: "Member Secretary",
     image: "/images/team/16.png",
   },
@@ -123,19 +122,19 @@ export const teamMembers: TeamMember[] = [
   {
     name: "Kritika Singh",
     role: "HR Head / Admin",
-    education: " M.Pharma",
+    education: "M.Pharm.",
     image: "/images/team/5.png",
   },
   {
     name: "Shivani Yadav",
     role: "Project Coordinator",
-    education: "B.tech(CSE)",
+    education: "B.Tech. (CSE)",
     image: "/images/team/9.jpg",
   },
   {
     name: "Rohit Rawat",
     image: "/images/team/6.png",
-    education: "Msc IT"
+    education: "M.Sc. (IT)",
   },
   {
     name: "Umesh Kumar",
@@ -163,7 +162,7 @@ export const programmeTeams: ProgrammeTeam[] = [
       {
         name: "Dr. Anurag Srivastava",
         role: "Professor & Head, Dept. of Surgical Disciplines, AIIMS",
-        education: "MS, FRCS (Edin.), PhD (Cardiff), MPH (UNC-Chapel Hill)",
+        education: "PhD (Cardiff), MPH (UNC-Chapel Hill), FRCS (Edin.), MS",
         image: "/images/team/11.jpg",
       },
     ],
@@ -176,7 +175,7 @@ export const programmeTeams: ProgrammeTeam[] = [
       {
         name: "Vinod Kumar",
         // role: "Programme Head – Disaster Response",
-        education: "M Tech (Mechanical Engineering), M Sc ( Defence and Strategy Studies), MBA(HR) , Fellowship of Institution of Engineers.",
+        education: "M.Tech. (Mechanical Engineering), MBA (HR), M.Sc. (Defence and Strategy Studies), Fellowship of the Institution of Engineers.",
         image: "/images/team/14.jpeg",
       },
     ],
@@ -215,7 +214,7 @@ export const programmeTeams: ProgrammeTeam[] = [
       {
         name: "Mandvi Kumari",
         role: "Secretary General",
-        education: "MA, M.Ed.",
+        education: "M.Ed., MA",
         image: "/images/team/4.png",
       },
     ],
@@ -228,7 +227,7 @@ export const programmeTeams: ProgrammeTeam[] = [
       {
 
         name: "Vaidya Smt. Nandini Bhojraj",
-        education: "BAMS, M.D. (Ayurveda)",
+        education: "M.D. (Ayurveda), BAMS",
         image: "/images/team/16.png",
       },
     ],
