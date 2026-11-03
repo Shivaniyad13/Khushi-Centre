@@ -69,7 +69,7 @@ export const formerPresidents: Patron[] = [
 export const leadership: Leader[] = [
   {
     name: "Dr. Anurag Srivastava",
-    role: "Chairman; Professor & Head, Department of Surgical Disciplines",
+    role: "Chairman KCCR; Professor & Head, Department of Surgical Disciplines AIIMS Delhi ",
     education: "PhD (Cardiff), MPH (UNC-Chapel Hill), FRCS (Edin.), MS",
     image: "/images/team/11.jpg",
   },
@@ -78,6 +78,7 @@ export const leadership: Leader[] = [
     role: "President",
     image: "/images/team/2.png",
   },
+  
   {
     name: " Adv. Raj Kapoor",
     role: "CEO",
@@ -86,14 +87,14 @@ export const leadership: Leader[] = [
   },
   {
     name: "Saket Mani Trivedi",
-    role: "Founder & Managing Trustee",
-    education: "MD, Fellow CSD & PMR",
+    role: "Founder",
+    education: "Scientist",
     image: "/images/team/1.png",
   },
   {
     name: " Dr. Renu Kulshrestha",
     role: "Executive Director",
-    education: "PhD, M.Phil.",
+    education: "Ph.D, M.Sc",
     image: "/images/team/3.png",
   },
   {
