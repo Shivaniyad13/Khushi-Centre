@@ -78,7 +78,7 @@ export const leadership: Leader[] = [
     role: "President",
     image: "/images/team/2.png",
   },
-  
+
   {
     name: " Adv. Raj Kapoor",
     role: "CEO",
@@ -111,7 +111,7 @@ export const leadership: Leader[] = [
   },
   {
     name: " Dr. Vaidya Nandini Bhojraj",
-    education: "M.D. (Ayurveda), BAMS",
+    education: "M.D. (Ayurveda)",
     role: "Member Secretary",
     image: "/images/team/16.png",
   },
