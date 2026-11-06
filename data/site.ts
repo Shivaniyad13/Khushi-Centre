@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "Khushi Centre for Rehabilitation & Research",
 
   logo: {
-    src: "/images/logo.png",
+    src: "/images/logo-transparent.png",
     alt: "Khushi Centre for Rehabilitation & Research",
     width: 200,
     height: 60,

@@ -28,6 +28,8 @@ const contact = {
     "65/4/2, Sant Kirandass Ashram, Jaunti, New Delhi – 110081, India",
   "head office":
     "GRS India Group, B-14, Sector 64, Noida, Uttar Pradesh 201309",
+  "branch office":
+    "40, Hanuman Lane, 1st Floor, Near Hanuman Mandir, Connaught Place, New Delhi – 110001, India",
 };
 
 const tagline =
@@ -103,12 +105,12 @@ export default function Footer() {
 
             <Link
               href="/"
-              className="inline-flex items-center rounded-lg bg-white p-2"
+              className="inline-flex items-center"
             >
               <img
-                src="/images/logo.png"
+                src="/images/logo-footer.png"
                 alt={logo.alt}
-                className="h-12 w-auto object-contain"
+                className="h-16 w-auto object-contain"
               />
             </Link>
 

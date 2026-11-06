@@ -228,7 +228,7 @@ export const programmeTeams: ProgrammeTeam[] = [
       {
 
         name: "Vaidya Smt. Nandini Bhojraj",
-        education: "M.D. (Ayurveda), BAMS",
+        education: "M.D. (Ayurveda)",
         image: "/images/team/16.png",
       },
     ],
