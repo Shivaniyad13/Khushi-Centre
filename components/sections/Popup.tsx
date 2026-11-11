@@ -3,10 +3,15 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
-const dismissedKey = "khushi-centre-poster-popup-dismissed";
+const dismissedKey = "khushi-centre-popup-dismissed";
+const popupImage = "/popup.png";
 
-export default function PosterPopup() {
+export default function Popup() {
   const [open, setOpen] = useState(false);
+  const [imageSize, setImageSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
 
   const dismiss = useCallback(() => {
     sessionStorage.setItem(dismissedKey, "true");
@@ -15,8 +20,20 @@ export default function PosterPopup() {
 
   useEffect(() => {
     if (sessionStorage.getItem(dismissedKey) === "true") return;
-    const timeout = window.setTimeout(() => setOpen(true), 700);
-    return () => window.clearTimeout(timeout);
+    const image = new window.Image();
+    let timeout: number | undefined;
+
+    image.onload = () => {
+      setImageSize({ width: image.naturalWidth, height: image.naturalHeight });
+      timeout = window.setTimeout(() => setOpen(true), 700);
+    };
+    image.src = popupImage;
+
+    return () => {
+      image.onload = null;
+      image.onerror = null;
+      if (timeout !== undefined) window.clearTimeout(timeout);
+    };
   }, []);
 
   useEffect(() => {
@@ -46,29 +63,31 @@ export default function PosterPopup() {
       role="presentation"
     >
       <section
-        aria-label="Khushi Centre poster"
+        aria-label="Khushi Centre popup"
         aria-modal="true"
-        className="relative max-h-[90vh] w-full max-w-[min(92vw,700px)] overflow-hidden rounded-2xl bg-white shadow-2xl"
+        className="relative max-h-[90vh] w-fit max-w-[92vw] overflow-hidden rounded-2xl bg-white shadow-2xl"
         role="dialog"
       >
         <button
           type="button"
           onClick={dismiss}
-          aria-label="Close poster"
+          aria-label="Close popup"
           className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-2xl leading-none text-gray-800 shadow-lg transition hover:bg-white"
         >
           &times;
         </button>
-        <div className="relative aspect-[3/2] w-full">
+        {imageSize && (
           <Image
-            src="/images/dhanteras-diwali-poster.png"
-            alt="Khushi Centre wishes you and your family a blessed Dhanteras and Diwali"
-            fill
+            src={popupImage}
+            alt="Khushi Centre popup"
+            width={imageSize.width}
+            height={imageSize.height}
             priority
-            sizes="(max-width: 700px) 92vw, 700px"
-            className="object-contain"
+            sizes="92vw"
+            onError={() => setOpen(false)}
+            className="block h-auto max-h-[85vh] w-auto max-w-[92vw] object-contain"
           />
-        </div>
+        )}
       </section>
     </div>
   );
