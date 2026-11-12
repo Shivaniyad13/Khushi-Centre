@@ -79,7 +79,7 @@ export default function Popup() {
         {imageSize && (
           <Image
             src={popupImage}
-            alt="Khushi Centre popup"
+            alt="Chhath Puja greetings from Khushi Centre"
             width={imageSize.width}
             height={imageSize.height}
             priority
