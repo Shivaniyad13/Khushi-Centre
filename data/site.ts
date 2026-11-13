@@ -82,6 +82,6 @@ export const siteConfig = {
 
   donate: {
     label: "Support Us",
-    href: "/donate-now",
+    href: "https://support.khushicentre.in",
   },
 };
