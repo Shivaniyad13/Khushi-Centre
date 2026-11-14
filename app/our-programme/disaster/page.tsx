@@ -18,7 +18,7 @@ const headMember = disasterHead?.members?.[0];
 // Fallback: agar members[0] me name na ho toh leadership/teamMembers se match karo
 const fallbackLeader = disasterHead?.cover
   ? leadership.find((l) => l.image === disasterHead.cover) ||
-    teamMembers.find((t) => t.image === disasterHead.cover)
+  teamMembers.find((t) => t.image === disasterHead.cover)
   : null;
 
 const headName = headMember?.name || fallbackLeader?.name || null;
@@ -40,19 +40,19 @@ const impactProjects: {
   image?: string;
   link?: string;
 }[] = [
-  {
-    number: "01",
-    title: "Kosi Challenge",
-    launchDate: "18/08/2008",
-    endDate: "20/08/2010",
-    description:
-      "A dedicated disaster response and rehabilitation initiative focused on the Kosi river region, providing emergency relief, flood preparedness, and long-term community resilience.",
-    outcome:
-      "Strengthened disaster preparedness, provided timely relief during floods, and supported rehabilitation of affected communities in the Kosi belt.",
-    // image: "/images/campaigns/campaign-kosi-challenge.png",
-    // link: "/campaign/kosi-challenge-2008",
-  },
-];
+    {
+      number: "01",
+      title: "Kosi Challenge",
+      launchDate: "18/08/2008",
+      endDate: "20/08/2010",
+      description:
+        "A dedicated disaster response and rehabilitation initiative focused on the Kosi river region, providing emergency relief, flood preparedness, and long-term community resilience.",
+      outcome:
+        "Strengthened disaster preparedness, provided timely relief during floods, and supported rehabilitation of affected communities in the Kosi belt.",
+      // image: "/images/campaigns/campaign-kosi-challenge.png",
+      // link: "/campaign/kosi-challenge-2008",
+    },
+  ];
 
 export default function DisasterPage() {
   return (
@@ -277,7 +277,7 @@ export default function DisasterPage() {
       {/* ================= CTA ================= */}
       <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
         <Link
-          href="/donate-now"
+          href="https://support.khushicentre.in/"
           className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-brand-dark"
         >
           Support this Programme

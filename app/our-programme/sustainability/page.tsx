@@ -25,7 +25,7 @@ const headMember = sustainabilityHead?.members?.[0];
 // Fallback: agar members[0] me name na ho toh leadership/teamMembers se match karo
 const fallbackLeader = sustainabilityHead?.cover
   ? leadership.find((l) => l.image === sustainabilityHead.cover) ||
-    teamMembers.find((t) => t.image === sustainabilityHead.cover)
+  teamMembers.find((t) => t.image === sustainabilityHead.cover)
   : null;
 
 const headName = headMember?.name || fallbackLeader?.name || null;
@@ -47,79 +47,79 @@ const impactProjects: {
   image?: string;
   link?: string;
 }[] = [
-  {
-    number: "01",
-    title: "Mission Bharat",
-    launchDate: null,
-    endDate: "Ongoing",
-    description:
-      "Mission Bharat is a community grievance redressal initiative that enables citizens to raise complaints and report local issues through a structured platform, connecting them with the concerned government authorities for timely action and resolution.",
-    outcome:
-      "Improved access to grievance redressal, strengthened citizen-government communication, and supported faster resolution of community issues through direct coordination with relevant authorities.",
-    image: "/images/campaigns/campaign-viksit-bharat.png",
-    link: "https://missionbharat.org/",
-  },
-  {
-    number: "02",
-    title: "Buy Back Environment",
-    launchDate: "05/06/2012",
-    endDate: "05/06/2014",
-    description:
-      "A dedicated environmental initiative focused on promoting responsible waste management, recycling, resource conservation, and community participation in creating a cleaner and healthier environment. The project encouraged people to return, reuse, and recycle waste materials while creating awareness about sustainable environmental practices.",
-    outcome:
-      "The initiative increased community awareness about recycling and responsible waste disposal, encouraged the recovery and reuse of recyclable materials, and promoted sustainable habits that contributed to a cleaner environment and better resource conservation.",
-    image: "/images/campaigns/campaign-buy-back-environment.png",
-    link: "/campaign/buy-back-environment-2012",
-  },
-  {
-    number: "03",
-    title: "Smiling Border",
-    launchDate: null,
-    endDate: null,
-    description:
-      "A unique initiative focused on sustainable development, environmental conservation, and community well-being in border regions.",
-    outcome:
-      "Fostered resilience, promoted eco-friendly practices, and improved quality of life in underserved border communities.",
-    image: "/images/campaigns/campaign-smiling-borders.png",
-    link: "/campaign/smiling-border",
-  },
-  {
-    number: "04",
-    title: "Bharat Against Corruption",
-    launchDate: null,
-    endDate: null,
-    description:
-      "An awareness and advocacy campaign encouraging transparency, accountability, and ethical practices for sustainable and equitable development.",
-    outcome:
-      "Increased public awareness, empowered communities to demand accountability, and promoted good governance at grassroots levels.",
-    image: "/images/campaigns/campaign-anti-corruption.jpg",
-    link: "",
-  },
-  {
-    number: "05",
-    title: "Sampoorn Bharat Yatra",
-    launchDate: null,
-    endDate: null,
-    description:
-      "A nationwide journey promoting sustainable living, environmental awareness, and community-led action across urban and rural India.",
-    outcome:
-      "Mobilised thousands of citizens, inspired green initiatives, and strengthened the movement for a cleaner, greener Bharat.",
-    image: "/images/campaigns/campaign-sampoorn-bharat.jpg",
-    link: "/campaign/sampoorn-bharat-yatra",
-  },
-  {
-    number: "06",
-    title: "Feed India Campaign",
-    launchDate: null,
-    endDate: null,
-    description:
-      "A food security initiative focused on addressing hunger and malnutrition by providing food supplies, organising community kitchens, and promoting sustainable food systems.",
-    outcome:
-      "Improved access to nutritious food, supported vulnerable communities, and promoted sustainable and community-led approaches to food security.",
-    image: "/images/campaigns/campaign-feed-india.png",
-    link: "/campaign/feed-india-campaign",
-  },
-];
+    {
+      number: "01",
+      title: "Mission Bharat",
+      launchDate: null,
+      endDate: "Ongoing",
+      description:
+        "Mission Bharat is a community grievance redressal initiative that enables citizens to raise complaints and report local issues through a structured platform, connecting them with the concerned government authorities for timely action and resolution.",
+      outcome:
+        "Improved access to grievance redressal, strengthened citizen-government communication, and supported faster resolution of community issues through direct coordination with relevant authorities.",
+      image: "/images/campaigns/campaign-viksit-bharat.png",
+      link: "https://missionbharat.org/",
+    },
+    {
+      number: "02",
+      title: "Buy Back Environment",
+      launchDate: "05/06/2012",
+      endDate: "05/06/2014",
+      description:
+        "A dedicated environmental initiative focused on promoting responsible waste management, recycling, resource conservation, and community participation in creating a cleaner and healthier environment. The project encouraged people to return, reuse, and recycle waste materials while creating awareness about sustainable environmental practices.",
+      outcome:
+        "The initiative increased community awareness about recycling and responsible waste disposal, encouraged the recovery and reuse of recyclable materials, and promoted sustainable habits that contributed to a cleaner environment and better resource conservation.",
+      image: "/images/campaigns/campaign-buy-back-environment.png",
+      link: "/campaign/buy-back-environment-2012",
+    },
+    {
+      number: "03",
+      title: "Smiling Border",
+      launchDate: null,
+      endDate: null,
+      description:
+        "A unique initiative focused on sustainable development, environmental conservation, and community well-being in border regions.",
+      outcome:
+        "Fostered resilience, promoted eco-friendly practices, and improved quality of life in underserved border communities.",
+      image: "/images/campaigns/campaign-smiling-borders.png",
+      link: "/campaign/smiling-border",
+    },
+    {
+      number: "04",
+      title: "Bharat Against Corruption",
+      launchDate: null,
+      endDate: null,
+      description:
+        "An awareness and advocacy campaign encouraging transparency, accountability, and ethical practices for sustainable and equitable development.",
+      outcome:
+        "Increased public awareness, empowered communities to demand accountability, and promoted good governance at grassroots levels.",
+      image: "/images/campaigns/campaign-anti-corruption.jpg",
+      link: "",
+    },
+    {
+      number: "05",
+      title: "Sampoorn Bharat Yatra",
+      launchDate: null,
+      endDate: null,
+      description:
+        "A nationwide journey promoting sustainable living, environmental awareness, and community-led action across urban and rural India.",
+      outcome:
+        "Mobilised thousands of citizens, inspired green initiatives, and strengthened the movement for a cleaner, greener Bharat.",
+      image: "/images/campaigns/campaign-sampoorn-bharat.jpg",
+      link: "/campaign/sampoorn-bharat-yatra",
+    },
+    {
+      number: "06",
+      title: "Feed India Campaign",
+      launchDate: null,
+      endDate: null,
+      description:
+        "A food security initiative focused on addressing hunger and malnutrition by providing food supplies, organising community kitchens, and promoting sustainable food systems.",
+      outcome:
+        "Improved access to nutritious food, supported vulnerable communities, and promoted sustainable and community-led approaches to food security.",
+      image: "/images/campaigns/campaign-feed-india.png",
+      link: "/campaign/feed-india-campaign",
+    },
+  ];
 
 export default function SustainabilityPage() {
   return (
@@ -344,7 +344,7 @@ export default function SustainabilityPage() {
       {/* ================= CTA ================= */}
       <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
         <Link
-          href="/donate-now"
+          href="https://support.khushicentre.in/"
           className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-brand-dark"
         >
           Support this Programme

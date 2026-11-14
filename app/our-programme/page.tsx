@@ -189,7 +189,7 @@ export default function ProgrammePage() {
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
-              href="/donate-now"
+              href="https://support.khushicentre.in/"
               className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-brand-dark shadow-lg transition hover:bg-white/90"
             >
               Support Us

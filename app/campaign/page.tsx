@@ -327,7 +327,7 @@ export default function CampaignPage() {
 
           <div className="mt-8 flex flex-wrap justify-center gap-4">
             <Link
-              href="/donate-now"
+              href="https://support.khushicentre.in/"
               className="rounded-full bg-white px-8 py-4 text-sm font-semibold text-brand-dark shadow-lg transition hover:bg-white/90"
             >
               Support Us

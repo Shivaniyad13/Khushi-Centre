@@ -20,7 +20,7 @@ const headMember = healthcareHead?.members?.[0];
 
 const fallbackLeader = healthcareHead?.cover
   ? leadership.find((l) => l.image === healthcareHead.cover) ||
-    teamMembers.find((t) => t.image === healthcareHead.cover)
+  teamMembers.find((t) => t.image === healthcareHead.cover)
   : null;
 
 const headName = headMember?.name || fallbackLeader?.name || null;
@@ -313,7 +313,7 @@ export default function HealthcarePage() {
 
       <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
         <Link
-          href="/donate-now"
+          href="https://support.khushicentre.in/"
           className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-brand-dark"
         >
           Support this Programme

@@ -326,7 +326,7 @@ export default function VideoGalleryPage() {
             is safar ko aur rang dega.
           </p>
           <a
-            href="/donate-now"
+            href="https://support.khushicentre.in/"
             className="mt-8 inline-flex rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-brand-dark"
           >
             Be a Part of Our Story

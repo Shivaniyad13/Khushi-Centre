@@ -539,7 +539,7 @@ export default function NewsPage() {
           </p>
 
           <Link
-            href="/donate-now"
+            href="https://support.khushicentre.in/"
             className="mt-8 inline-flex items-center gap-2 border-b-2 border-gray-900 pb-1 text-sm font-bold uppercase tracking-widest text-gray-900 transition hover:border-brand hover:text-brand"
           >
             Support Our Work

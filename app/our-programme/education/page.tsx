@@ -18,7 +18,7 @@ const headMember = educationHead?.members?.[0];
 // Fallback: agar members[0] me name na ho toh leadership/teamMembers se match karo
 const fallbackLeader = educationHead?.cover
   ? leadership.find((l) => l.image === educationHead.cover) ||
-    teamMembers.find((t) => t.image === educationHead.cover)
+  teamMembers.find((t) => t.image === educationHead.cover)
   : null;
 
 const headName = headMember?.name || fallbackLeader?.name || null;
@@ -145,7 +145,7 @@ export default function EducationPage() {
       {/* ================= CTA ================= */}
       <section className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:px-8">
         <Link
-          href="/donate-now"
+          href="https://support.khushicentre.in/"
           className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-brand-dark"
         >
           Support this Programme
