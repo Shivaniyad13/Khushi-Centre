@@ -10,56 +10,88 @@ export default function PrivacyPolicyPage() {
       <p className="mt-4 text-sm text-gray-500">Last updated: {new Date().toLocaleDateString("en-IN")}</p>
 
       <div className="prose prose-lg mt-10 max-w-none text-gray-700">
-        <h2 className="text-xl font-semibold text-[#2d5016]">1. Introduction</h2>
-        <p>
-          Khushi Centre for Rehabilitation & Research ("KCRR", "we", "us", or "our") is a charitable trust registered under the Indian Trusts Act (Registration No. 4520, 2008-2009), having its registered office at 65/4/2, Sant Kirandass Ashram, Jaunti, New Delhi – 110081. We are registered under Section 12A and Section 80G of the Income Tax Act, 1961.
-        </p>
-        <p>
-          This Privacy Policy outlines our commitment to protecting the personal data of our donors, volunteers, beneficiaries, and website visitors. By accessing <strong>khushicentre.in</strong>, you consent to the data practices described in this policy.
-        </p>
 
-        <h2 className="text-xl font-semibold text-[#2d5016] mt-8">2. Data Protection Instructions & Collection</h2>
-        <p>We strictly adhere to data protection principles and collect only the minimum information necessary to fulfill our charitable objectives and comply with statutory requirements.</p>
+        <h3 className="text-lg font-semibold text-[#2d5016] mt-8">1. PRIVACY NOTICE FOR DONORS</h3>
+
+        <p>Khushi Centre for Rehabilitation and Research respects the privacy and confidentiality of all donors.</p>
+
+        <p>When you make a donation through our website, we collect and process relevant personal information to facilitate payment, issue donation receipts, maintain financial records and fulfil statutory obligations.</p>
+
+        <p>Your information may include:</p>
         <ul className="list-disc pl-6 space-y-2">
-          <li><strong>Donor Data:</strong> Name, email, phone number, address, PAN (mandatory for 80G tax exemption receipts), and payment transaction details.</li>
-          <li><strong>Volunteer & Contact Data:</strong> Name, contact information, and any message submitted via our contact forms or volunteer applications.</li>
-          <li><strong>Technical Data:</strong> IP address, browser type, and cookies for website analytics and security.</li>
-        </ul>
-        <p className="mt-4">
-          <strong>Data Protection Instruction:</strong> All personal data provided to KCRR is stored on secure servers. We implement strict administrative and technical safeguards to prevent unauthorized access, alteration, or disclosure. Access to donor data is strictly restricted to authorized personnel bound by confidentiality agreements. We do not sell, rent, or trade your personal information to external agencies for marketing purposes.
-        </p>
-
-        <h2 className="text-xl font-semibold text-[#2d5016] mt-8">3. How We Use Your Data</h2>
-        <p>Your information is used exclusively for the following purposes:</p>
-        <ul className="list-disc pl-6 space-y-2">
-          <li>To process donations and issue mandatory 80G tax exemption receipts.</li>
-          <li>To communicate programme updates, impact reports, and organizational news (with an opt-out option).</li>
-          <li>To maintain financial records for statutory audits, Income Tax Return filing, and compliance with the Income Tax Act, 1961.</li>
-          <li>To improve website security and user experience.</li>
+          <li>Full name.</li>
+          <li>Email address.</li>
+          <li>Mobile number.</li>
+          <li>Donation amount.</li>
+          <li>Transaction reference number.</li>
+          <li>Payment status and payment method.</li>
+          <li>PAN and address, where required for statutory compliance.</li>
         </ul>
 
-        <h2 className="text-xl font-semibold text-[#2d5016] mt-8">4. Payment Security</h2>
-        <p>
-          All online donations are processed through secure, PCI-DSS compliant third-party payment gateways recognized by financial institutions in India (such as Cashfree). KCRR does not store your complete debit/credit card numbers, UPI PINs, or netbanking credentials on its servers. Bank transfer details and UPI IDs are used solely for the reconciliation of your donation.
-        </p>
+        <p>Online payments are facilitated through our authorised payment gateway and participating banking institutions.</p>
 
-        <h2 className="text-xl font-semibold text-[#2d5016] mt-8">5. Data Retention & Your Rights</h2>
-        <p>
-          We retain personal data for the period mandated by Indian tax laws (typically up to 8 years from the end of the relevant financial year) for audit and compliance purposes. You have the right to request access, correction, or deletion of your personal data (subject to legal retention requirements) by writing to us.
-        </p>
+        <p>The Centre does not ask donors to disclose their UPI PIN, OTP, internet banking password or other confidential banking credentials.</p>
 
-        <h2 className="text-xl font-semibold text-[#2d5016] mt-8">6. Third-Party Links & Cookies</h2>
-        <p>
-          Our website may use session cookies to enhance functionality and analyze traffic. You may disable cookies in your browser settings, though some features may not function optimally. Our website may contain links to external sites (e.g., social media). We are not responsible for the privacy practices of those external websites.
-        </p>
+        <p>Your personal information will be used only for authorised organisational, financial, administrative and legal purposes, subject to applicable law.</p>
 
-        <h2 className="text-xl font-semibold text-[#2d5016] mt-8">7. Grievance Officer</h2>
-        <p>In accordance with data protection best practices, for any privacy-related concerns, complaints, or data requests, you may contact our designated Grievance Officer:</p>
-        <ul className="list-disc pl-6 space-y-1">
-          <li><strong>Email:</strong> admin@khushicentre.in</li>
-          <li><strong>Phone:</strong> +91-9217396124</li>
-          <li><strong>Address:</strong> 65/4/2, Sant Kirandass Ashram, Jaunti, New Delhi – 110081</li>
-        </ul>
+        <p>For complete details, please read our Privacy Policy at www.khushicentre.in.</p>
+
+        <h3 className="text-lg font-semibold text-[#2d5016] mt-8">2. DONOR INFORMATION COLLECTION NOTICE</h3>
+
+        <p>Information collected: Name, contact details, donation amount, transaction reference and legally required donor information.</p>
+
+        <p>Purpose: Payment processing, donation acknowledgement, receipts, financial accounting, statutory reporting and donor communication.</p>
+
+        <p>Recipients: Authorised payment gateway providers, banks, auditors, professional advisers and government authorities where legally required.</p>
+
+        <p>Retention: Information will be retained for the necessary period under applicable legal and accounting requirements.</p>
+
+        <p>Rights: Donors may exercise applicable rights concerning access, correction, erasure, withdrawal of consent and grievance redressal.</p>
+
+        <p>Contact: admin@khushicentre.in</p>
+
+        <h3 className="text-lg font-semibold text-[#2d5016] mt-8">3. DONOR CONSENT AND DECLARATION</h3>
+
+        <p>By proceeding with the donation, I acknowledge and agree that:</p>
+        <ol className="list-decimal pl-6 space-y-2">
+          <li>I am making a voluntary charitable contribution.</li>
+          <li>The information supplied by me is accurate.</li>
+          <li>I authorise the processing of information necessary to complete and record my donation.</li>
+          <li>I understand that my transaction information may be processed by the authorised payment gateway and participating banks.</li>
+          <li>I have read the Terms and Conditions, Privacy Policy and Refund and Cancellation Policy.</li>
+          <li>I understand that tax benefits are subject to applicable statutory approvals and eligibility.</li>
+          <li>I understand that my information may be retained where required by law.</li>
+        </ol>
+
+        <h3 className="text-lg font-semibold text-[#2d5016] mt-8">4. OPTIONAL CONSENT FOR COMMUNICATION</h3>
+
+        <p>I would like to receive information about Khushi Centre's charitable programmes, rehabilitation initiatives, healthcare activities, research, community development and future campaigns.</p>
+
+        <p>This consent is optional and may be withdrawn at any time.</p>
+
+        <h3 className="text-lg font-semibold text-[#2d5016] mt-8">5. PAYMENT SECURITY DECLARATION</h3>
+
+        <p>I understand that online donations are processed through authorised payment service providers using their applicable security mechanisms.</p>
+
+        <p>I will not disclose my UPI PIN, OTP, passwords or banking credentials to any person claiming to represent Khushi Centre.</p>
+
+        <h3 className="text-lg font-semibold text-[#2d5016] mt-8">6. GRIEVANCE REDRESSAL</h3>
+
+        <p>For privacy, data protection and donation-related enquiries:</p>
+
+        <p>Khushi Centre for Rehabilitation and Research</p>
+        <p>Website: www.khushicentre.in</p>
+        <p>Email: admin@khushicentre.in</p>
+
+        <p>Grievance Officer: Mandvi Kumari (Secretary General)</p>
+        <p>Registered Office: T2 &amp; S2/886, sector 5, Kalinga Road, Vaishali, Gaziabad, Uttar Pradesh -- 201010</p>
+
+        <h3 className="text-lg font-semibold text-[#2d5016] mt-8">DISCLAIMER</h3>
+
+        <p>This policy is applicable to all programmes, projects, campaigns, initiatives, and activities organised, managed, or supported by <strong>Khushi Centre for Rehabilitation and Research</strong>. All donors, participants, beneficiaries, partners, and other stakeholders are expected to comply with the applicable terms, conditions, and guidelines outlined in this policy.</p>
+
+        <p className="mt-6"><strong>KHUSHI CENTRE FOR REHABILITATION AND RESEARCH</strong></p>
+        <p><em>Rehabilitation • Research • Healthcare • Social Inclusion</em></p>
       </div>
     </main>
   );

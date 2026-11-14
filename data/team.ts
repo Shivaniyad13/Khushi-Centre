@@ -69,7 +69,7 @@ export const formerPresidents: Patron[] = [
 export const leadership: Leader[] = [
   {
     name: "Dr. Anurag Srivastava",
-    role: "Chairman KCCR; Professor & Head, Department of Surgical Disciplines AIIMS Delhi ",
+    role: "Chairman - KCCR; Professor & Head Department of Surgical Disciplines - AIIMS, Delhi ",
     education: "PhD (Cardiff), MPH (UNC-Chapel Hill), FRCS (Edin.), MS",
     image: "/images/team/11.jpg",
   },

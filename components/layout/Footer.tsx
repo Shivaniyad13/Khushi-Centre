@@ -185,9 +185,10 @@ export default function Footer() {
             © {new Date().getFullYear()} Khushi Centre for Rehabilitation & Research. All Rights Reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-end">
-            {/* <Link href="/privacy-policy" className="transition-colors hover:text-lime-300">Privacy Policy</Link> */}
+            { <Link href="/privacy-policy" className="transition-colors hover:text-lime-300">Privacy Policy</Link> }
             <span className="hidden h-3 w-px bg-white/30 sm:block" />
-            {/* <Link href="/terms-and-conditions" className="transition-colors hover:text-lime-300">Terms &amp; Conditions</Link> */}
+            {<Link href="/terms-and-conditions" className="transition-colors hover:text-lime-300">Terms &amp; Conditions</Link> }
+          
           </div>
         </div>
       </div>
