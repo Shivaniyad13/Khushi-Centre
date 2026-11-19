@@ -199,18 +199,19 @@ export default function HomePage() {
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionTitle
             eyebrow="Testimonials"
-            title="Voices of Change"
+            title="Voices of Change
+            (Panchgauvya Se Panchparivartan 2025)"
             subtitle="Real stories from the communities we serve — in their own words."
           />
 
           {/* ✅ flex-wrap + justify-center = last row always centered */}
           <div className="mt-14 flex flex-wrap justify-center gap-6">
             {[
-              { id: "9IyJvtg-MCg", name: "Abhinav Sharma", role: "Healthcare Beneficiary" },
-              { id: "DCaGkGo4N0s", name: "Nandani Bhojraj", role: "Education Programme" },
-              { id: "03uD076ZF0E", name: "Saket Mani Trivedi", role: "Founder & Managing Trustee" },
               { id: "wC5FzkCgBL8", name: "Renu Kulshrestha", role: "Executive Director" },
-              { id: "1nJXjqTa8jk", name: "Mukta Sharma", role: "Livestock Programme" },
+              { id: "03uD076ZF0E", name: "Saket Mani Trivedi", role: "Founder" },
+              { id: "9IyJvtg-MCg", name: "Abhinay Sharma", role: "Agriculture Program head " },
+              { id: "DCaGkGo4N0s", name: "Nandani Bhojraj", role: "Member Secretary" },
+              { id: "1nJXjqTa8jk", name: "Mukta Sharma", role: "Treasurer" },
             ].map((t, i) => (
               <div
                 key={i}

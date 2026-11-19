@@ -72,7 +72,7 @@ export default function CancerMuktBharatShowcase() {
                 Watch the event
               </p>
               <h3 className="mt-1 text-2xl font-bold text-gray-900 sm:text-3xl">
-                Voices from the Campaign
+                Voices from the  Cancer Mukt Delhi University Abhiyan 
               </h3>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

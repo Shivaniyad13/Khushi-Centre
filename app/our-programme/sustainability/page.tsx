@@ -53,10 +53,10 @@ const impactProjects: {
       launchDate: null,
       endDate: "Ongoing",
       description:
-        "Mission Bharat is a community grievance redressal initiative that enables citizens to raise complaints and report local issues through a structured platform, connecting them with the concerned government authorities for timely action and resolution.",
+        "To unite individuals, civil society organisations, educational institutions, research laboratories, industry, entrepreneurs, public institutions, and development partners into a citizen-led network that contributes collectively to India’s journey towards Viksit Bharat 2047.",
       outcome:
-        "Improved access to grievance redressal, strengthened citizen-government communication, and supported faster resolution of community issues through direct coordination with relevant authorities.",
-      image: "/images/campaigns/campaign-viksit-bharat.png",
+        "A developed, inclusive and prosperous Bharat where every citizen participates as a responsible, duty-driven partner in nation-building through innovation and Jan Bhagidari.Responsive, responsible and duty-driven citizenship — rooted in Rashtra Nirman, innovation, inclusive prosperity and meaningful public participation..",
+      image: "/images/campaigns/mission-bharat.png ",
       link: "https://missionbharat.org/",
     },
     {

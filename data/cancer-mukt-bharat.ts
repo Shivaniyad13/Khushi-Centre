@@ -5,8 +5,9 @@ export type CancerMuktBharatImage = {
 
 export type CancerMuktBharatVideo = {
   id: string;
-  title: string;
   role: string;
+  title: string;
+ 
 };
 
 // Add event photos to public/gallery/cancer-mukt-bharat and reference them here.
@@ -129,28 +130,30 @@ export const cancerMuktBharatGalleryImages: CancerMuktBharatImage[] = [
 export const cancerMuktBharatVideos: CancerMuktBharatVideo[] = [
   {
     id: "PO-EutVmyT0",
-    title: "Dr. Rashmi Singh",
-    role: "Chief Guest",
+    role: "Secretary-Dept. of Women & Child Development, Govt. of NCT of Delhi",
+    title: "Dr. Rashmi Singh, IAS ",
+    
   },
   {
     id: "svSJVlNoFrk",
+    role: " Convener, Cancer Mukt Bharat Abhiyan",
     title: "Saket Mani Trivedi",
-    role: "Cancer Mukt Delhi University Abhiyan",
+   
   },
   {
     id: "kbQtQ8zch5I",
     title: "Prof. Neena Pandey",
-    role: "Cancer Mukt Delhi University Abhiyan",
+    role: "Head, Department of Social Work, University of Delhi",
   },
   {
     id: "Q38EcJUr7jg",
     title: "Prof. Shashi Rani Dev",
-    role: "Cancer Mukt Delhi University Abhiyan",
+    role: "Associate Professor in the Department of Social Work (Delhi School of Social Work) at the University of Delhi.",
   },
   {
     id: "RiuXgfM8VRw",
     title: "Dr. Renu Kulshrestha",
-    role: "Cancer Mukt Delhi University Abhiyan",
+    role: "Executive Director, Khushi Centre for Rehabilitation & Research",
   },
 ];
 

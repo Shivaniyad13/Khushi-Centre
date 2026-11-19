@@ -81,17 +81,12 @@ export default function ContactPage() {
             <ul className="mt-8 space-y-5 text-gray-700">
               <li className="flex gap-4">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand">📍</span>
+
                 <div>
                   <p className="font-semibold">Office Address</p>
-                  <p className="text-sm text-gray-600">GRS India Group, B-14, Sector 64, Noida, Uttar Pradesh 201309</p>
-                </div>
-              </li>
-
-              <li className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand">📍</span>
-                <div>
-                  <p className="font-semibold">Registered Address</p>
-                  <p className="text-sm text-gray-600">65/4/2, Sant Kirandass Ashram, Jaunti, Kanjhawala–Qutubgarh Road, New Delhi – 110081, India</p>
+                  <p className="text-sm text-gray-600">
+                    T2 &amp; S2/886, Sector 5, Kalinga Road, Vaishali, Ghaziabad, Uttar Pradesh – 201010
+                  </p>
                 </div>
               </li>
 

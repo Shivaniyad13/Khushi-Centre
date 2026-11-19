@@ -69,7 +69,7 @@ export const formerPresidents: Patron[] = [
 export const leadership: Leader[] = [
   {
     name: "Dr. Anurag Srivastava",
-    role: "Chairman - KCCR; Professor & Head Department of Surgical Disciplines - AIIMS, Delhi ",
+    role: "Chairman, Professor & Head Department of Surgical Disciplines - AIIMS, Delhi ",
     education: "PhD (Cardiff), MPH (UNC-Chapel Hill), FRCS (Edin.), MS",
     image: "/images/team/11.jpg",
   },
@@ -88,7 +88,7 @@ export const leadership: Leader[] = [
   {
     name: "Saket Mani Trivedi",
     role: "Founder",
-    education: "Scientist",
+    education: " Ph.D., Scientist",
     image: "/images/team/1.png",
   },
   {
@@ -162,7 +162,7 @@ export const programmeTeams: ProgrammeTeam[] = [
     members: [
       {
         name: "Dr. Anurag Srivastava",
-        role: "Professor & Head, Dept. of Surgical Disciplines, AIIMS",
+        role: "Professor & Head, Dept. of Surgical Disciplines, AIIMS, Delhi",
         education: "PhD (Cardiff), MPH (UNC-Chapel Hill), FRCS (Edin.), MS",
         image: "/images/team/11.jpg",
       },
@@ -189,8 +189,8 @@ export const programmeTeams: ProgrammeTeam[] = [
     members: [
       {
         name: "Saket Mani Trivedi",
-        role: "Founder & Managing Trustee",
-        education: "MD, Fellow CSD & PMR",
+        role: "Founder",
+        education: " Ph.D., Scientist",
         image: "/images/team/1.png",
       },
     ],
@@ -223,13 +223,13 @@ export const programmeTeams: ProgrammeTeam[] = [
   {
     slug: "livestock",
     title: "Livestock",
-    cover: "/images/team/16.png",
+    cover: "/images/team/15.jpeg",
     members: [
       {
 
-        name: "Vaidya Smt. Nandini Bhojraj",
-        education: "M.D. (Ayurveda)",
-        image: "/images/team/16.png",
+        name: "Abhinav Kulshrestha",
+        education: "",
+        image: "/images/team/15.jpeg",
       },
     ],
   },

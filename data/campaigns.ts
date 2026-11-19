@@ -27,12 +27,12 @@ export const campaigns: Campaign[] = [
     status: "ongoing",
   },
   {
-    slug: "viksit-bharat-mission",
-    title: "Viksit Bharat Mission",
+    slug: "Mission Bharat",
+    title: "Mission Bharat",
     year: "",
-    shortDesc: "A national mission for a developed and prosperous Bharat.",
+    shortDesc: "A Coalition Initiative For VIKSIT BHARAT 2047",
     description:
-      "Viksit Bharat Mission is a nationwide initiative aimed at transforming India into a developed nation by 2047, focusing on inclusive growth, digital infrastructure, social justice, and sustainable development.",
+      "  Mission Bharat brings together individuals, civil society organisations, educational institutions, research laboratories, industry, entrepreneurs, public institutions and development partners to contribute collectively to India's journey towards Viksit Bharat 2047 — rooted in Rashtra Nirman, Innovation, Prosperity and Jan Bhagidari",
     image: "/images/campaigns/mission-bharat.png",
     externalLink: "https://missionbharat.org/",
     status: "ongoing",
@@ -110,7 +110,7 @@ export const campaigns: Campaign[] = [
     description:
       "Buy Back Environment focuses on environmental health hazards and the protection and restoration of degraded ecosystems. We work on afforestation, waste management, and community-led environmental action.",
     image: "/images/campaigns/campaign-buy-back-environment.png",
-     externalLink: "https://www.youtube.com/watch?v=f2PDI0qISBc&time_continue=2&source_ve_path=NzY3NTg&embeds_referring_euri=http%3A%2F%2Flocalhost%3A3000%2F",
+    externalLink: "https://www.youtube.com/watch?v=f2PDI0qISBc&time_continue=2&source_ve_path=NzY3NTg&embeds_referring_euri=http%3A%2F%2Flocalhost%3A3000%2F",
 
     status: "past",
   },
@@ -126,7 +126,7 @@ export const campaigns: Campaign[] = [
     status: "past",
   },
   {
-    slug: "swasth-bachpan-swasth-bhavishya-2008",
+    slug: "swasth-bachpan-swasth-bhavishya Abhiyan-2008",
     title: "Swasth Bachpan Swasth Bhavishya Abhiyan",
     year: "2008",
     shortDesc: "Healthy children for a resilient and prosperous nation.",
