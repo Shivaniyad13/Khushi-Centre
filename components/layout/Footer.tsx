@@ -91,6 +91,19 @@ export default function Footer() {
                     </a>
                   );
                 })}
+
+                {/* LinkedIn */}
+                <a
+                  href="https://www.linkedin.com/in/khushi-centre-a63981379/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="group flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-lime-300 hover:bg-lime-400 hover:text-[#2d5016] hover:shadow-lg hover:shadow-lime-400/40"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                    <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0Z" />
+                  </svg>
+                </a>
               </div>
             </div>
           </div>
@@ -185,10 +198,10 @@ export default function Footer() {
             © {new Date().getFullYear()} Khushi Centre for Rehabilitation & Research. All Rights Reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:justify-end">
-            { <Link href="/privacy-policy" className="transition-colors hover:text-lime-300">Privacy Policy</Link> }
+            {<Link href="/privacy-policy" className="transition-colors hover:text-lime-300">Privacy Policy</Link>}
             <span className="hidden h-3 w-px bg-white/30 sm:block" />
-            {<Link href="/terms-and-conditions" className="transition-colors hover:text-lime-300">Terms &amp; Conditions</Link> }
-          
+            {<Link href="/terms-and-conditions" className="transition-colors hover:text-lime-300">Terms &amp; Conditions</Link>}
+
           </div>
         </div>
       </div>

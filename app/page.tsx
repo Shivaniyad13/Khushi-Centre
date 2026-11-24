@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import Image from "next/image";
 import SectionTitle from "@/components/sections/SectionTitle";
@@ -96,12 +97,14 @@ export default function HomePage() {
               Khushi Centre for Rehabilitation &amp; Research is a Delhi‑based trust founded in 2006 and registered in 2008. The organization led by eminent young scientist, leaders and administrators who committed to mitigate the challenges of socio-economically backwardness, environmental health hazard, and enhancing the capacity for making the local community self-reliant.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/donate-now"
+              <a
+                href="https://support.khushicentre.in/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-brand-dark"
               >
                 Support Us
-              </Link>
+              </a>
               <Link
                 href="/about-us"
                 className="rounded-full border-2 border-brand px-7 py-3.5 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white"
@@ -240,15 +243,25 @@ export default function HomePage() {
       </section>
 
       {/* DONATE CTA */}
-      <section className="bg-brand">
+      <section className="bg-brand relative z-10">
         <div className="mx-auto max-w-4xl px-4 py-16 text-center text-white sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold sm:text-4xl">Your Small Contribution Creates Big Change</h2>
+          <h2 className="text-3xl font-bold sm:text-4xl">
+            Your Small Contribution Creates Big Change
+          </h2>
+
           <p className="mx-auto mt-4 max-w-2xl text-white/90">
-            Every rupee you donate goes directly towards empowering someone&apos;s life. Join hands with us.
+            Every rupee you donate goes directly towards empowering someone's life.
+            Join hands with us.
           </p>
-          <Link href="/donate-now" className="mt-8 inline-flex rounded-full bg-white px-8 py-4 text-sm font-bold text-brand shadow-lg transition hover:bg-brand-light">
+
+          <a
+            href="https://support.khushicentre.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative z-20 mt-8 inline-flex cursor-pointer rounded-full bg-white px-8 py-4 text-sm font-bold text-brand shadow-lg transition hover:bg-brand-light"
+          >
             Support Us
-          </Link>
+          </a>
         </div>
       </section>
 

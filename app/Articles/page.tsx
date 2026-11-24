@@ -96,7 +96,7 @@ const initialArticles: Article[] = [
     ],
     date: "October 25, 2025",
     category: "Community",
-    image: "/images/campaigns/ChatGPT Image Sep 22, 2026, 10_58_53 PM.png",
+    image: "/images/campaigns/impowring.png",
     likes: 0,
     comments: [],
   },
@@ -123,9 +123,9 @@ export default function ArticlesPage() {
       prev.map((a) =>
         a.id === id
           ? {
-              ...a,
-              likes: alreadyLiked ? a.likes - 1 : a.likes + 1,
-            }
+            ...a,
+            likes: alreadyLiked ? a.likes - 1 : a.likes + 1,
+          }
           : a
       )
     );
@@ -167,9 +167,9 @@ export default function ArticlesPage() {
       prev.map((a) =>
         a.id === articleId
           ? {
-              ...a,
-              comments: [...a.comments, newComment],
-            }
+            ...a,
+            comments: [...a.comments, newComment],
+          }
           : a
       )
     );
@@ -267,11 +267,10 @@ export default function ArticlesPage() {
                     <button
                       onClick={() => handleLike(article.id)}
                       aria-pressed={isLiked}
-                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${
-                        isLiked
+                      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition ${isLiked
                           ? "bg-brand text-white"
                           : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-                      }`}
+                        }`}
                     >
                       <span aria-hidden>
                         {isLiked ? "♥" : "♡"}

@@ -196,7 +196,7 @@ export default function VideoGalleryPage() {
             </span>
             <span className="h-4 w-px bg-white/20" />
             <span className="flex items-center gap-2">
-              <span className="text-2xl font-semibold text-white">16</span>
+              <span className="text-2xl font-semibold text-white">18</span>
               Years
             </span>
             <span className="h-4 w-px bg-white/20" />
@@ -326,7 +326,7 @@ export default function VideoGalleryPage() {
             is safar ko aur rang dega.
           </p>
           <a
-            href="https://support.khushicentre.in/"
+            href="https://www.instagram.com/khushicentre2008/"
             className="mt-8 inline-flex rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-brand-dark"
           >
             Be a Part of Our Story
