@@ -87,6 +87,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       ),
     },
     {
+      href: "/admin/articles",
+      label: "Articles",
+      icon: (
+        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10l6 6v8a2 2 0 01-2 2zM14 4v6h6M8 14h8M8 17h5" />
+        </svg>
+      ),
+    },
+    {
       href: "/admin/contact",
       label: "Contact",
       icon: (

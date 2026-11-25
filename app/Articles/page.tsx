@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import SectionTitle from "@/components/sections/SectionTitle";
+import { apiUrl } from "@/lib/api";
 
 /* ============================================================
    TYPES
@@ -23,6 +24,7 @@ type Article = {
   date: string;
   category: string;
   image: string;
+  documentUrl?: string;
   likes: number;
   comments: Comment[];
 };
@@ -110,69 +112,162 @@ export default function ArticlesPage() {
   const [articles, setArticles] = useState<Article[]>(initialArticles);
   const [likedIds, setLikedIds] = useState<string[]>([]);
   const [openComments, setOpenComments] = useState<string | null>(null);
+  const [submitOpen, setSubmitOpen] = useState(false);
+  const [submitLoading, setSubmitLoading] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState("");
+
+  const getVoterKey = (): string => {
+    if (typeof window === "undefined") return "";
+    let key = localStorage.getItem("article_voter_key");
+    if (!key) {
+      key = crypto.randomUUID();
+      localStorage.setItem("article_voter_key", key);
+    }
+    return key;
+  };
+
+  useEffect(() => {
+    const voterKey = getVoterKey();
+    void fetch(apiUrl(`/api/articles?voterKey=${encodeURIComponent(voterKey)}`), { cache: "no-store" })
+      .then((res) => res.ok ? res.json() : [])
+      .then((data: Array<{
+        id: string;
+        title: string;
+        authorName: string;
+        category: string;
+        excerpt: string;
+        content: string;
+        imageUrl: string | null;
+        documentUrl: string | null;
+        createdAt: string;
+        likes: number;
+        liked: boolean;
+        comments: Comment[];
+      }>) => {
+        const published = data.map((item) => ({
+          id: item.id,
+          title: item.title,
+          excerpt: item.excerpt,
+          content: item.content.split(/\n{2,}|\r?\n/).filter(Boolean),
+          date: new Date(item.createdAt).toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          }),
+          category: item.category,
+          image: item.imageUrl ? apiUrl(item.imageUrl) : "/images/campaigns/campaign-breast-cancer.png",
+          documentUrl: item.documentUrl ? apiUrl(item.documentUrl) : undefined,
+          likes: item.likes,
+          comments: item.comments.map((comment) => ({
+            id: comment.id,
+            name: comment.name,
+            text: comment.text,
+            date: new Date(comment.date).toLocaleDateString("en-IN", {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+            }),
+          })),
+        }));
+        setArticles([...published, ...initialArticles]);
+        setLikedIds(data.filter((item) => item.liked).map((item) => item.id));
+      })
+      .catch(() => setArticles(initialArticles));
+  }, []);
 
   /* ---------------- Like handler ---------------- */
 
-  const handleLike = (id: string) => {
-    const alreadyLiked = likedIds.includes(id);
+  const handleLike = async (id: string) => {
+    if (initialArticles.some((article) => article.id === id)) return;
+    try {
+      const res = await fetch(apiUrl(`/api/articles/${id}/like`), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ voterKey: getVoterKey() }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to update like");
 
-    // TODO: call backend API here, e.g.:
-    // fetch(`/api/articles/${id}/like`, { method: "POST" });
-
-    setArticles((prev) =>
-      prev.map((a) =>
-        a.id === id
-          ? {
-            ...a,
-            likes: alreadyLiked ? a.likes - 1 : a.likes + 1,
-          }
-          : a
-      )
-    );
-
-    setLikedIds((prev) =>
-      alreadyLiked
-        ? prev.filter((x) => x !== id)
-        : [...prev, id]
-    );
+      setArticles((prev) =>
+        prev.map((article) =>
+          article.id === id ? { ...article, likes: data.likes } : article
+        )
+      );
+      setLikedIds((prev) =>
+        data.liked ? [...new Set([...prev, id])] : prev.filter((item) => item !== id)
+      );
+    } catch (err) {
+      console.error("Article like failed", err);
+    }
   };
 
   /* ---------------- Comment handler ---------------- */
 
-  const handleAddComment = (
+  const handleAddComment = async (
     articleId: string,
     name: string,
     text: string
   ) => {
     if (!text.trim()) return;
+    if (initialArticles.some((article) => article.id === articleId)) return;
 
-    const newComment: Comment = {
-      id: crypto.randomUUID(),
-      name: name.trim() || "Anonymous",
-      text: text.trim(),
-      date: new Date().toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      }),
-    };
+    try {
+      const res = await fetch(apiUrl(`/api/articles/${articleId}/comments`), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, text }),
+      });
+      const comment = await res.json();
+      if (!res.ok) throw new Error(comment.error || "Failed to add comment");
 
-    // TODO: call backend API here, e.g.:
-    // fetch(`/api/articles/${articleId}/comments`, {
-    //   method: "POST",
-    //   body: JSON.stringify(newComment),
-    // });
+      setArticles((prev) =>
+        prev.map((article) =>
+          article.id === articleId
+            ? {
+                ...article,
+                comments: [
+                  ...article.comments,
+                  {
+                    id: comment.id,
+                    name: comment.name,
+                    text: comment.text,
+                    date: new Date(comment.date).toLocaleDateString("en-IN", {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    }),
+                  },
+                ],
+              }
+            : article
+        )
+      );
+    } catch (err) {
+      console.error("Article comment failed", err);
+    }
+  };
 
-    setArticles((prev) =>
-      prev.map((a) =>
-        a.id === articleId
-          ? {
-            ...a,
-            comments: [...a.comments, newComment],
-          }
-          : a
-      )
-    );
+  const handleArticleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setSubmitLoading(true);
+    setSubmitMessage("");
+
+    try {
+      const form = event.currentTarget;
+      const res = await fetch(apiUrl("/api/articles"), {
+        method: "POST",
+        body: new FormData(form),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to submit article");
+
+      setSubmitMessage("Article submitted successfully. Admin approval is required before publication.");
+      form.reset();
+    } catch (err) {
+      setSubmitMessage(err instanceof Error ? err.message : "Failed to submit article");
+    } finally {
+      setSubmitLoading(false);
+    }
   };
 
   return (
@@ -200,6 +295,113 @@ export default function ArticlesPage() {
           title="Latest Articles"
           subtitle="Explore our latest thoughts, reports, and field stories."
         />
+
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              setSubmitMessage("");
+              setSubmitOpen(true);
+            }}
+            className="rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-brand-dark"
+          >
+            Submit Your Article
+          </button>
+        </div>
+
+        {submitOpen && (
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="submit-article-title"
+          >
+            <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
+              <div className="mb-6 flex items-start justify-between gap-4">
+                <div>
+                  <h2 id="submit-article-title" className="text-2xl font-bold text-gray-900">
+                    Submit an Article
+                  </h2>
+                  <p className="mt-1 text-sm text-gray-500">
+                    Share your details and article for Khushi Centre team review.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSubmitOpen(false)}
+                  className="rounded-full p-2 text-gray-500 hover:bg-gray-100"
+                  aria-label="Close article form"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <form onSubmit={handleArticleSubmit} className="grid gap-4 sm:grid-cols-2">
+                <label className="text-sm font-semibold text-gray-700">
+                  Your Name *
+                  <input name="authorName" required className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm" />
+                </label>
+                <label className="text-sm font-semibold text-gray-700">
+                  Email Address *
+                  <input name="authorEmail" type="email" required className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm" />
+                </label>
+                <label className="text-sm font-semibold text-gray-700">
+                  Phone Number
+                  <input name="phone" type="tel" className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm" />
+                </label>
+                <label className="text-sm font-semibold text-gray-700">
+                  Category *
+                  <select name="category" required defaultValue="" className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm">
+                    <option value="" disabled>Select category</option>
+                    <option>Health</option>
+                    <option>Children</option>
+                    <option>Community</option>
+                    <option>Education</option>
+                    <option>Environment</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label className="text-sm font-semibold text-gray-700 sm:col-span-2">
+                  Article Title *
+                  <input name="title" required maxLength={255} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm" />
+                </label>
+                <label className="text-sm font-semibold text-gray-700 sm:col-span-2">
+                  Short Summary *
+                  <textarea name="excerpt" required rows={3} maxLength={500} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm" />
+                </label>
+                <label className="text-sm font-semibold text-gray-700 sm:col-span-2">
+                  Article Content *
+                  <textarea name="content" required rows={8} className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm" />
+                </label>
+                <label className="text-sm font-semibold text-gray-700 sm:col-span-2">
+                  Cover Image (optional)
+                  <input name="image" type="file" accept="image/png,image/jpeg,image/webp" className="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-gray-100 file:px-4 file:py-2" />
+                </label>
+                <label className="text-sm font-semibold text-gray-700 sm:col-span-2">
+                  Full Article File (PDF or image, optional)
+                  <input name="document" type="file" accept="application/pdf,image/png,image/jpeg,image/webp,image/gif" className="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-gray-100 file:px-4 file:py-2" />
+                  <span className="mt-1 block text-xs font-normal text-gray-500">
+                    Upload a complete PDF or image. Approved users will open it with Read More.
+                  </span>
+                </label>
+
+                {submitMessage && (
+                  <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 sm:col-span-2">
+                    {submitMessage}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submitLoading}
+                  className="rounded-lg bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-brand-dark disabled:opacity-60 sm:col-span-2"
+                >
+                  {submitLoading ? "Submitting..." : "Submit for Admin Approval"}
+                </button>
+              </form>
+            </div>
+          </div>
+        )}
 
         <div className="mt-12 space-y-16">
           {articles.map((article) => {
@@ -245,6 +447,17 @@ export default function ArticlesPage() {
                     <p className="mt-4 text-gray-600">
                       {article.excerpt}
                     </p>
+                    {article.documentUrl && (
+                      <a
+                        href={article.documentUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-dark"
+                      >
+                        Read More
+                        <span aria-hidden="true">→</span>
+                      </a>
+                    )}
                   </div>
                 </div>
 

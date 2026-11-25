@@ -1,10 +1,9 @@
 import PartnerForm from "./PartnerForm";
-
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+import { apiUrl } from "@/lib/api";
 
 async function getPartners() {
   try {
-    const res = await fetch(`${API}/api/partners`, { cache: "no-store" });
+    const res = await fetch(apiUrl("/api/partners"), { cache: "no-store" });
     if (!res.ok) return [];
     return (await res.json()) as Array<{
       id: string;
@@ -63,7 +62,7 @@ export default async function OurPartnersPage() {
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={`${API}${p.logoUrl}`}
+                    src={apiUrl(p.logoUrl)}
                     alt={p.name}
                     className="mb-4 h-24 w-24 rounded-lg object-contain"
                   />

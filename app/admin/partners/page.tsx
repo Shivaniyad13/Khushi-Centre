@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { apiUrl } from "@/lib/api";
 
 type Partner = {
   id: string;
@@ -26,8 +27,8 @@ export default function AdminPartnersPage() {
     try {
       const token = localStorage.getItem("admin_token");
       const url = filter === "all"
-        ? "/backend/api/admin/partners"
-        : `/backend/api/admin/partners?status=${filter}`;
+        ? apiUrl("/api/admin/partners")
+        : apiUrl(`/api/admin/partners?status=${filter}`);
       const res = await fetch(url, {
         headers: { Authorization: `Bearer ${token}` },
         cache: "no-store",
@@ -54,7 +55,7 @@ export default function AdminPartnersPage() {
   async function updateStatus(id: string, status: string) {
     try {
       const token = localStorage.getItem("admin_token");
-      const res = await fetch(`/backend/api/admin/partners/${id}`, {
+      const res = await fetch(apiUrl(`/api/admin/partners/${id}`), {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -73,7 +74,7 @@ export default function AdminPartnersPage() {
     if (!confirm("Delete this partner?")) return;
     try {
       const token = localStorage.getItem("admin_token");
-      const res = await fetch(`/backend/api/admin/partners/${id}`, {
+      const res = await fetch(apiUrl(`/api/admin/partners/${id}`), {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

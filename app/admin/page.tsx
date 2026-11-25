@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import type { GalleryImage } from "@/types/gallery";
 import type { ContactMessage } from "@/types/contact";
 import type { Donation, DonationStats } from "@/types/donation";
+import { apiUrl } from "@/lib/api";
 
 export default function AdminDashboardHome() {
   const router = useRouter();
@@ -16,8 +17,6 @@ export default function AdminDashboardHome() {
   const [contacts, setContacts] = useState<ContactMessage[]>([]);
   const [donations, setDonations] = useState<Donation[]>([]);
   const [donationStats, setDonationStats] = useState<DonationStats | null>(null);
-
-  const getApiUrl = (): string => process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
   const getAuthToken = (): string | null => {
     if (typeof window === "undefined") return null;
@@ -35,14 +34,13 @@ export default function AdminDashboardHome() {
       try {
         setLoading(true);
         setError("");
-        const baseUrl = getApiUrl();
         const headers = { Authorization: `Bearer ${token}` };
 
         const [galleryRes, contactRes, donationRes, statsRes] = await Promise.all([
-          fetch(`${baseUrl}/api/gallery`, { cache: "no-store" }),
-          fetch(`${baseUrl}/api/contact`, { headers, cache: "no-store" }),
-          fetch(`${baseUrl}/api/donation`, { headers, cache: "no-store" }),
-          fetch(`${baseUrl}/api/donation/stats`, { headers, cache: "no-store" }),
+          fetch(apiUrl("/api/gallery"), { cache: "no-store" }),
+          fetch(apiUrl("/api/contact"), { headers, cache: "no-store" }),
+          fetch(apiUrl("/api/donation"), { headers, cache: "no-store" }),
+          fetch(apiUrl("/api/donation/stats"), { headers, cache: "no-store" }),
         ]);
 
         if (contactRes.status === 401 || donationRes.status === 401) {

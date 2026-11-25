@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { ContactMessage } from "@/types/contact";
+import { apiUrl } from "@/lib/api";
 
 export default function AdminContactPage() {
   const router = useRouter();
@@ -10,8 +11,6 @@ export default function AdminContactPage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
   const [expandedId, setExpandedId] = useState<string | null>(null);
-
-  const getApiUrl = (): string => process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
   const getAuthToken = (): string | null => {
     if (typeof window === "undefined") return null;
@@ -28,8 +27,7 @@ export default function AdminContactPage() {
     try {
       setLoading(true);
       setError("");
-      const baseUrl = getApiUrl();
-      const res = await fetch(`${baseUrl}/api/contact`, {
+      const res = await fetch(apiUrl("/api/contact"), {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -63,8 +61,7 @@ export default function AdminContactPage() {
     if (!token) return;
 
     try {
-      const baseUrl = getApiUrl();
-      const res = await fetch(`${baseUrl}/api/contact/${id}/read`, {
+      const res = await fetch(apiUrl(`/api/contact/${id}/read`), {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -90,8 +87,7 @@ export default function AdminContactPage() {
     if (!token) return;
 
     try {
-      const baseUrl = getApiUrl();
-      const res = await fetch(`${baseUrl}/api/contact/${id}`, {
+      const res = await fetch(apiUrl(`/api/contact/${id}`), {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,

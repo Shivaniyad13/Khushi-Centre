@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+import { apiUrl } from "@/lib/api";
 
 export default function PartnerForm() {
   const [form, setForm] = useState({
@@ -43,7 +42,7 @@ export default function PartnerForm() {
       data.append("description", form.description.trim());
       data.append("logo", logo);
 
-      const res = await fetch(`${API}/api/partners`, {
+      const res = await fetch(apiUrl("/api/partners"), {
         method: "POST",
         body: data,
       });

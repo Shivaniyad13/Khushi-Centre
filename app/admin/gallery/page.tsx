@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import type { GalleryImage } from "@/types/gallery";
+import { apiUrl } from "@/lib/api";
 
 export default function AdminGalleryPage() {
   const router = useRouter();
@@ -13,8 +14,6 @@ export default function AdminGalleryPage() {
   const [error, setError] = useState<string>("");
   const [success, setSuccess] = useState<string>("");
 
- const getApiUrl = (): string => process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
-
   const getAuthToken = (): string | null => {
     if (typeof window === "undefined") return null;
     return localStorage.getItem("admin_token");
@@ -23,8 +22,7 @@ export default function AdminGalleryPage() {
   const loadImages = async (): Promise<void> => {
     try {
       setError("");
-      const baseUrl = getApiUrl();
-      const res = await fetch(`${baseUrl}/api/gallery`, { cache: "no-store" });
+      const res = await fetch(apiUrl("/api/gallery"), { cache: "no-store" });
       if (!res.ok) throw new Error("Failed to load gallery images");
       const data: { images: GalleryImage[] } = await res.json();
       setImages(data.images ?? []);
@@ -68,8 +66,7 @@ export default function AdminGalleryPage() {
     setUploading(true);
 
     try {
-      const baseUrl = getApiUrl();
-      const res = await fetch(`${baseUrl}/api/gallery/upload`, {
+      const res = await fetch(apiUrl("/api/gallery/upload"), {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -106,8 +103,7 @@ export default function AdminGalleryPage() {
     }
 
     try {
-      const baseUrl = getApiUrl();
-      const res = await fetch(`${baseUrl}/api/gallery/${id}`, {
+      const res = await fetch(apiUrl(`/api/gallery/${id}`), {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -133,8 +129,7 @@ export default function AdminGalleryPage() {
     if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) {
       return rawUrl;
     }
-    const baseUrl = getApiUrl();
-    return `${baseUrl}${rawUrl.startsWith("/") ? "" : "/"}${rawUrl}`;
+    return apiUrl(rawUrl);
   };
 
   return (

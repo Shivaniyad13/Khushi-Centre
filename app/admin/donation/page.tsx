@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Donation, DonationStats } from "@/types/donation";
+import { apiUrl } from "@/lib/api";
 
 export default function AdminDonationPage() {
   const router = useRouter();
@@ -12,8 +13,6 @@ export default function AdminDonationPage() {
   const [error, setError] = useState<string>("");
   const [filterStatus, setFilterStatus] = useState<"all" | "pending" | "success" | "failed">("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
-
-  const getApiUrl = (): string => process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
   const getAuthToken = (): string | null => {
     if (typeof window === "undefined") return null;
@@ -30,15 +29,13 @@ export default function AdminDonationPage() {
     try {
       setLoading(true);
       setError("");
-      const baseUrl = getApiUrl();
-
       // Fetch list and stats in parallel
       const [listRes, statsRes] = await Promise.all([
-        fetch(`${baseUrl}/api/donation`, {
+        fetch(apiUrl("/api/donation"), {
           headers: { Authorization: `Bearer ${token}` },
           cache: "no-store",
         }),
-        fetch(`${baseUrl}/api/donation/stats`, {
+        fetch(apiUrl("/api/donation/stats"), {
           headers: { Authorization: `Bearer ${token}` },
           cache: "no-store",
         }),
@@ -79,8 +76,7 @@ export default function AdminDonationPage() {
     if (!token) return;
 
     try {
-      const baseUrl = getApiUrl();
-      const res = await fetch(`${baseUrl}/api/donation/${id}`, {
+      const res = await fetch(apiUrl(`/api/donation/${id}`), {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json",
@@ -108,8 +104,7 @@ export default function AdminDonationPage() {
     if (!token) return;
 
     try {
-      const baseUrl = getApiUrl();
-      const res = await fetch(`${baseUrl}/api/donation/${id}`, {
+      const res = await fetch(apiUrl(`/api/donation/${id}`), {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

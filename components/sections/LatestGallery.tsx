@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { GalleryImage } from "@/types/gallery";
+import { apiUrl } from "@/lib/api";
 
 export default function LatestGallery() {
   const [images, setImages] = useState<GalleryImage[]>([]);
@@ -14,7 +15,7 @@ export default function LatestGallery() {
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch("/backend/api/gallery", {
+        const res = await fetch(apiUrl("/api/gallery"), {
           cache: "no-store",
         });
         const contentType = res.headers.get("content-type") || "";
@@ -54,7 +55,7 @@ export default function LatestGallery() {
     if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) {
       return rawUrl;
     }
-    return "/backend" + (rawUrl.startsWith("/") ? "" : "/") + rawUrl;
+    return apiUrl(rawUrl);
   };
 
   return (
