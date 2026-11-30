@@ -29,6 +29,54 @@ type Article = {
   comments: Comment[];
 };
 
+const FALLBACK_INTERACTIONS_KEY = "article_fallback_interactions";
+
+type FallbackInteraction = {
+  liked: boolean;
+  comments: Comment[];
+};
+
+function readFallbackInteractions(): Record<string, FallbackInteraction> {
+  try {
+    const stored: unknown = JSON.parse(
+      localStorage.getItem(FALLBACK_INTERACTIONS_KEY) || "{}"
+    );
+    if (!stored || typeof stored !== "object" || Array.isArray(stored)) return {};
+
+    return Object.fromEntries(
+      Object.entries(stored).map(([id, value]) => {
+        if (!value || typeof value !== "object" || Array.isArray(value)) {
+          return [id, { liked: false, comments: [] }];
+        }
+        const interaction = value as { liked?: unknown; comments?: unknown };
+        return [
+          id,
+          {
+            liked: interaction.liked === true,
+            comments: Array.isArray(interaction.comments)
+              ? interaction.comments.filter(
+                  (comment): comment is Comment =>
+                    !!comment &&
+                    typeof comment === "object" &&
+                    "id" in comment &&
+                    "name" in comment &&
+                    "text" in comment &&
+                    "date" in comment &&
+                    typeof comment.id === "string" &&
+                    typeof comment.name === "string" &&
+                    typeof comment.text === "string" &&
+                    typeof comment.date === "string"
+                )
+              : [],
+          },
+        ];
+      })
+    );
+  } catch {
+    return {};
+  }
+}
+
 /* ============================================================
    ARTICLES DATA
 ============================================================ */
@@ -115,6 +163,9 @@ export default function ArticlesPage() {
   const [submitOpen, setSubmitOpen] = useState(false);
   const [submitLoading, setSubmitLoading] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
+  const [submitSucceeded, setSubmitSucceeded] = useState(false);
+  const [articleLoadError, setArticleLoadError] = useState("");
+  const [likeError, setLikeError] = useState("");
 
   const getVoterKey = (): string => {
     if (typeof window === "undefined") return "";
@@ -129,7 +180,10 @@ export default function ArticlesPage() {
   useEffect(() => {
     const voterKey = getVoterKey();
     void fetch(apiUrl(`/api/articles?voterKey=${encodeURIComponent(voterKey)}`), { cache: "no-store" })
-      .then((res) => res.ok ? res.json() : [])
+      .then((res) => {
+        if (!res.ok) throw new Error(`Failed to load articles (${res.status})`);
+        return res.json();
+      })
       .then((data: Array<{
         id: string;
         title: string;
@@ -169,17 +223,70 @@ export default function ArticlesPage() {
             }),
           })),
         }));
-        setArticles([...published, ...initialArticles]);
-        setLikedIds(data.filter((item) => item.liked).map((item) => item.id));
+        const fallbackInteractions = readFallbackInteractions();
+        const fallbackArticles = initialArticles.map((article) => {
+          const interaction = fallbackInteractions[article.id];
+          return {
+            ...article,
+            likes: interaction?.liked ? article.likes + 1 : article.likes,
+            comments: interaction?.comments || article.comments,
+          };
+        });
+        setArticles([...published, ...fallbackArticles]);
+        setLikedIds([
+          ...data.filter((item) => item.liked).map((item) => item.id),
+          ...initialArticles
+            .filter((article) => fallbackInteractions[article.id]?.liked)
+            .map((article) => article.id),
+        ]);
       })
-      .catch(() => setArticles(initialArticles));
+      .catch((err: unknown) => {
+        const fallbackInteractions = readFallbackInteractions();
+        setArticles(initialArticles.map((article) => {
+          const interaction = fallbackInteractions[article.id];
+          return {
+            ...article,
+            likes: interaction?.liked ? article.likes + 1 : article.likes,
+            comments: interaction?.comments || article.comments,
+          };
+        }));
+        setLikedIds(
+          initialArticles
+            .filter((article) => fallbackInteractions[article.id]?.liked)
+            .map((article) => article.id)
+        );
+        setArticleLoadError(
+          err instanceof Error ? err.message : "Failed to load articles"
+        );
+      });
   }, []);
 
   /* ---------------- Like handler ---------------- */
 
   const handleLike = async (id: string) => {
-    if (initialArticles.some((article) => article.id === id)) return;
+    setLikeError("");
     try {
+      if (initialArticles.some((article) => article.id === id)) {
+        const interactions = readFallbackInteractions();
+        const current = interactions[id] || { liked: false, comments: [] };
+        const liked = !current.liked;
+        localStorage.setItem(
+          FALLBACK_INTERACTIONS_KEY,
+          JSON.stringify({ ...interactions, [id]: { ...current, liked } })
+        );
+        setArticles((prev) =>
+          prev.map((article) =>
+            article.id === id
+              ? { ...article, likes: Math.max(0, article.likes + (liked ? 1 : -1)) }
+              : article
+          )
+        );
+        setLikedIds((prev) =>
+          liked ? [...new Set([...prev, id])] : prev.filter((item) => item !== id)
+        );
+        return;
+      }
+
       const res = await fetch(apiUrl(`/api/articles/${id}/like`), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -198,6 +305,9 @@ export default function ArticlesPage() {
       );
     } catch (err) {
       console.error("Article like failed", err);
+      setLikeError(
+        err instanceof Error ? err.message : "Failed to update article like"
+      );
     }
   };
 
@@ -207,9 +317,37 @@ export default function ArticlesPage() {
     articleId: string,
     name: string,
     text: string
-  ) => {
+  ): Promise<void> => {
     if (!text.trim()) return;
-    if (initialArticles.some((article) => article.id === articleId)) return;
+    if (initialArticles.some((article) => article.id === articleId)) {
+      const interactions = readFallbackInteractions();
+      const current = interactions[articleId] || { liked: false, comments: [] };
+      const comment: Comment = {
+        id: crypto.randomUUID(),
+        name: name.trim() || "Anonymous",
+        text: text.trim(),
+        date: new Date().toLocaleDateString("en-IN", {
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        }),
+      };
+      localStorage.setItem(
+        FALLBACK_INTERACTIONS_KEY,
+        JSON.stringify({
+          ...interactions,
+          [articleId]: { ...current, comments: [...current.comments, comment] },
+        })
+      );
+      setArticles((prev) =>
+        prev.map((article) =>
+          article.id === articleId
+            ? { ...article, comments: [...article.comments, comment] }
+            : article
+        )
+      );
+      return;
+    }
 
     try {
       const res = await fetch(apiUrl(`/api/articles/${articleId}/comments`), {
@@ -244,6 +382,7 @@ export default function ArticlesPage() {
       );
     } catch (err) {
       console.error("Article comment failed", err);
+      throw err;
     }
   };
 
@@ -251,6 +390,7 @@ export default function ArticlesPage() {
     event.preventDefault();
     setSubmitLoading(true);
     setSubmitMessage("");
+    setSubmitSucceeded(false);
 
     try {
       const form = event.currentTarget;
@@ -262,6 +402,7 @@ export default function ArticlesPage() {
       if (!res.ok) throw new Error(data.error || "Failed to submit article");
 
       setSubmitMessage("Article submitted successfully. Admin approval is required before publication.");
+      setSubmitSucceeded(true);
       form.reset();
     } catch (err) {
       setSubmitMessage(err instanceof Error ? err.message : "Failed to submit article");
@@ -308,6 +449,12 @@ export default function ArticlesPage() {
             Submit Your Article
           </button>
         </div>
+
+        {articleLoadError && (
+          <p role="status" className="mt-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            {articleLoadError}. Showing sample articles; their likes and comments are saved on this device.
+          </p>
+        )}
 
         {submitOpen && (
           <div
@@ -386,7 +533,11 @@ export default function ArticlesPage() {
                 </label>
 
                 {submitMessage && (
-                  <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 sm:col-span-2">
+                  <div className={`rounded-lg border px-4 py-3 text-sm sm:col-span-2 ${
+                    submitSucceeded
+                      ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                      : "border-rose-200 bg-rose-50 text-rose-800"
+                  }`}>
                     {submitMessage}
                   </div>
                 )}
@@ -514,6 +665,12 @@ export default function ArticlesPage() {
                     </button>
                   </div>
 
+                  {likeError && (
+                    <p role="alert" className="mt-3 text-sm text-rose-700">
+                      {likeError}
+                    </p>
+                  )}
+
                   {/* ===== Comments Section ===== */}
 
                   {isCommentsOpen && (
@@ -549,30 +706,31 @@ function CommentSection({
     articleId: string,
     name: string,
     text: string
-  ) => void;
+  ) => Promise<void>;
 }) {
   const [name, setName] = useState("");
   const [text, setText] = useState("");
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!text.trim()) {
+    if (!text.trim()) return;
+    setSubmitting(true);
+    setFeedback(null);
+    try {
+      await onSubmit(articleId, name, text);
+      setName("");
+      setText("");
+      setFeedback("Thanks for your comment!");
+    } catch (err) {
       setFeedback(
-        "Please write a comment before submitting."
+        err instanceof Error ? err.message : "Failed to add comment. Please try again."
       );
-      return;
+    } finally {
+      setSubmitting(false);
     }
-
-    onSubmit(articleId, name, text);
-
-    setName("");
-    setText("");
-
-    setFeedback("Thanks for your comment!");
-
-    setTimeout(() => setFeedback(null), 3000);
   };
 
   return (
@@ -635,6 +793,7 @@ function CommentSection({
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
+          required
           rows={3}
           placeholder="Write your comment…"
           className="w-full rounded-lg border border-gray-200 px-4 py-2 text-sm focus:border-brand focus:outline-none focus:ring-1 focus:ring-brand"
@@ -644,13 +803,14 @@ function CommentSection({
 
           <button
             type="submit"
-            className="rounded-full bg-brand px-5 py-2 text-sm font-medium text-white transition hover:opacity-90"
+            disabled={submitting}
+            className="rounded-full bg-brand px-5 py-2 text-sm font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Post Comment
+            {submitting ? "Posting..." : "Post Comment"}
           </button>
 
           {feedback && (
-            <span className="text-sm text-gray-600">
+            <span role={feedback.startsWith("Thanks") ? "status" : "alert"} className="text-sm text-gray-600">
               {feedback}
             </span>
           )}

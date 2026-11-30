@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { apiUrl } from "@/lib/api";
 
 type Article = {
@@ -24,28 +24,38 @@ export default function AdminArticlesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const load = async () => {
-    setLoading(true);
-    setError("");
+  const load = useCallback(async () => {
     try {
       const token = localStorage.getItem("admin_token");
       const res = await fetch(apiUrl(`/api/articles/admin?status=${filter}`), {
         headers: { Authorization: `Bearer ${token}` },
         cache: "no-store",
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to load articles");
+      const contentType = res.headers.get("content-type") || "";
+      const data = contentType.includes("application/json")
+        ? await res.json()
+        : null;
+      if (!res.ok) {
+        throw new Error(
+          data && typeof data.error === "string"
+            ? data.error
+            : `Failed to load articles (HTTP ${res.status})`
+        );
+      }
+      if (!Array.isArray(data)) {
+        throw new Error("The article service returned an invalid response.");
+      }
       setArticles(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to load articles");
     } finally {
       setLoading(false);
     }
-  };
+  }, [filter]);
 
   useEffect(() => {
-    void load();
-  }, [filter]);
+    void Promise.resolve().then(load);
+  }, [load]);
 
   const updateStatus = async (id: string, status: Article["status"]) => {
     const token = localStorage.getItem("admin_token");
@@ -89,7 +99,12 @@ export default function AdminArticlesPage() {
           {(["pending", "approved", "rejected", "all"] as const).map((item) => (
             <button
               key={item}
-              onClick={() => setFilter(item)}
+              onClick={() => {
+                if (filter === item) return;
+                setLoading(true);
+                setError("");
+                setFilter(item);
+              }}
               className={`rounded-lg px-4 py-2 text-sm font-medium capitalize ${
                 filter === item ? "bg-emerald-600 text-white" : "border border-gray-200 bg-white text-gray-700"
               }`}
