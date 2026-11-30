@@ -1,5 +1,9 @@
 /** @type {import('next').NextConfig} */
-const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:5000";
+const configuredBackendUrl = process.env.BACKEND_URL?.trim().replace(/\/+$/, "");
+if (process.env.NODE_ENV === "production" && !configuredBackendUrl) {
+  throw new Error("BACKEND_URL must be set before building for production.");
+}
+const BACKEND_URL = configuredBackendUrl || "http://localhost:5000";
 
 const nextConfig = {
   allowedDevOrigins: ["192.168.1.5", "192.168.1.9", "10.122.254.187"],

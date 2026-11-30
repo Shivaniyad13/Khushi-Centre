@@ -23,13 +23,35 @@ export default function AdminLoginPage() {
         body: JSON.stringify({ email: email.trim(), password }),
       });
 
-      const data = await res.json();
-
-      if (!res.ok) {
-        throw new Error(data.error || "Login failed");
+      const contentType = res.headers.get("content-type") || "";
+      let data: unknown = null;
+      if (contentType.includes("application/json")) {
+        try {
+          data = await res.json();
+        } catch {
+          data = null;
+        }
       }
 
-      if (data.token) {
+      if (!res.ok) {
+        const serverError =
+          data !== null &&
+          typeof data === "object" &&
+          "error" in data &&
+          typeof data.error === "string" &&
+          data.error.length > 0
+            ? data.error
+            : `Login failed (HTTP ${res.status})`;
+        throw new Error(serverError);
+      }
+
+      if (
+        data !== null &&
+        typeof data === "object" &&
+        "token" in data &&
+        typeof data.token === "string" &&
+        data.token.length > 0
+      ) {
         localStorage.setItem("admin_token", data.token);
         router.push("/admin");
       } else {
