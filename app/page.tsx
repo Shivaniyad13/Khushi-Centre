@@ -45,8 +45,10 @@ export default function HomePage() {
 
   return (
     <>
-      {/* TOP BANNER — sits directly below the navbar */}
-      {cancerCampaign && <CampaignBanner campaign={cancerCampaign} />}
+      {/* TOP BANNER — video with event moments */}
+      {cancerCampaign && (
+        <CampaignBanner campaign={cancerCampaign} variant="video-banner" />
+      )}
       <HeroSlider />
 
       {/* TAGLINE STRIP — Premium */}

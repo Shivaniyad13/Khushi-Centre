@@ -7,10 +7,17 @@ import { useEffect, useState } from "react";
 import type { Campaign } from "@/data/campaigns";
 import { cancerMuktBharatGalleryImages } from "@/data/cancer-mukt-bharat";
 
-export default function CampaignBanner({ campaign }: { campaign: Campaign }) {
+export default function CampaignBanner({
+  campaign,
+  variant = "default",
+}: {
+  campaign: Campaign;
+  variant?: "default" | "video-banner";
+}) {
   const [isVisible, setIsVisible] = useState(true);
   const [activeImage, setActiveImage] = useState(0);
   const eventImages = cancerMuktBharatGalleryImages.slice(0, 6);
+  const isVideoBanner = variant === "video-banner";
 
   useEffect(() => {
     if (eventImages.length < 2) return;
@@ -27,22 +34,46 @@ export default function CampaignBanner({ campaign }: { campaign: Campaign }) {
   return (
     <section className="relative w-full overflow-hidden bg-gradient-to-br from-rose-50 via-white to-emerald-50">
       <div className="mx-auto grid max-w-7xl gap-4 px-3 py-4 sm:px-6 sm:py-6 lg:grid-cols-[1.65fr_0.85fr] lg:gap-6 lg:px-8">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-white shadow-xl shadow-rose-950/10 sm:aspect-[16/8] lg:aspect-[8/3]">
-          <Image
-            src={
-              campaign.slug === "cancer-mukt-bharat-abhiyan"
-                ? "/images/cancer-mukt-bharat-banner.png"
-                : campaign.image
-            }
-            alt={`${campaign.title} event banner`}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 66vw"
-            className="object-contain"
-          />
+        <div
+          className={`relative aspect-[4/3] overflow-hidden rounded-2xl shadow-xl shadow-rose-950/10 sm:aspect-[16/8] lg:aspect-[8/3] ${
+            isVideoBanner ? "bg-black" : "bg-white"
+          }`}
+        >
+          {isVideoBanner ? (
+            <video
+              aria-label="Introduction to Khushi Centre for Rehabilitation and Research"
+              autoPlay
+              muted
+              playsInline
+              controls
+              preload="metadata"
+              className="absolute inset-0 h-full w-full object-contain"
+            >
+              <source
+                src="https://res.cloudinary.com/cmqbtzgw/video/upload/v1796017680/WhatsApp_Video_2026-11-12_at_9.52.00_AM_1.mp4"
+                type="video/mp4"
+              />
+              Your browser does not support HTML video.
+            </video>
+          ) : (
+            <Image
+              src={
+                campaign.slug === "cancer-mukt-bharat-abhiyan"
+                  ? "/images/cancer-mukt-bharat-banner.png"
+                  : campaign.image
+              }
+              alt={`${campaign.title} event banner`}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 66vw"
+              className="object-contain"
+            />
+          )}
         </div>
 
-        <div className="group relative min-h-64 overflow-hidden rounded-2xl bg-emerald-950 shadow-xl shadow-emerald-950/15 sm:min-h-80 lg:min-h-0">
+        <div
+          className="group relative min-h-64 overflow-hidden rounded-2xl bg-emerald-950 shadow-xl shadow-emerald-950/15 sm:min-h-80 lg:min-h-0 lg:h-full"
+        >
           {eventImages.map((image, index) => (
             <div
               key={image.src}

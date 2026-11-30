@@ -34,7 +34,7 @@ export default function HeroSliderClient({ slides }: { slides: Slide[] }) {
             priority={i === 0}
             unoptimized
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-contain object-center"
           />
         </div>
       ))}

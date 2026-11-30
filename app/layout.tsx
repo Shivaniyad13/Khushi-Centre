@@ -3,7 +3,6 @@ import { Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import Popup from "@/components/sections/Popup";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -31,7 +30,6 @@ export default function RootLayout({
         <Header />
         <main className="pt-[70px] lg:pt-[84px]">{children}</main>
         <Footer />
-        <Popup />
       </body>
     </html>
   );

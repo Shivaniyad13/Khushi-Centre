@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
 const dismissedKey = "khushi-centre-popup-dismissed";
-const popupImage = "/popup.png";
+const popupImage = "/images/Khushi Centre Chhath Puja Greetings.png";
 
 export default function Popup() {
   const [open, setOpen] = useState(false);
