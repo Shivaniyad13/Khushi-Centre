@@ -85,7 +85,7 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold">Office Address</p>
                   <p className="text-sm text-gray-600">
-                    T2 &amp; S2/886, Sector 5, Kalinga Road, Vaishali, Ghaziabad, Uttar Pradesh – 201010
+                  S2/886, Sector 5, Kalinga Road, Vaishali, Ghaziabad, Uttar Pradesh – 201010
                   </p>
                 </div>
               </li>
