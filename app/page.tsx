@@ -128,6 +128,59 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* KHUSHI'S JOURNEY */}
+      <section className="bg-brand-light/60 py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionTitle
+            align="center"
+            eyebrow="Khushi Ki Kahaani"
+            title="A Journey That Began with Listening"
+            subtitle="Before a project, a shelter or a campaign, there was a simple commitment: to stand with people where their lives are lived and help them move forward with dignity."
+          />
+
+          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                year: "2006",
+                title: "An idea became a trust",
+                text: "Khushi began with a belief that health, knowledge and opportunity should reach those too often left outside the circle of development.",
+              },
+              {
+                year: "2008",
+                title: "The work moved to the ground",
+                text: "Official registration was followed by community health camps, child programmes, youth engagement and rapid disaster relief.",
+              },
+              {
+                year: "2010–2013",
+                title: "Local action, wider reach",
+                text: "Across Bihar, Delhi, Uttarakhand, Jammu & Kashmir, Ladakh and Sikkim, communities became partners in relief, education and environmental action.",
+              },
+              {
+                year: "2026",
+                title: "A growing movement",
+                text: "The journey continues through Cancer Mukt Bharat, Mission Bharat, Panchgavya innovation and community-led campaigns for a resilient future.",
+              },
+            ].map((step, index) => (
+              <article
+                key={step.year}
+                className="relative overflow-hidden rounded-2xl border border-white/70 bg-white p-6 shadow-sm"
+              >
+                <span className="text-3xl font-black text-brand/20">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-brand">
+                  {step.year}
+                </p>
+                <h3 className="mt-2 text-lg font-bold text-gray-900">{step.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-gray-600">
+                  {step.text}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* APPROACH */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -163,12 +216,12 @@ export default function HomePage() {
           />
           <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {[
-              { t: "Healthcare", d: "We believe Healthcare is a fundamental right that nurtures not just the body, but the mind, soul and community as well.", img: "programme-health.jpg" },
-              { t: "Education", d: "Timely intervention is a powerful tool not just in health, but in preventing the environmental health hazards that threatens the communities.", img: "programme-education.jpg" },
-              { t: "Agriculture", d: "Farming is the main source of earning in villages. We promote eco-friendly and sustainable agricultural practices through natural farming.", img: "programme-agriculture.jpg" },
-              { t: "Livestock", d: "We recognize the immense ecological, economic, and cultural value of desi Gay in rural life. Our focus goes beyond animal care.", img: "/gallery/gallery-17.jpg" },
-              { t: "Disaster", d: "Our dedicated team works tirelessly on the ground to provide emergency aid, including food, clean water, medical supplies, clothing, and temporary shelter.", img: "programme-disaster.jpg" },
-              { t: "Sustainability", d: "True impact is not just about immediate relief—it's about creating solutions that last.", img: "/gallery/gallery-91.jpeg", },
+              { t: "Healthcare", d: "Preventive care, cancer awareness, child health and mental well-being bring support to families before illness becomes a crisis.", img: "programme-health.jpg", slug: "healthcare" },
+              { t: "Education", d: "Education travels through every campaign—from classrooms and skill sessions to non-formal learning for children and youth.", img: "programme-education.jpg", slug: "education" },
+              { t: "Agriculture", d: "Natural farming, seed care, soil protection and water conservation strengthen rural livelihoods for future generations.", img: "programme-agriculture.jpg", slug: "agriculture" },
+              { t: "Livestock", d: "Desi gau, Panchgavya knowledge and animal welfare support the ecological and economic life of villages.", img: "/gallery/gallery-17.jpg", slug: "livestock" },
+              { t: "Disaster", d: "Participatory preparedness, emergency aid and rehabilitation help communities recover and become stronger after crises.", img: "programme-disaster.jpg", slug: "disaster" },
+              { t: "Sustainability", d: "Waste recovery, environmental health and community responsibility create solutions that protect tomorrow.", img: "/gallery/gallery-91.jpeg", slug: "sustainability" },
             ].map((prog) => (
               <div key={prog.t} className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:shadow-lg">
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -183,7 +236,7 @@ export default function HomePage() {
                 <div className="p-6">
                   <h3 className="text-xl font-semibold text-gray-900">{prog.t}</h3>
                   <p className="mt-2 text-sm text-gray-600">{prog.d}</p>
-                  <Link href="/our-programme" className="mt-4 inline-flex text-sm font-semibold text-brand hover:underline">
+                  <Link href={`/our-programme/${prog.slug}`} className="mt-4 inline-flex text-sm font-semibold text-brand hover:underline">
                     Learn more →
                   </Link>
                 </div>

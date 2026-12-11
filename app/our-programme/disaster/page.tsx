@@ -51,6 +51,39 @@ const impactProjects: {
         "Strengthened disaster preparedness, provided timely relief during floods, and supported rehabilitation of affected communities in the Kosi belt.",
       // image: "/images/campaigns/campaign-kosi-challenge.png",
       // link: "/campaign/kosi-challenge-2008",
+      image: "/images/programme-ppt/kosi-challenge.png",
+    },
+    {
+      number: "02",
+      title: "Koshi Flood Relief and Rehabilitation",
+      launchDate: "2008",
+      endDate: null,
+      description:
+        "Following the Koshi floods, Khushi worked with affected families through local leadership, relief support and a participatory rehabilitation approach.",
+      outcome:
+        "The intervention helped neglected communities participate in education, livelihoods and local social and political decisions, with vulnerable families brought into the response process.",
+      image: "/images/programme-ppt/koshi-relief.png",
+    },
+    {
+      number: "03",
+      title: "Uttarakashi Community Recovery",
+      launchDate: null,
+      endDate: null,
+      description:
+        "In Uttarakashi, community strengths and traditional knowledge were identified while women and girls were supported through village-level training and local problem-solving.",
+      outcome:
+        "The programme strengthened links with frontline government staff and district administration, encouraged participation from non-resident villagers and connected local needs with public support.",
+      image: "/images/programme-ppt/drr-community.png",
+    },
+    {
+      number: "04",
+      title: "Sikkim Earthquake Rehabilitation",
+      launchDate: "2011",
+      endDate: null,
+      description:
+        "A focused rehabilitation effort brought together local representatives, administrators, civil society and young people in North and East Sikkim.",
+      outcome:
+        "The work concentrated on children, adolescents and youth, including community programmes addressing emotional well-being and reducing suicide risk.",
     },
   ];
 

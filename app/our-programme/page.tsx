@@ -74,6 +74,69 @@ const programmes = [
   },
 ];
 
+const pptProgrammeCategories = [
+  {
+    title: "Disaster Risk Reduction",
+    slug: "disaster",
+    image: "/images/programme-ppt/drr-community.png",
+    points: [
+      "Participatory community planning",
+      "Local leadership and resource assessment",
+      "Relief, rehabilitation and preparedness",
+    ],
+  },
+  {
+    title: "Child Health & Education",
+    slug: "healthcare",
+    image: "/images/programme-ppt/swasth-bachpan.png",
+    points: [
+      "Swastha Bachpan Swastha Bhavishya",
+      "Meaningful engagement and non-formal education",
+      "Nutrition, hygiene and preventive care",
+    ],
+  },
+  {
+    title: "Homeless & Livelihood Support",
+    slug: "livestock",
+    image: "/images/programme-ppt/homeless-support.png",
+    points: [
+      "Temporary and intermediate shelter",
+      "Apni Rasoi and community support",
+      "Economic empowerment and mainstreaming",
+    ],
+  },
+  {
+    title: "Environmental Health",
+    slug: "sustainability",
+    image: "/images/programme-ppt/environment-health.png",
+    points: [
+      "Environmental health hazards screening",
+      "Children's environmental awareness",
+      "Waste reduction and sustainable development",
+    ],
+  },
+  {
+    title: "Education & Youth",
+    slug: "education",
+    image: "/images/programme-ppt/child-engagement.png",
+    points: [
+      "Peer educators and youth leadership",
+      "Community sensitisation and non-formal learning",
+      "Behaviour change through participation",
+    ],
+  },
+  {
+    title: "Rights, Policy & Research",
+    slug: "education",
+    image: "/images/programme-ppt/rights-advocacy.png",
+    points: [
+      "Awareness and advocacy for social rights",
+      "Evidence-based research and surveys",
+      "Policy consultation and community reporting",
+    ],
+  },
+];
+
 export default function ProgrammePage() {
   return (
     <>
@@ -125,7 +188,7 @@ export default function ProgrammePage() {
                   alt={p.title}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="object-contain transition-transform duration-700 group-hover:scale-[1.02]"
                 />
               </Link>
 
@@ -174,6 +237,64 @@ export default function ProgrammePage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* =========================================================
+          Programme categories summarised from KCRR presentations
+      ========================================================== */}
+      <section className="bg-gray-50/60 py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionTitle
+            align="center"
+            eyebrow="Programme Categories"
+            title="Our Work Across Communities"
+          />
+          <p className="mx-auto mt-4 max-w-3xl text-center text-base leading-relaxed text-gray-600">
+            Khushi's work is organised by community need while education,
+            participation and evidence connect every programme.
+          </p>
+
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {pptProgrammeCategories.map((category) => (
+              <article
+                key={category.title}
+                className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <Link
+                  href={`/our-programme/${category.slug}`}
+                  className="group relative block aspect-[16/10] w-full overflow-hidden bg-gradient-to-br from-brand-light/40 via-white to-brand-light/70"
+                >
+                  <Image
+                    src={category.image}
+                    alt={category.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </Link>
+                <div className="p-6">
+                  <h3 className="text-lg font-bold text-gray-900">
+                    {category.title}
+                  </h3>
+                  <ul className="mt-4 space-y-2 text-sm text-gray-600">
+                    {category.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2">
+                        <span className="mt-1 h-1.5 w-1.5 flex-none rounded-full bg-brand" />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={`/our-programme/${category.slug}`}
+                    className="mt-5 inline-flex text-sm font-semibold text-brand"
+                  >
+                    View Programme
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -189,7 +189,7 @@ export const programmeTeams: ProgrammeTeam[] = [
     members: [
       {
         name: "Saket Mani Trivedi",
-        role: "Founder",
+        // role: "Founder",
         education: " Ph.D., Scientist",
         image: "/images/team/1.png",
       },
@@ -210,26 +210,27 @@ export const programmeTeams: ProgrammeTeam[] = [
   {
     slug: "education",
     title: "Education",
-    cover: "/images/team/4.png",
+    cover: "/images/team/10.png",
     members: [
       {
-        name: "Mandvi Kumari",
-        role: "Secretary General",
-        education: "M.Ed., MA",
-        image: "/images/team/4.png",
+        name: "Mukta Sharma",
+        // role: "Treasurer",
+        education: "PG Diploma in Biotechnology, PG Diploma in Bioinformatics",
+        image: "/images/team/10.png",
       },
     ],
   },
   {
     slug: "livestock",
     title: "Livestock",
-    cover: "/images/team/15.jpeg",
+    cover: "/images/team/16.png",
     members: [
       {
 
-        name: "Abhinav Kulshrestha",
-        education: "",
-        image: "/images/team/15.jpeg",
+        name: " Dr. Vaidya Nandini Bhojraj",
+        education: "M.D. (Ayurveda)",
+        // role: "Member Secretary",
+        image: "/images/team/16.png",
       },
     ],
   },
