@@ -185,16 +185,23 @@ export default function DisasterPage() {
               </p>
             </div>
 
-            {/* Right: Image */}
+            {/* Right: Programme Video */}
             <div className="w-full">
               <div className="relative h-80 w-full overflow-hidden rounded-2xl shadow-lg sm:h-96 lg:h-[32rem]">
-                <Image
-                  src="/images/programme-disaster.jpg"
-                  alt="Disaster response programme"
-                  fill
-                  priority
-                  className="object-cover"
-                />
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/images/programme-disaster.jpg"
+                  aria-label="Khushi Centre disaster programme promo video"
+                  className="h-full w-full bg-black object-contain"
+                >
+                  <source
+                    src="https://res.cloudinary.com/cmqbtzgw/video/upload/v1797076065/Khushi_Centre_Promo_Video_Hindi_Final.mp4"
+                    type="video/mp4"
+                  />
+                  Your browser does not support HTML video.
+                </video>
               </div>
             </div>
           </div>

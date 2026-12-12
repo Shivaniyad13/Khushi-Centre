@@ -299,19 +299,6 @@ export default function EducationPage() {
             ))}
           </div>
 
-          {/* Core message strip */}
-          <div className="mt-12 rounded-2xl bg-brand/5 px-6 py-6 text-center ring-1 ring-brand/10 sm:px-10">
-            <p className="text-base font-semibold text-gray-900 sm:text-lg">
-              We don't have a separate "education programme" — education is how
-              every programme works.
-            </p>
-            <p className="mx-auto mt-2 max-w-3xl text-sm leading-relaxed text-gray-600">
-              Every workshop is a lesson in behaviour change. Every camp is a
-              classroom. From mental health to waste recycling, from child
-              nutrition to cancer screening, the common thread is: giving
-              people the knowledge to make a different choice.
-            </p>
-          </div>
         </div>
       </section>
 
