@@ -1,6 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import {
+  CheckCircle2,
+  CircleX,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 import { apiUrl } from "@/lib/api";
 
 export default function ContactPage() {
@@ -80,7 +88,9 @@ export default function ContactPage() {
             </p>
             <ul className="mt-8 space-y-5 text-gray-700">
               <li className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand">📍</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand">
+                  <MapPin aria-hidden="true" className="h-5 w-5" />
+                </span>
 
                 <div>
                   <p className="font-semibold">Office Address</p>
@@ -91,7 +101,9 @@ export default function ContactPage() {
               </li>
 
               <li className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand">📞</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand">
+                  <Phone aria-hidden="true" className="h-5 w-5" />
+                </span>
                 <div>
                   <p className="font-semibold">Phone</p>
                   <p className="text-sm text-gray-600">+91-9217396124</p>
@@ -99,7 +111,9 @@ export default function ContactPage() {
               </li>
 
               <li className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand">✉️</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand">
+                  <Mail aria-hidden="true" className="h-5 w-5" />
+                </span>
                 <div>
                   <p className="font-semibold">Email</p>
                   <p className="text-sm text-gray-600">admin@khushicentre.in</p>
@@ -107,7 +121,9 @@ export default function ContactPage() {
               </li>
 
               <li className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand">💬</span>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light text-brand">
+                  <MessageCircle aria-hidden="true" className="h-5 w-5" />
+                </span>
                 <div>
                   <p className="font-semibold">WhatsApp</p>
                   <p className="text-sm text-gray-600">+91-9217396124</p>
@@ -121,13 +137,15 @@ export default function ContactPage() {
 
             {status === "success" && (
               <div className="mt-4 rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
-                ✅ Message sent! We&apos;ll get back to you soon.
+                <CheckCircle2 aria-hidden="true" className="mr-2 inline h-4 w-4" />
+                Message sent! We&apos;ll get back to you soon.
               </div>
             )}
 
             {status === "error" && (
               <div className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
-                ❌ {errorMsg}
+                <CircleX aria-hidden="true" className="mr-2 inline h-4 w-4" />
+                {errorMsg}
               </div>
             )}
 

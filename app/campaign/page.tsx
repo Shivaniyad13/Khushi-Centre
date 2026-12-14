@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Heart } from "lucide-react";
 import SectionTitle from "@/components/sections/SectionTitle";
 import { campaigns } from "@/data/campaigns";
 
@@ -318,7 +319,8 @@ export default function CampaignPage() {
 
         <div className="relative mx-auto max-w-4xl px-4 py-20 text-center text-white sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold sm:text-3xl lg:text-4xl">
-            Your small contribution can become someone&apos;s biggest hope ❤️
+            Your small contribution can become someone&apos;s biggest hope
+            <Heart aria-hidden="true" className="ml-2 inline h-4 w-4" />
           </h2>
 
           <p className="mt-4 text-white/85">

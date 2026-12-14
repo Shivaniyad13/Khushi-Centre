@@ -12,7 +12,7 @@ export const metadata = {
 
 const agricultureHead = programmeTeams.find((t) => t.slug === "agriculture");
 
-// ✅ Head member = members[0] (name, role, education, image sab yahin se)
+// Head member data comes from members[0].
 const headMember = agricultureHead?.members?.[0];
 
 // Fallback: agar members[0] me name na ho toh leadership/teamMembers se match karo
@@ -46,7 +46,7 @@ export default function AgriculturePage() {
             title="Sustainable Farming for Rural Prosperity"
           />
 
-          {/* ✅ Programme Head — compact horizontal card */}
+          {/* Programme Head — compact horizontal card */}
           {headImage && (
             <div className="mx-auto mt-10 max-w-3xl">
               <div className="flex flex-col items-center gap-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:flex-row sm:gap-6 sm:p-6">

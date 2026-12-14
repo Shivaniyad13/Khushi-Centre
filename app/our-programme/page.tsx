@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Check, Heart } from "lucide-react";
 import SectionTitle from "@/components/sections/SectionTitle";
 
 const programmes = [
@@ -207,7 +208,7 @@ export default function ProgrammePage() {
                 <ul className="mt-6 grid grid-cols-1 gap-3 text-sm text-gray-700 sm:grid-cols-2">
                   {p.points.map((pt) => (
                     <li key={pt} className="flex items-start gap-2">
-                      <span className="text-brand">✔</span>
+                      <Check aria-hidden="true" className="h-4 w-4 text-brand" />
                       <span className="hyphens-auto leading-relaxed">
                         {pt}
                       </span>
@@ -303,7 +304,8 @@ export default function ProgrammePage() {
         <div className="pointer-events-none absolute -top-20 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-brand/30 blur-3xl" />
         <div className="relative mx-auto max-w-4xl px-4 py-16 text-center text-white sm:px-6 lg:px-8">
           <h2 className="text-xl font-bold sm:text-2xl lg:text-3xl">
-            Your small contribution can become someone&apos;s biggest hope ❤️
+            Your small contribution can become someone&apos;s biggest hope
+            <Heart aria-hidden="true" className="ml-2 inline h-4 w-4" />
           </h2>
           <p className="mt-3 text-sm text-white/85 sm:text-base">
             Support a programme and be part of the change.

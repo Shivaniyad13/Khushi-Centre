@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Heart } from "lucide-react";
 import { campaigns } from "@/data/campaigns";
 
 export default function DonateForm() {
@@ -9,7 +10,8 @@ export default function DonateForm() {
     return (
       <div className="rounded-xl border border-green-200 bg-green-50 p-8 text-center">
         <p className="text-lg font-semibold text-green-800">
-          Thank you for your contribution! ❤️
+          Thank you for your contribution!
+          <Heart aria-hidden="true" className="ml-2 inline h-4 w-4" />
         </p>
         <p className="mt-2 text-sm text-green-700">
           We will reach out to you soon.

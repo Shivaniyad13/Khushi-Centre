@@ -7,6 +7,24 @@ export default function HeroSlider() {
   const dir = path.join(process.cwd(), "public", "slider");
 
   let slides: { src: string; alt: string }[] = [];
+  const attachedSlides = [
+    {
+      src: "/gallery/khushi-centre-community-event-2012.png",
+      alt: "Khushi Centre community event with leaders and programme participants",
+    },
+    {
+      src: "/gallery/khushi-centre-flood-relief-field-2012.png",
+      alt: "Khushi Centre flood relief field activity with community members",
+    },
+    {
+      src: "/gallery/khushi-centre-earthquake-relief-community.png",
+      alt: "Khushi Centre earthquake relief community programme",
+    },
+    {
+      src: "/gallery/khushi-centre-laughter-is-precious.png",
+      alt: "Khushi Centre message: laughter is precious in our field of work",
+    },
+  ];
 
   try {
     slides = fs
@@ -25,9 +43,13 @@ export default function HeroSlider() {
         src: `/slider/${f}`,
         alt: f.replace(/\.[^.]+$/, ""),
       }));
+    slides.push(...attachedSlides);
     slides.push(...cancerMuktBharatSliderImages);
   } catch {
-    slides = [...cancerMuktBharatSliderImages];
+    slides = [
+      ...attachedSlides,
+      ...cancerMuktBharatSliderImages,
+    ];
   }
 
   if (slides.length === 0) {

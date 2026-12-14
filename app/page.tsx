@@ -209,7 +209,7 @@ export default function HomePage() {
             subtitle="Real stories from the communities we serve — in their own words."
           />
 
-          {/* ✅ flex-wrap + justify-center = last row always centered */}
+          {/* Center the final row of cards */}
           <div className="mt-14 flex flex-wrap justify-center gap-6">
             {[
               { id: "wC5FzkCgBL8", name: "Renu Kulshrestha", role: "Executive Director" },

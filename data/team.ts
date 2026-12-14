@@ -162,7 +162,6 @@ export const programmeTeams: ProgrammeTeam[] = [
     members: [
       {
         name: "Dr. Anurag Srivastava",
-        role: "Professor & Head, Dept. of Surgical Disciplines, AIIMS, Delhi",
         education: "PhD (Cardiff), MPH (UNC-Chapel Hill), FRCS (Edin.), MS",
         image: "/images/team/11.jpg",
       },
@@ -175,7 +174,6 @@ export const programmeTeams: ProgrammeTeam[] = [
     members: [
       {
         name: "Vinod Kumar",
-        // role: "Programme Head – Disaster Response",
         education: "M.Tech. (Mechanical Engineering), MBA (HR), M.Sc. (Defence and Strategy Studies), Fellowship of the Institution of Engineers.",
         image: "/images/team/14.jpeg",
       },
@@ -189,7 +187,6 @@ export const programmeTeams: ProgrammeTeam[] = [
     members: [
       {
         name: "Saket Mani Trivedi",
-        // role: "Founder",
         education: " Ph.D., Scientist",
         image: "/images/team/1.png",
       },
@@ -214,7 +211,6 @@ export const programmeTeams: ProgrammeTeam[] = [
     members: [
       {
         name: "Mukta Sharma",
-        // role: "Treasurer",
         education: "PG Diploma in Biotechnology, PG Diploma in Bioinformatics",
         image: "/images/team/10.png",
       },
@@ -226,10 +222,8 @@ export const programmeTeams: ProgrammeTeam[] = [
     cover: "/images/team/16.png",
     members: [
       {
-
         name: " Dr. Vaidya Nandini Bhojraj",
         education: "M.D. (Ayurveda)",
-        // role: "Member Secretary",
         image: "/images/team/16.png",
       },
     ],

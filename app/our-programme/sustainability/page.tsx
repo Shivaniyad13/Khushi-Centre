@@ -19,7 +19,7 @@ const sustainabilityHead = programmeTeams.find(
   (t) => t.slug === "sustainability"
 );
 
-// ✅ Head member = members[0] (name, role, education, image sab yahin se)
+// Head member data comes from members[0].
 const headMember = sustainabilityHead?.members?.[0];
 
 // Fallback: agar members[0] me name na ho toh leadership/teamMembers se match karo
@@ -29,7 +29,6 @@ const fallbackLeader = sustainabilityHead?.cover
   : null;
 
 const headName = headMember?.name || fallbackLeader?.name || null;
-const headRole = headMember?.role || fallbackLeader?.role || null;
 const headEducation =
   headMember?.education || fallbackLeader?.education || null;
 const headImage = headMember?.image || sustainabilityHead?.cover || null;
@@ -140,7 +139,7 @@ export default function SustainabilityPage() {
             title="Building a Sustainable Tomorrow"
           />
 
-          {/* ✅ Programme Head — compact horizontal card */}
+          {/* Programme Head — compact horizontal card */}
           {headImage && (
             <div className="mx-auto mt-10 max-w-3xl">
               <div className="flex flex-col items-center gap-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:flex-row sm:gap-6 sm:p-6">
@@ -165,12 +164,6 @@ export default function SustainabilityPage() {
                     <h3 className="mt-1 text-lg font-bold text-gray-900">
                       {headName}
                     </h3>
-                  )}
-
-                  {headRole && (
-                    <p className="mt-0.5 text-sm font-medium text-brand">
-                      {headRole}
-                    </p>
                   )}
 
                   {headEducation && (

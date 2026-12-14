@@ -175,10 +175,10 @@ export default function DonatePage() {
               Every rupee is used with transparency and care. Here&apos;s how your donation helps:
             </p>
             <ul className="mt-6 space-y-4 text-gray-700">
-              <li className="flex gap-3"><span className="text-brand">💚</span><span><b>₹500</b> — School kit for one child</span></li>
-              <li className="flex gap-3"><span className="text-brand">💚</span><span><b>₹1,000</b> — One month of free tuition</span></li>
-              <li className="flex gap-3"><span className="text-brand">💚</span><span><b>₹2,500</b> — Health check-up for 10 people</span></li>
-              <li className="flex gap-3"><span className="text-brand">💚</span><span><b>₹5,000</b> — Skill training for one woman</span></li>
+              <li className="flex gap-3"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" /><span><b>₹500</b> — School kit for one child</span></li>
+              <li className="flex gap-3"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" /><span><b>₹1,000</b> — One month of free tuition</span></li>
+              <li className="flex gap-3"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" /><span><b>₹2,500</b> — Health check-up for 10 people</span></li>
+              <li className="flex gap-3"><span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-brand" /><span><b>₹5,000</b> — Skill training for one woman</span></li>
             </ul>
 
             <div className="mt-10 rounded-2xl bg-brand-light p-6">

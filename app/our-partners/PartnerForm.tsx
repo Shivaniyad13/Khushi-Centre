@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CheckCircle2 } from "lucide-react";
 import { apiUrl } from "@/lib/api";
 
 export default function PartnerForm() {
@@ -66,7 +67,8 @@ export default function PartnerForm() {
     <form onSubmit={handleSubmit} className="space-y-5">
       {success && (
         <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-800">
-          ✅ Thank you! Your request has been submitted. Our team will review it
+          <CheckCircle2 aria-hidden="true" className="mr-2 inline h-4 w-4" />
+          Thank you! Your request has been submitted. Our team will review it
           and get back to you soon.
         </div>
       )}

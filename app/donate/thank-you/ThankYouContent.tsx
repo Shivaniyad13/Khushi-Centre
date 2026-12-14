@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { CheckCircle2, CircleX } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { apiUrl } from "@/lib/api";
 
@@ -44,8 +45,8 @@ export default function ThankYouContent() {
 
         {status === "success" && (
           <>
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-3xl">
-              ✅
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100">
+              <CheckCircle2 aria-hidden="true" className="h-8 w-8 text-emerald-700" />
             </div>
             <h1 className="text-3xl font-extrabold text-gray-900">Thank You!</h1>
             <p className="mt-3 text-gray-600">
@@ -68,8 +69,8 @@ export default function ThankYouContent() {
 
         {status === "failed" && (
           <>
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-rose-100 text-3xl">
-              ❌
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-rose-100">
+              <CircleX aria-hidden="true" className="h-8 w-8 text-rose-700" />
             </div>
             <h1 className="text-2xl font-bold text-gray-900">Payment Not Completed</h1>
             <p className="mt-3 text-gray-600">

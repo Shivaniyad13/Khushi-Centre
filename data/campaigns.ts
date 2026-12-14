@@ -7,7 +7,7 @@ export type Campaign = {
   image: string;
   externalLink?: string;
   registrationLink?: string;
-  status: "ongoing" | "past"; // 👈 naya field
+  status: "ongoing" | "past";
 };
 
 export const campaigns: Campaign[] = [

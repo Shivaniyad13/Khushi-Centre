@@ -127,7 +127,7 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          {/* ✅ SUPPORT US — Desktop (gradient rose-orange) */}
+          {/* SUPPORT US — Desktop */}
           <Link
             href={siteConfig.donate.href}
             className="hidden rounded-full bg-gradient-to-r from-rose-500 to-orange-500 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:from-rose-600 hover:to-orange-600 lg:inline-flex"
@@ -265,7 +265,7 @@ export default function Navbar() {
             );
           })}
 
-          {/* ✅ SUPPORT US — Mobile (gradient rose-orange) */}
+          {/* SUPPORT US — Mobile */}
           <li className="py-4">
             <Link
               href={siteConfig.donate.href}

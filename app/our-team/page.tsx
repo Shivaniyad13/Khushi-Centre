@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import SectionTitle from "@/components/sections/SectionTitle";
-import CampaignBanner from "@/components/sections/CampaignBanner";
-import { campaigns } from "@/data/campaigns";
 import {
   patrons,
   leadership,
@@ -174,21 +172,8 @@ function ProgrammeTeamCard({ programme }: { programme: ProgrammeTeam }) {
 }
 
 export default function OurTeamPage() {
-  const cancerCampaign = campaigns.find(
-    (campaign) => campaign.slug === "cancer-mukt-bharat-abhiyan"
-  );
-
   return (
     <>
-      {cancerCampaign && (
-        <CampaignBanner
-          campaign={{
-            ...cancerCampaign,
-            image: "/images/cancer-mukt-bharat-banner.png",
-          }}
-        />
-      )}
-
       {/* ================= 1. PATRONS AND ADVISERS ================= */}
       <section className="bg-brand-light">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">

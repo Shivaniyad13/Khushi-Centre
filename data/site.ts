@@ -50,7 +50,7 @@ export const siteConfig = {
     },
     {
       label: "Gallery",
-      href: "/gallery",                 // 👈 parent link (optional landing page)
+      href: "/gallery",
       children: [
         { label: "Images", href: "/gallery" },
         { label: "Videos", href: "/gallery/videos" },
@@ -68,12 +68,12 @@ export const siteConfig = {
     {
       label: "Campaign",
       href: "/campaign",
-      highlight: true,           // 👈 isse button jaisa highlight hoga
+      highlight: true,
     },
   ] as {
     label: string;
     href: string;
-    highlight?: boolean;         // 👈 type me add kiya
+    highlight?: boolean;
     children?: {
       label: string;
       href: string;

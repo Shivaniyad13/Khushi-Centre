@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 // ============================================================
-// 📰 SAARI NEWS — sirf verified items
+// Verified news items
 // ============================================================
 type NewsItem = {
   id: string;

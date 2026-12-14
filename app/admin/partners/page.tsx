@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Mail, Phone, Trash2 } from "lucide-react";
 import { apiUrl } from "@/lib/api";
 
 type Partner = {
@@ -153,8 +154,18 @@ export default function AdminPartnersPage() {
                   {p.website}
                 </a>
               )}
-              {p.email && <p className="mt-1 text-xs text-gray-600">📧 {p.email}</p>}
-              {p.phone && <p className="text-xs text-gray-600">📞 {p.phone}</p>}
+              {p.email && (
+                <p className="mt-1 flex items-center gap-1 text-xs text-gray-600">
+                  <Mail aria-hidden="true" className="h-3.5 w-3.5" />
+                  {p.email}
+                </p>
+              )}
+              {p.phone && (
+                <p className="flex items-center gap-1 text-xs text-gray-600">
+                  <Phone aria-hidden="true" className="h-3.5 w-3.5" />
+                  {p.phone}
+                </p>
+              )}
               {p.description && (
                 <p className="mt-2 text-sm text-gray-600 line-clamp-3">{p.description}</p>
               )}
@@ -194,7 +205,7 @@ export default function AdminPartnersPage() {
                   onClick={() => remove(p.id)}
                   className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-600 hover:bg-rose-100"
                 >
-                  🗑
+                  <Trash2 aria-hidden="true" className="h-4 w-4" />
                 </button>
               </div>
             </div>

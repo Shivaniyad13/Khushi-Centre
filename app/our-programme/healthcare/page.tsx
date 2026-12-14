@@ -51,7 +51,7 @@ const impactProjects = [
       "A flagship initiative focused on child health, nutrition, immunisation, and early-stage development to build a healthier future for every child.",
     outcome:
       "Thousands of children covered through growth monitoring, nutrition support, and preventive healthcare interventions.",
-    image: "/images/campaigns/campaign-swasth-bachpan.png",
+    image: "/gallery/gallery-145.jpg",
     link: "",
   },
   {
@@ -76,6 +76,7 @@ const impactProjects = [
       "Providing accessible preventive care, health check-ups, awareness drives, and essential healthcare services to underserved communities.",
     outcome:
       "Improved health outcomes, early detection of diseases, and enhanced community awareness about preventive healthcare.",
+    image: "/images/healthcare-projects/meaningful-engagement-for-seniors.png",
     link: "",
   },
   {
@@ -87,7 +88,8 @@ const impactProjects = [
       "A community-driven initiative to strengthen local healthcare facilities, improve access to treatment, and support health infrastructure at the grassroots.",
     outcome:
       "Better-equipped local health centres, improved patient care, and stronger community ownership of public health.",
-    image: "",
+    image:
+      "/images/healthcare-projects/hamara-aspatal-community-healthcare.png",
     link: "",
   },
   {
@@ -99,6 +101,8 @@ const impactProjects = [
       "A community-focused initiative aimed at identifying and creating awareness about health hazards caused by environmental factors such as air pollution, contaminated water, poor sanitation, chemical exposure, and unsafe surroundings. The project promoted early screening, preventive healthcare practices, and awareness about maintaining a healthier environment.",
     outcome:
       "Health screening and awareness activities helped identify potential environment-related health risks, educated communities about preventive measures, and encouraged safer sanitation, hygiene, and environmental practices to reduce exposure to health hazards.",
+    image:
+      "/images/healthcare-projects/environment-health-screening-camp.png",
     link: "",
   },
 ];
@@ -229,13 +233,13 @@ export default function HealthcarePage() {
                   </span>
 
                   {project.image && (
-                    <div className="relative h-28 w-28 overflow-hidden rounded-2xl border border-gray-100 bg-gradient-to-br from-brand/5 via-white to-brand/10 sm:h-32 sm:w-32">
+                    <div className="relative h-40 w-40 overflow-hidden rounded-2xl border border-gray-100 bg-gradient-to-br from-brand/5 via-white to-brand/10 sm:h-44 sm:w-44">
                       <Image
                         src={project.image}
                         alt={project.title}
                         fill
-                        sizes="128px"
-                        className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                        sizes="176px"
+                        className="object-contain object-center p-2 transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
                   )}

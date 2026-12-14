@@ -1,5 +1,6 @@
 "use client";
 
+import { MapPin } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 type Video = {
@@ -9,10 +10,11 @@ type Video = {
   description: string;
   year: number;
   location?: string;
+  collection?: "voices-2025" | "cancer-2026";
 };
 
 // ============================================================
-// 👇 SAARI VIDEOS YAHAN HAIN
+// All videos are defined here.
 // ============================================================
 const videos: Video[] = [
   {
@@ -123,6 +125,106 @@ const videos: Video[] = [
     year: 2025,
     location: "Pan India",
   },
+  {
+    id: "voices-renu-kulshrestha-2025",
+    youtubeId: "wC5FzkCgBL8",
+    title: "Renu Kulshrestha",
+    description:
+      "Executive Director, Khushi Centre — Panchgauvya Se Panchparivartan 2025.",
+    year: 2025,
+    location: "Khushi Centre",
+    collection: "voices-2025",
+  },
+  {
+    id: "voices-saket-mani-trivedi-2025",
+    youtubeId: "03uD076ZF0E",
+    title: "Saket Mani Trivedi",
+    description:
+      "Founder, Khushi Centre — Panchgauvya Se Panchparivartan 2025.",
+    year: 2025,
+    location: "Khushi Centre",
+    collection: "voices-2025",
+  },
+  {
+    id: "voices-abhinay-sharma-2025",
+    youtubeId: "9IyJvtg-MCg",
+    title: "Abhinay Sharma",
+    description:
+      "Agriculture Programme Head — Panchgauvya Se Panchparivartan 2025.",
+    year: 2025,
+    location: "Khushi Centre",
+    collection: "voices-2025",
+  },
+  {
+    id: "voices-nandani-bhojraj-2025",
+    youtubeId: "DCaGkGo4N0s",
+    title: "Nandani Bhojraj",
+    description:
+      "Member Secretary, Khushi Centre — Panchgauvya Se Panchparivartan 2025.",
+    year: 2025,
+    location: "Khushi Centre",
+    collection: "voices-2025",
+  },
+  {
+    id: "voices-mukta-sharma-2025",
+    youtubeId: "1nJXjqTa8jk",
+    title: "Mukta Sharma",
+    description:
+      "Treasurer, Khushi Centre — Panchgauvya Se Panchparivartan 2025.",
+    year: 2025,
+    location: "Khushi Centre",
+    collection: "voices-2025",
+  },
+  {
+    id: "cancer-rashmi-singh-2026",
+    youtubeId: "PO-EutVmyT0",
+    title: "Dr. Rashmi Singh, IAS",
+    description:
+      "Secretary, Department of Women & Child Development, Government of NCT of Delhi.",
+    year: 2026,
+    location: "Cancer Mukt Delhi University Abhiyan",
+    collection: "cancer-2026",
+  },
+  {
+    id: "cancer-saket-mani-trivedi-2026",
+    youtubeId: "svSJVlNoFrk",
+    title: "Saket Mani Trivedi",
+    description:
+      "Convener, Cancer Mukt Bharat Abhiyan.",
+    year: 2026,
+    location: "Cancer Mukt Delhi University Abhiyan",
+    collection: "cancer-2026",
+  },
+  {
+    id: "cancer-neena-pandey-2026",
+    youtubeId: "kbQtQ8zch5I",
+    title: "Prof. Neena Pandey",
+    description:
+      "Head, Department of Social Work, University of Delhi.",
+    year: 2026,
+    location: "Cancer Mukt Delhi University Abhiyan",
+    collection: "cancer-2026",
+  },
+  {
+    id: "cancer-shashi-rani-dev-2026",
+    youtubeId: "Q38EcJUr7jg",
+    title: "Prof. Shashi Rani Dev",
+    description:
+      "Associate Professor, Department of Social Work, University of Delhi.",
+    year: 2026,
+    location: "Cancer Mukt Delhi University Abhiyan",
+    collection: "cancer-2026",
+  },
+  {
+    id: "cancer-renu-kulshrestha-2026",
+    youtubeId: "RiuXgfM8VRw",
+    title: "Dr. Renu Kulshrestha",
+    description:
+      "Executive Director, Khushi Centre for Rehabilitation & Research.",
+    year: 2026,
+    location: "Cancer Mukt Delhi University Abhiyan",
+    collection: "cancer-2026",
+  },
 ];
 
 // Auto-generate years for filter tabs
@@ -141,6 +243,72 @@ export default function VideoGalleryPage() {
         : videos.filter((v) => v.year === activeYear);
     return [...list].sort((a, b) => a.year - b.year);
   }, [activeYear]);
+
+  const voices2025 = filtered.filter(
+    (video) => video.collection === "voices-2025"
+  );
+  const cancer2026 = filtered.filter(
+    (video) => video.collection === "cancer-2026"
+  );
+  const remaining = filtered.filter((video) => !video.collection);
+
+  const renderVideoGrid = (list: Video[]) => (
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {list.map((video) => (
+        <div
+          key={video.id}
+          className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-2xl"
+        >
+          <div className="relative aspect-video w-full bg-black">
+            <iframe
+              src={`https://www.youtube.com/embed/${video.youtubeId}?rel=0&modestbranding=1&iv_load_policy=3&color=white`}
+              title={video.title}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="absolute inset-0 h-full w-full"
+            />
+            <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
+              {video.year}
+            </span>
+            <button
+              onClick={() => setActiveVideo(video)}
+              aria-label={`Open ${video.title} fullscreen`}
+              className="absolute bottom-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white opacity-0 backdrop-blur transition group-hover:opacity-100 hover:bg-black/90"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="h-4 w-4"
+              >
+                <path
+                  d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div className="p-5">
+            <h3 className="text-base font-semibold text-gray-900 sm:text-lg">
+              {video.title}
+            </h3>
+            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-gray-600">
+              {video.description}
+            </p>
+            {video.location && (
+              <div className="mt-3 flex items-center gap-1 text-xs text-gray-500">
+                <MapPin aria-hidden="true" className="h-3.5 w-3.5" />
+                {video.location}
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
 
   // Lock scroll + close on ESC when modal open
   useEffect(() => {
@@ -248,67 +416,46 @@ export default function VideoGalleryPage() {
             Is saal ki videos jald aa rahi hain...
           </p>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((video) => (
-              <div
-                key={video.id}
-                className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-2xl"
-              >
-                {/* ===== DIRECT YOUTUBE PLAYER ===== */}
-                <div className="relative aspect-video w-full bg-black">
-                  <iframe
-                    src={`https://www.youtube.com/embed/${video.youtubeId}?rel=0&modestbranding=1&iv_load_policy=3&color=white`}
-                    title={video.title}
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    className="absolute inset-0 h-full w-full"
-                  />
-
-                  {/* Year chip (top-left, z-10) */}
-                  <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-white backdrop-blur">
-                    {video.year}
-                  </span>
-
-                  {/* "Expand" hint on hover — opens modal for fullscreen view */}
-                  <button
-                    onClick={() => setActiveVideo(video)}
-                    aria-label="Open fullscreen"
-                    className="absolute bottom-3 right-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white opacity-0 backdrop-blur transition group-hover:opacity-100 hover:bg-black/90"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      className="h-4 w-4"
-                    >
-                      <path
-                        d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
-                </div>
-
-                {/* ===== CONTENT ===== */}
-                <div className="p-5">
-                  <h3 className="text-base font-semibold text-gray-900 sm:text-lg">
-                    {video.title}
-                  </h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-gray-600">
-                    {video.description}
-                  </p>
-                  {video.location && (
-                    <div className="mt-3 text-xs text-gray-500">
-                      📍 {video.location}
-                    </div>
-                  )}
-                </div>
+          <>
+            {voices2025.length > 0 && (
+              <div className="mb-10">
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">
+                  2025 · Voices of Change
+                </p>
+                <h2 className="mt-2 text-2xl font-bold text-gray-900 sm:text-3xl">
+                  Voices of Change (Panchgauvya Se Panchparivartan 2025)
+                </h2>
+                <p className="mt-3 max-w-3xl text-gray-600">
+                  Real stories from the communities we serve — in their own words.
+                </p>
+                <div className="mt-6">{renderVideoGrid(voices2025)}</div>
               </div>
-            ))}
-          </div>
+            )}
+
+            {cancer2026.length > 0 && (
+              <div className="mb-10">
+                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand">
+                  2026 · Watch the event
+                </p>
+                <h2 className="mt-2 text-2xl font-bold text-gray-900 sm:text-3xl">
+                  Voices from the Cancer Mukt Delhi University Abhiyan 2026
+                </h2>
+                <p className="mt-3 max-w-3xl text-gray-600">
+                  Watch reflections and messages from the people who joined the 2026 campaign.
+                </p>
+                <div className="mt-6">{renderVideoGrid(cancer2026)}</div>
+              </div>
+            )}
+
+            {remaining.length > 0 && (
+              <div className={voices2025.length || cancer2026.length ? "mt-16" : ""}>
+                <h2 className="mb-6 text-2xl font-bold text-gray-900 sm:text-3xl">
+                  More Stories
+                </h2>
+                {renderVideoGrid(remaining)}
+              </div>
+            )}
+          </>
         )}
       </section>
 
@@ -379,8 +526,9 @@ export default function VideoGalleryPage() {
                   {activeVideo.year}
                 </span>
                 {activeVideo.location && (
-                  <span className="text-white/70">
-                    📍 {activeVideo.location}
+                  <span className="flex items-center gap-1 text-white/70">
+                    <MapPin aria-hidden="true" className="h-3.5 w-3.5" />
+                    {activeVideo.location}
                   </span>
                 )}
               </div>

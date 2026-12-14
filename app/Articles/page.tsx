@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import { Heart, MessageCircle, X } from "lucide-react";
 import SectionTitle from "@/components/sections/SectionTitle";
 import { apiUrl } from "@/lib/api";
 
@@ -479,7 +480,7 @@ export default function ArticlesPage() {
                   className="rounded-full p-2 text-gray-500 hover:bg-gray-100"
                   aria-label="Close article form"
                 >
-                  ✕
+                  <X aria-hidden="true" className="h-5 w-5" />
                 </button>
               </div>
 
@@ -636,9 +637,10 @@ export default function ArticlesPage() {
                           : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                         }`}
                     >
-                      <span aria-hidden>
-                        {isLiked ? "♥" : "♡"}
-                      </span>
+                      <Heart
+                        aria-hidden="true"
+                        className={`h-4 w-4 ${isLiked ? "fill-current" : ""}`}
+                      />
 
                       {isLiked ? "Liked" : "Like"}
 
@@ -657,7 +659,8 @@ export default function ArticlesPage() {
                       }
                       className="inline-flex items-center gap-2 rounded-full bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-200"
                     >
-                      💬 Comments
+                      <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                      Comments
 
                       <span className="ml-1 rounded-full bg-white px-2 text-xs">
                         {article.comments.length}

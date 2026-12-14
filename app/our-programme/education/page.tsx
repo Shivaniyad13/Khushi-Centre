@@ -1,5 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import {
+  Brain,
+  Handshake,
+  HeartPulse,
+  Recycle,
+  ShieldCheck,
+  Sprout,
+} from "lucide-react";
 import SectionTitle from "@/components/sections/SectionTitle";
 import ProgrammeHero from "@/components/sections/ProgrammeHero";
 import { programmeTeams, leadership, teamMembers } from "@/data/team";
@@ -12,7 +20,7 @@ export const metadata = {
 
 const educationHead = programmeTeams.find((t) => t.slug === "education");
 
-// ✅ Head member = members[0] (name, role, education, image sab yahin se)
+// Head member data comes from members[0].
 const headMember = educationHead?.members?.[0];
 
 // Fallback: agar members[0] me name na ho toh leadership/teamMembers se match karo
@@ -22,7 +30,6 @@ const fallbackLeader = educationHead?.cover
   : null;
 
 const headName = headMember?.name || fallbackLeader?.name || null;
-const headRole = headMember?.role || fallbackLeader?.role || null;
 const headEducation =
   headMember?.education || fallbackLeader?.education || null;
 const headImage = headMember?.image || educationHead?.cover || null;
@@ -34,7 +41,7 @@ const campaignEducationMap = [
     focus: "Mental Health Literacy",
     description:
       "Orientation sessions in schools, offices, families, and communities. Participants learn to identify early signs of emotional distress, practise simple coping techniques, and understand when and how to seek professional help.",
-    icon: "🧠",
+    icon: "brain",
     tag: "Mental Well-being",
     image: "/images/campaigns/campaign-green-ribbon.avif",
   },
@@ -43,7 +50,7 @@ const campaignEducationMap = [
     focus: "Child Health & Hygiene Education",
     description:
       "Health camps and school workshops covering preventive care, nutrition awareness, and hygiene practices. Parents and teachers also receive guidance on emotional support and stress-free learning environments.",
-    icon: "🌱",
+    icon: "sprout",
     tag: "Child Health",
     image: "/images/programme-ppt/swasth-bachpan.png",
   },
@@ -52,7 +59,7 @@ const campaignEducationMap = [
     focus: "Environmental Behaviour Change",
     description:
       "Community drives that encourage returning, reusing, and recycling waste materials. The goal is not just awareness but a shift in everyday habits — from disposal to conservation, from consumption to responsibility.",
-    icon: "♻️",
+    icon: "recycle",
     tag: "Environment",
     image: "/images/campaigns/campaign-buy-back-environment.png",
   },
@@ -61,7 +68,7 @@ const campaignEducationMap = [
     focus: "Screening & Prevention Awareness",
     description:
       "A nationwide campaign promoting early cancer screening and timely referral. The educational component dispels myths, explains screening procedures, and normalises proactive health checks in communities.",
-    icon: "🎗️",
+    icon: "health",
     tag: "Healthcare",
     image: "/images/campaigns/campaign-breast-cancer.png",
   },
@@ -70,7 +77,7 @@ const campaignEducationMap = [
     focus: "Peer Education & Leadership",
     description:
       "Young people are trained not as beneficiaries but as messengers. They lead community projects, mentor peers, and become the trusted voice that formal campaigns often cannot reach.",
-    icon: "🤝",
+    icon: "handshake",
     tag: "Youth Empowerment",
     image: "/images/programme-ppt/child-engagement.png",
   },
@@ -79,7 +86,7 @@ const campaignEducationMap = [
     focus: "Resilience & Preparedness Education",
     description:
       "Khushi has contributed to global manuals on disaster risk reduction and climate change. Community-level education translates that expertise into practical preparedness, early-warning behaviour, and climate adaptation.",
-    icon: "🛡️",
+    icon: "shield",
     tag: "Disaster Resilience",
     image: "/images/programme-ppt/drr-community.png",
   },
@@ -114,6 +121,15 @@ const approachPillars = [
   },
 ];
 
+const campaignIcons = {
+  brain: Brain,
+  sprout: Sprout,
+  recycle: Recycle,
+  health: HeartPulse,
+  handshake: Handshake,
+  shield: ShieldCheck,
+};
+
 export default function EducationPage() {
   return (
     <>
@@ -133,7 +149,7 @@ export default function EducationPage() {
             title="Education for Lasting Change"
           />
 
-          {/* ✅ Programme Head — compact horizontal card */}
+          {/* Programme Head — compact horizontal card */}
           {headImage && (
             <div className="mx-auto mt-10 max-w-3xl">
               <div className="flex flex-col items-center gap-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:flex-row sm:gap-6 sm:p-6">
@@ -158,12 +174,6 @@ export default function EducationPage() {
                     <h3 className="mt-1 text-lg font-bold text-gray-900">
                       {headName}
                     </h3>
-                  )}
-
-                  {headRole && (
-                    <p className="mt-0.5 text-sm font-medium text-brand">
-                      {headRole}
-                    </p>
                   )}
 
                   {headEducation && (
@@ -274,9 +284,17 @@ export default function EducationPage() {
                 <div className="flex items-center justify-between">
                   <span
                     aria-hidden="true"
-                    className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-2xl shadow-sm ring-1 ring-gray-100"
+                    className="flex h-12 w-12 items-center justify-center rounded-xl bg-white shadow-sm ring-1 ring-gray-100"
                   >
-                    {campaign.icon}
+                    {(() => {
+                      const Icon =
+                        campaignIcons[
+                          campaign.icon as keyof typeof campaignIcons
+                        ];
+                      return (
+                        <Icon className="h-6 w-6 text-brand" />
+                      );
+                    })()}
                   </span>
                   <span className="rounded-full bg-brand/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-brand">
                     {campaign.tag}
