@@ -13,14 +13,6 @@ const faqs = [
     a: "Khushi Centre is a Delhi-based trust founded in 2006 and registered in 2008. We work on healthcare, education, agriculture, livestock, disaster relief, and sustainability to build a self-reliant and inclusive society.",
   },
   {
-    q: "How can I donate to Khushi Centre?",
-    a: "You can donate through our Support Us page using UPI, bank transfer, or the online donation form. Every contribution is used transparently and is tax-deductible.",
-  },
-  {
-    q: "Is my donation eligible for tax exemption?",
-    a: "Yes. All donations made to Khushi Centre are eligible for tax deduction under Section 80G of the Income Tax Act. A receipt will be shared with you after your contribution.",
-  },
-  {
     q: "Can I volunteer with Khushi Centre?",
     a: "Absolutely. We welcome volunteers for our programmes in healthcare, education, agriculture, and community outreach. Reach out through our Contact page and our team will get in touch.",
   },
@@ -31,10 +23,6 @@ const faqs = [
   {
     q: "How can I stay updated about your work?",
     a: "Follow us on our social media channels and visit the Our Programme and About Us pages regularly for the latest updates, stories, and impact reports.",
-  },
-  {
-    q: "Can I choose which programme my donation supports?",
-    a: "Yes. On the Support Us page you can select the campaign you'd like to contribute to, or leave it to us to allocate where it's needed most.",
   },
 ];
 
@@ -244,29 +232,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* DONATE CTA */}
-      <section className="bg-brand relative z-10">
-        <div className="mx-auto max-w-4xl px-4 py-16 text-center text-white sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold sm:text-4xl">
-            Your Small Contribution Creates Big Change
-          </h2>
-
-          <p className="mx-auto mt-4 max-w-2xl text-white/90">
-            Every rupee you donate goes directly towards empowering someone's life.
-            Join hands with us.
-          </p>
-
-          <a
-            href="https://support.khushicentre.in/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative z-20 mt-8 inline-flex cursor-pointer rounded-full bg-white px-8 py-4 text-sm font-bold text-brand shadow-lg transition hover:bg-brand-light"
-          >
-            Support Us
-          </a>
-        </div>
-      </section>
-
       {/* =========================
           FAQ SECTION
       ========================== */}
@@ -275,7 +240,7 @@ export default function HomePage() {
           <SectionTitle
             eyebrow="FAQ"
             title="Frequently Asked Questions"
-            subtitle="Quick answers about Khushi Centre, our programmes, donations, and how you can get involved."
+            subtitle="Quick answers about Khushi Centre, our programmes, and how you can get involved."
           />
 
           <div className="mt-12 space-y-4">

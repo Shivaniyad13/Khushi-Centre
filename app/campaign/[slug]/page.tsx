@@ -108,12 +108,6 @@ export default async function CampaignDetailPage({
 
         <div className="mt-12 flex flex-wrap gap-3">
           <Link
-            href="/donate-now"
-            className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-brand-dark"
-          >
-            Support Us
-          </Link>
-          <Link
             href="/campaign"
             className="rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-800 transition hover:border-brand hover:text-brand"
           >

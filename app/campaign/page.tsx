@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Heart } from "lucide-react";
 import SectionTitle from "@/components/sections/SectionTitle";
 import { campaigns } from "@/data/campaigns";
 
@@ -311,39 +310,6 @@ export default function CampaignPage() {
         </div>
       </section>
 
-      {/* =========================================================
-          DONATE CTA
-      ========================================================= */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-br from-brand-dark via-brand-dark to-brand/50">
-        <div className="pointer-events-none absolute -top-20 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-brand/30 blur-3xl" />
-
-        <div className="relative mx-auto max-w-4xl px-4 py-20 text-center text-white sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold sm:text-3xl lg:text-4xl">
-            Your small contribution can become someone&apos;s biggest hope
-            <Heart aria-hidden="true" className="ml-2 inline h-4 w-4" />
-          </h2>
-
-          <p className="mt-4 text-white/85">
-            Please scan the QR Code and donate as per your ability.
-          </p>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link
-              href="https://support.khushicentre.in/"
-              className="rounded-full bg-white px-8 py-4 text-sm font-semibold text-brand-dark shadow-lg transition hover:bg-white/90"
-            >
-              Support Us
-            </Link>
-
-            <Link
-              href="/contact-us"
-              className="rounded-full border-2 border-white/60 px-8 py-4 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
-            >
-              Get Involved
-            </Link>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

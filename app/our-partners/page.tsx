@@ -1,19 +1,26 @@
 import PartnerForm from "./PartnerForm";
 import { apiUrl } from "@/lib/api";
 
+type Partner = {
+  id: string;
+  name: string;
+  website: string | null;
+  description: string | null;
+  logoUrl: string;
+};
+
 async function getPartners() {
   try {
-    const res = await fetch(apiUrl("/api/partners"), { cache: "no-store" });
-    if (!res.ok) return [];
-    return (await res.json()) as Array<{
-      id: string;
-      name: string;
-      website: string | null;
-      description: string | null;
-      logoUrl: string;
-    }>;
+    const backendUrl =
+      process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, "") ||
+      process.env.BACKEND_URL?.trim().replace(/\/+$/, "") ||
+      "http://localhost:5000";
+    const res = await fetch(`${backendUrl}/api/partners`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`Partner API returned ${res.status}`);
+    return { partners: (await res.json()) as Partner[], error: false };
   } catch {
-    return [];
+    console.error("Unable to load approved partners.");
+    return { partners: [] as Partner[], error: true };
   }
 }
 
@@ -23,7 +30,7 @@ export const metadata = {
 };
 
 export default async function OurPartnersPage() {
-  const partners = await getPartners();
+  const { partners, error } = await getPartners();
 
   return (
     <main className="min-h-screen bg-gray-50">
@@ -44,7 +51,11 @@ export default async function OurPartnersPage() {
             Our Verified Partners
           </h2>
 
-          {partners.length === 0 ? (
+          {error ? (
+            <div className="rounded-xl border border-rose-200 bg-rose-50 p-12 text-center text-rose-700">
+              Partner list is temporarily unavailable. Please try again later.
+            </div>
+          ) : partners.length === 0 ? (
             <div className="rounded-xl border border-dashed border-gray-300 bg-white p-12 text-center">
               <p className="text-gray-500">
                 No partners to display yet. Be the first to partner with us!

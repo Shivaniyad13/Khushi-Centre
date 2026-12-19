@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { GalleryImage } from "@/types/gallery";
 import type { ContactMessage } from "@/types/contact";
-import type { Donation, DonationStats } from "@/types/donation";
 import { apiUrl } from "@/lib/api";
 
 export default function AdminDashboardHome() {
@@ -15,8 +14,6 @@ export default function AdminDashboardHome() {
 
   const [galleryCount, setGalleryCount] = useState<number>(0);
   const [contacts, setContacts] = useState<ContactMessage[]>([]);
-  const [donations, setDonations] = useState<Donation[]>([]);
-  const [donationStats, setDonationStats] = useState<DonationStats | null>(null);
 
   const getAuthToken = (): string | null => {
     if (typeof window === "undefined") return null;
@@ -36,14 +33,12 @@ export default function AdminDashboardHome() {
         setError("");
         const headers = { Authorization: `Bearer ${token}` };
 
-        const [galleryRes, contactRes, donationRes, statsRes] = await Promise.all([
+        const [galleryRes, contactRes] = await Promise.all([
           fetch(apiUrl("/api/gallery"), { cache: "no-store" }),
           fetch(apiUrl("/api/contact"), { headers, cache: "no-store" }),
-          fetch(apiUrl("/api/donation"), { headers, cache: "no-store" }),
-          fetch(apiUrl("/api/donation/stats"), { headers, cache: "no-store" }),
         ]);
 
-        if (contactRes.status === 401 || donationRes.status === 401) {
+        if (contactRes.status === 401) {
           localStorage.removeItem("admin_token");
           router.replace("/admin/login");
           return;
@@ -59,15 +54,6 @@ export default function AdminDashboardHome() {
           setContacts(cData || []);
         }
 
-        if (donationRes.ok) {
-          const dData: Donation[] = await donationRes.json();
-          setDonations(dData || []);
-        }
-
-        if (statsRes.ok) {
-          const sData: DonationStats = await statsRes.json();
-          setDonationStats(sData);
-        }
       } catch (err) {
         const msg = err instanceof Error ? err.message : "Failed to load dashboard statistics";
         setError(msg);
@@ -81,7 +67,6 @@ export default function AdminDashboardHome() {
 
   const unreadContacts = contacts.filter((c) => !c.read).length;
   const recentContacts = contacts.slice(0, 5);
-  const recentDonations = donations.slice(0, 5);
 
   return (
     <div className="mx-auto max-w-6xl p-4 sm:p-6 lg:p-8">
@@ -102,7 +87,7 @@ export default function AdminDashboardHome() {
       ) : (
         <>
           {/* STATS CARDS */}
-          <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Link
               href="/admin/gallery"
               className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
@@ -139,36 +124,10 @@ export default function AdminDashboardHome() {
               <h3 className="mt-1 text-2xl font-bold text-amber-600">{unreadContacts}</h3>
               <p className="mt-1 text-[11px] text-amber-600 font-medium">Action required →</p>
             </Link>
-
-            <Link
-              href="/admin/donation"
-              className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-            >
-              <p className="text-xs font-medium uppercase tracking-wider text-gray-500">
-                Total Donations
-              </p>
-              <h3 className="mt-1 text-2xl font-bold text-slate-900 group-hover:text-emerald-600 transition">
-                {donations.length}
-              </h3>
-              <p className="mt-1 text-[11px] text-emerald-600 font-medium">View donations →</p>
-            </Link>
-
-            <Link
-              href="/admin/donation"
-              className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-            >
-              <p className="text-xs font-medium uppercase tracking-wider text-gray-500">
-                Total Amount
-              </p>
-              <h3 className="mt-1 text-2xl font-bold text-emerald-600">
-                ₹{donationStats ? donationStats.totalAmount.toLocaleString("en-IN") : 0}
-              </h3>
-              <p className="mt-1 text-[11px] text-emerald-600 font-medium">Financial summary →</p>
-            </Link>
           </div>
 
           {/* QUICK LINKS BANNER */}
-          <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Link
               href="/admin/gallery"
               className="flex items-center gap-4 rounded-2xl border border-emerald-100 bg-gradient-to-r from-emerald-50 to-teal-50/50 p-4 transition hover:shadow-md"
@@ -208,30 +167,10 @@ export default function AdminDashboardHome() {
                 <p className="text-xs text-gray-500">Read & reply to website messages</p>
               </div>
             </Link>
-
-            <Link
-              href="/admin/donation"
-              className="flex items-center gap-4 rounded-2xl border border-purple-100 bg-gradient-to-r from-purple-50 to-pink-50/50 p-4 transition hover:shadow-md"
-            >
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white shadow-sm">
-                <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2"
-                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </div>
-              <div>
-                <h4 className="font-bold text-slate-900 text-sm">Donation Admin</h4>
-                <p className="text-xs text-gray-500">Track donor records & monthly stats</p>
-              </div>
-            </Link>
           </div>
 
           {/* RECENT ACTIVITY SECTION */}
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8">
             {/* RECENT CONTACTS */}
             <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center justify-between">
@@ -270,54 +209,6 @@ export default function AdminDashboardHome() {
                           month: "short",
                         })}
                       </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* RECENT DONATIONS */}
-            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-              <div className="mb-4 flex items-center justify-between">
-                <h3 className="font-bold text-slate-900">Recent Donations</h3>
-                <Link
-                  href="/admin/donation"
-                  className="text-xs font-semibold text-emerald-600 hover:underline"
-                >
-                  View all →
-                </Link>
-              </div>
-
-              {recentDonations.length === 0 ? (
-                <p className="py-6 text-center text-xs text-gray-400">No donation records yet.</p>
-              ) : (
-                <div className="divide-y divide-gray-100">
-                  {recentDonations.map((d) => (
-                    <div key={d.id} className="py-3 first:pt-0 last:pb-0">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <span className="font-semibold text-sm text-slate-900">
-                            {d.donorName}
-                          </span>
-                          <p className="text-xs text-gray-500">{d.email}</p>
-                        </div>
-                        <div className="text-right">
-                          <span className="font-bold text-sm text-slate-900">
-                            ₹{d.amount.toLocaleString("en-IN")}
-                          </span>
-                          <span
-                            className={`block text-[10px] font-semibold capitalize ${
-                              d.status === "success"
-                                ? "text-emerald-600"
-                                : d.status === "pending"
-                                ? "text-amber-600"
-                                : "text-rose-600"
-                            }`}
-                          >
-                            {d.status}
-                          </span>
-                        </div>
-                      </div>
                     </div>
                   ))}
                 </div>
