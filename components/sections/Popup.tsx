@@ -3,8 +3,8 @@
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 
-const dismissedKey = "khushi-centre-popup-dismissed";
-const popupImage = "/images/Khushi Centre Chhath Puja Greetings.png";
+const dismissedKey = "khushi-centre-new-year-2027-popup-dismissed";
+const popupImage = "/images/Khushi Centre New Year 2027 Celebration.png";
 
 export default function Popup() {
   const [open, setOpen] = useState(false);
@@ -79,7 +79,7 @@ export default function Popup() {
         {imageSize && (
           <Image
             src={popupImage}
-            alt="Chhath Puja greetings from Khushi Centre"
+            alt="Khushi Centre New Year 2027 Celebration"
             width={imageSize.width}
             height={imageSize.height}
             priority
