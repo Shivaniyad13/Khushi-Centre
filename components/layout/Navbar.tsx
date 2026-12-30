@@ -124,6 +124,16 @@ export default function Navbar() {
               </li>
             );
           })}
+          <li className="ml-4">
+            <a
+              href="https://support.khushicentre.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative inline-flex items-center rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-dark"
+            >
+              Support Us
+            </a>
+          </li>
         </ul>
 
         <div className="flex items-center gap-3">
@@ -256,6 +266,16 @@ export default function Navbar() {
               </li>
             );
           })}
+          <li className="py-3">
+            <a
+              href="https://support.khushicentre.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center rounded-full bg-brand px-6 py-3 text-center text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-dark"
+            >
+              Support Us
+            </a>
+          </li>
 
         </ul>
       </div>
